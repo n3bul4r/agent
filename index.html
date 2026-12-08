@@ -211,6 +211,8 @@ textarea.inp{min-height:90px;resize:vertical}
 .kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .wcard{border:1px solid var(--ln);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--p2);position:relative}
 .wcard .rk{position:absolute;top:8px;left:10px;font-family:var(--head);font-weight:700;font-size:12px;color:var(--mut)}
+.wcard{align-items:flex-start;text-align:left;padding:30px 12px 12px}
+.wcard .wcoll{font-family:var(--head);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);font-weight:600}
 .wcard .nm{font-size:12.5px;line-height:1.3;font-weight:600;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .wcard .q{font-size:12px;color:var(--dim)}
 
@@ -242,6 +244,53 @@ textarea.inp{min-height:90px;resize:vertical}
 .sugg .menu small{color:var(--mut);margin-left:6px}
 .h4{margin:18px 0 8px;font-family:var(--head);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .sheet-h{display:flex;align-items:center;gap:14px}
+
+/* entrée en boutique */
+.ventry{display:flex;flex-direction:column;gap:16px}
+.lbl{font-family:var(--head);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.ventry .fl{display:flex;flex-direction:column;gap:8px}
+.resgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.resbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:72px;border:1px solid var(--ln2);border-radius:12px;background:var(--p1);color:var(--dim);cursor:pointer;font-size:13.5px;font-weight:600;padding:8px 4px;text-align:center}
+.resbtn svg{stroke:currentColor}
+.resbtn:hover{border-color:var(--ink);color:var(--ink)}
+.resbtn.on{color:#fff}
+.resbtn.r-vendu.on{background:var(--grn);border-color:var(--grn)}
+.resbtn.r-non.on{background:var(--red);border-color:var(--red)}
+.resbtn.r-visite.on{background:var(--blue);border-color:var(--blue)}
+.resbtn.r-sav.on,.resbtn.r-retrait.on{background:var(--side);border-color:var(--side)}
+.vgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:16px}
+.chip.more{border-style:dashed;display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.chip.more svg{stroke:currentColor}
+.mchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ln2);background:var(--p2);border-radius:22px;padding:4px 6px 4px 6px;font-size:13.5px;max-width:100%}
+.mchip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mchip button{border:0;background:var(--p3);color:var(--dim);width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:16px;line-height:1;flex:none}
+.vsave{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ln)}
+.tstats div{padding:12px 14px;border-right:1px solid var(--ln);display:flex;flex-direction:column}
+.tstats div:last-child{border-right:0}
+.tstats b{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.tstats span{font-size:11.5px;color:var(--mut)}
+.li .tm{color:var(--mut);font-size:13px;width:44px;flex:none}
+details.acc{border:1px solid var(--ln);border-radius:12px;margin-top:8px;background:var(--p1);overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;font-weight:600;font-size:14.5px;min-height:48px}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);margin-left:6px;transition:transform .15s}
+details.acc[open]>summary::after{transform:rotate(225deg)}
+details.acc>summary span:first-child{flex:1}
+details.acc .cnt{font-size:12px;color:var(--mut);font-weight:500}
+.rplist{display:flex;flex-direction:column;border-top:1px solid var(--ln)}
+.rprow{display:flex;align-items:center;gap:12px;padding:9px 14px;border:0;border-bottom:1px solid var(--ln);background:none;text-align:left;cursor:pointer;color:var(--ink);min-height:54px}
+.rprow:last-child{border-bottom:0}
+.rprow:hover{background:var(--p2)}
+.rprow .rpt{flex:1;display:flex;flex-direction:column;min-width:0}
+.rprow .rpt b{font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rprow .rpt .mono{color:var(--mut);font-size:12px}
+.rprow .tick{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ln2);display:flex;align-items:center;justify-content:center;color:transparent;flex:none}
+.rprow.on{background:var(--grnbg)}
+.rprow.on .tick{background:var(--grn);border-color:var(--grn);color:#fff}
+.rprow .tick svg{stroke:currentColor}
+.natlist{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-top:1px solid var(--ln)}
+@media (max-width:1180px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== tablette et téléphone ===== */
 @media (max-width:980px){
@@ -322,6 +371,10 @@ textarea.inp{min-height:90px;resize:vertical}
   .bar{grid-template-columns:minmax(90px,46%) minmax(0,1fr) auto;font-size:13px}
   .topw{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hide-m{display:none!important}
+  .resgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .resbtn{min-height:64px;font-size:13px}
+  .tstats b{font-size:19px}
+  .tstats div{padding:10px}
 }
 
 #app>#top,#app>#ticker,#app>#main{grid-column:2}
@@ -344,6 +397,7 @@ textarea.inp{min-height:90px;resize:vertical}
 <script>
 (() => {
 const CATALOG = [["M79012M-0001","Black Bay 58 Bronze, 39 mm",5330],["M79000N-0001","Black Bay 54, 37 mm, cadran noir, bracelet acier",4320],["M7939A1A0NU-0001","Black Bay 58, 39 mm, bracelet acier 5 maillons",4880],["M79360B-0002","Black Bay Chrono « Blue », 41 mm",6410],["M79360N-0019","Black Bay Chrono « Pink », 41 mm",6410],["M79360N-0024","Black Bay Chrono « Flamingo Blue », 41 mm",6410],["M7939A1A0RU-0001","Black Bay 58, 39 mm, bordeaux, bracelet acier",4880],["M7939G1A0NRU-0003","Black Bay 58 GMT, 39 mm, bracelet 5 maillons",5160],["M7941A1ACNU-0001","Black Bay Ceramic, 41 mm, bracelet céramique",7040],["M2542G267NU-0002","Pelagos FXD GMT, 42 mm",5010],["M2639W1A0U-0001","Monarch, 39 mm",5400],["M2840D1A0-0002","Royal, 40 mm",3360],["M2840D1A0-0004","Royal, 40 mm",3360],["M7941A1A0NU-0003","Black Bay, 41 mm",4990],["M79950-0008","Ranger, 39 mm",3670],["M2836C1A0-0102","Royal, 36 mm",3130],["M2840D1A0-0003","Royal, 40 mm",3360],["M79030B-0001","Black Bay 58, 39 mm",4430],["M79030N-0001","Black Bay 58, 39 mm",4430],["M79360N-0014","Black Bay Chrono blanc, 41 mm",6410],["M91650-0002","1926, 41 mm",2410],["M2836C1A0-0103","Royal, 36 mm",3130],["M2840D1A0-0001","Royal, 40 mm",3360],["M28600-0003","Royal Day Date, 41 mm",2910],["M79000N-0002","Black Bay 54, 37 mm",4090],["M79310N-0001","Black Bay Chrono, 39 mm",6150],["M7939A1A0NU-0002","Black Bay 58, 39 mm",4770],["M7939G1A0NRU-0001","Black Bay 58 GMT, 39 mm",5050],["M7941A1A0NU-0002","Black Bay, 41 mm",4650],["M79930-0007","Ranger, 36 mm",3490],["M9140G1A0U-0001","NorthFlag Boutique Edition, 40 mm",5050],["M91450-0010","1926, 36 mm",2190],["M2543C1A7NU-0001","Pelagos Ultra, 43 mm",6260],["M25600TN-0001","Pelagos, 42 mm",5500],["M25610TNL-0001","Pelagos LHD, 42 mm",5500],["M2830A1A0-0001","Royal, 30 mm",3750],["M2830A1A0-0003","Royal, 30 mm",2970],["M28400-0001","Royal, 34 mm",2690],["M2840D1A3-0002","Royal acier et or, 40 mm",5780],["M79000-0001","Black Bay 54 Lagoon Blue, 37 mm",4480],["M79000B-0002","Black Bay 54, 37 mm",4090],["M79210CNU-0001","Black Bay Ceramic, 41 mm",5620],["M79377KN-0003","Black Bay Chrono « Carbon 26 », 42 mm",7920],["M7939A1A0RU-0003","Black Bay 58, 39 mm",4540],["M7939G1A0NRU-0002","Black Bay 58 GMT, 39 mm",4820],["M7943A1A0NU-0002","Black Bay 68 argenté, 43 mm",5000],["M79470-0003","Black Bay Pro, 39 mm",4310],["M79640-0002","Black Bay One, 36 mm",4320],["M79640-0004","Black Bay One, 36 mm",5220],["M79950-0001","Ranger, 39 mm",3670],["M79950-0011","Ranger, 39 mm",3330],["M91350-0005","1926, 28 mm",2190],["M91550-0002","1926, 39 mm",2360],["M91560-0003","1926, 39 mm",2750],["M91650-0001","1926, 41 mm",2410],["M2542G257NU-0002","Pelagos FXD GMT, 42 mm",4900],["M28300-0004","Royal, 28 mm",3350],["M28303-0008","Royal acier et or, 28 mm",4290],["M2830A1A0-0002","Royal, 30 mm",2970],["M2830A1A0-0004","Royal, 30 mm",2970],["M28323-0002","Royal acier et or, 28 mm",6330],["M2836C1A0-0101","Royal, 36 mm",3130],["M2836C1A0-0104","Royal, 36 mm",3130],["M2836C1A0-0105","Royal, 36 mm",3130],["M2836C1A3-0002","Royal acier et or, 36 mm",5380],["M28400-0002","Royal, 34 mm",3470],["M28400-0003","Royal, 34 mm",2690],["M28400-0009","Royal, 34 mm",2690],["M28403-0003","Royal acier et or, 34 mm",4590],["M28403-0006","Royal acier et or, 34 mm",5370],["M28403-0008","Royal acier et or, 34 mm",4500],["M2840D1A3-0001","Royal acier et or, 40 mm",5780],["M28500-0001","Royal, 38 mm",2860],["M28500-0005","Royal, 38 mm",2800],["M28500-0006","Royal, 38 mm",3570],["M28500-0007","Royal, 38 mm",2860],["M28600-0005","Royal Day Date, 41 mm",2910],["M28600-0006","Royal Day Date, 41 mm",3750],["M28600-0009","Royal Day Date, 41 mm",2970],["M28603-0007","Royal Day Date acier et or, 41 mm",5040],["M35200-0009","Clair de Rose, 26 mm",2820],["M35500-0001","Clair de Rose, 30 mm",2940],["M35500-0004","Clair de Rose, 30 mm",3610],["M35800-0004","Clair de Rose, 34 mm",3720],["M79000B-0001","Black Bay 54, 37 mm",4320],["M79030B-0003","Black Bay 58, 39 mm",4090],["M79250BA-0001","Black Bay Bronze, 43 mm",4910],["M79360N-0013","Black Bay Chrono noir, 41 mm",6410],["M7939A1A0NU-0003","Black Bay 58, 39 mm",4540],["M7939A1A0RU-0002","Black Bay 58, 39 mm",4670],["M7941A1A0RU-0001","Black Bay, 41 mm",4880],["M7941A1A0RU-0002","Black Bay, 41 mm",4650],["M7941A1A0RU-0003","Black Bay, 41 mm",4990],["M79600-0002","Black Bay One, 31 mm",4200],["M79600-0004","Black Bay One, 31 mm",4980],["M79600-0006","Black Bay One, 31 mm",4890],["M79640-0001","Black Bay One, 36 mm",4320],["M79640-0003","Black Bay One, 36 mm",4320],["M79640-0005","Black Bay One, 36 mm",5220],["M79660-0001","Black Bay One, 39 mm",4430],["M79660-0002","Black Bay One, 39 mm",4340],["M79660-0003","Black Bay One, 39 mm",4430],["M79660-0006","Black Bay One, 39 mm",5330],["M79680-0002","Black Bay One, 41 mm",4540],["M79833MN-0003","Black Bay GMT acier et or, 41 mm",5310],["M79930-0001","Ranger, 36 mm",3560],["M79930-0008","Ranger, 36 mm",3220],["M91350-0011","1926, 28 mm",2140],["M91550-0010","1926, 39 mm",2250],["M91560-0001","1926 Luna, 39 mm",2750],["M91650-0005","1926, 41 mm",2410],["M91650-0011","1926, 41 mm",2360]];
+const DISC = [["79220R","Heritage Black Bay, lunette bordeaux (2012)","Black Bay"],["79220B","Heritage Black Bay, lunette bleue (2014)","Black Bay"],["79220N","Heritage Black Bay, lunette noire (2015)","Black Bay"],["79230R","Black Bay, lunette bordeaux, calibre manufacture (2016)","Black Bay"],["79230B","Black Bay, lunette bleue, calibre manufacture (2016)","Black Bay"],["79230N","Black Bay, lunette noire, calibre manufacture (2016)","Black Bay"],["79230DK","Black Bay Dark, acier noirci","Black Bay"],["79733N","Black Bay acier et or, 41 mm","Black Bay"],["79500","Black Bay 36","Black Bay"],["79540","Black Bay 41","Black Bay"],["79580","Black Bay 32","Black Bay"],["79250BM","Black Bay Bronze, cadran bronze, 43 mm","Black Bay Bronze"],["79350","Black Bay Chrono, 41 mm (2017)","Black Bay Chrono"],["79363N","Black Bay Chrono acier et or, 41 mm","Black Bay Chrono"],["79830RB","Black Bay GMT, lunette rouge et bleue","Black Bay GMT"],["25500TN","Pelagos, cadran noir, première génération (2012)","Pelagos"],["25500TB","Pelagos, cadran bleu, première génération","Pelagos"],["25600TB","Pelagos, cadran bleu, calibre manufacture","Pelagos"],["25407N","Pelagos 39","Pelagos"],["25707B","Pelagos FXD Marine Nationale, bleu","Pelagos"],["25717N","Pelagos FXD, noir","Pelagos"],["79910","Heritage Ranger, 41 mm","Ranger"],["70330N","Heritage Chrono, 42 mm","Heritage"],["70330B","Heritage Chrono Blue, 42 mm","Heritage"],["79620TC","Heritage Advisor, réveil","Heritage"],["91210N","North Flag, 40 mm (2015)","Northflag"],["42000","Fastrider Chrono","Fastrider"],["42000CN","Fastrider Black Shield, céramique","Fastrider"],["20500N","Grantour Chrono","Grantour"],["20550N","Grantour Chrono Fly-Back","Grantour"],["53000","Glamour Date","Glamour"],["57000","Glamour Double Date","Glamour"],["56000","Glamour Date-Day","Glamour"],["12500","Style, 38 mm","Style"],["12700","Style, 41 mm","Style"],["7922","Oyster Prince Submariner (1954)","Submariner vintage"],["7924","Submariner « Big Crown » (1957)","Submariner vintage"],["7928","Submariner (1959)","Submariner vintage"],["7016","Submariner « Snowflake » (1969)","Submariner vintage"],["7021","Submariner « Snowflake » date","Submariner vintage"],["9401","Submariner « Snowflake » (1975)","Submariner vintage"],["9411","Submariner « Snowflake » date","Submariner vintage"],["76100","Submariner (1984)","Submariner vintage"],["79090","Submariner (1989)","Submariner vintage"],["79190","Submariner date (années 90)","Submariner vintage"],["7031","Oysterdate Chrono « Homeplate » (1970)","Chronographes vintage"],["7032","Oysterdate Chrono « Homeplate »","Chronographes vintage"],["7149","Oysterdate Chrono « Montecarlo »","Chronographes vintage"],["7169","Oysterdate Chrono « Montecarlo »","Chronographes vintage"],["94200","Oysterdate Chrono « Big Block »","Chronographes vintage"],["7926","Advisor, réveil (1957)","Advisor vintage"],["7995","Ranger, vintage (années 60)","Ranger"]];
 'use strict';
 /* ===================== utilitaires ===================== */
 const $ = (s, r = document) => r.querySelector(s);
@@ -391,6 +445,16 @@ const DARING = new Set(['M79360N-0019', 'M79360N-0024', 'M79310N-0001', 'M79377K
 const NEW_ROYAL = /^M28(40D|36C|30A)/;
 const COUNTRIES = { 'FRANCE': 'France', 'ETATS UNIS': 'États Unis', 'ETATS-UNIS': 'États Unis', 'USA': 'États Unis', 'ITALIE': 'Italie', 'ALLEMAGNE': 'Allemagne', 'ANGLETERRE': 'Royaume Uni', 'ROYAUME UNI': 'Royaume Uni', 'ROYAUME-UNI': 'Royaume Uni', 'UK': 'Royaume Uni', 'BRESIL': 'Brésil', 'SUISSE': 'Suisse', 'ARABIE SAOUDITE': 'Arabie saoudite', 'CANADA': 'Canada', 'IRELAND': 'Irlande', 'IRLANDE': 'Irlande', 'LUXEMBOURG': 'Luxembourg', 'UKRAINE': 'Ukraine', 'ISRAEL': 'Israël', 'RUSSIE': 'Russie', 'DANEMARK': 'Danemark', 'HOLLANDE': 'Pays Bas', 'PAYS BAS': 'Pays Bas', 'PAYS-BAS': 'Pays Bas', 'QATAR': 'Qatar', 'INDIA': 'Inde', 'INDE': 'Inde', 'BULGARIE': 'Bulgarie', 'CHINE': 'Chine', 'NORVEGE': 'Norvège', 'SERBIE': 'Serbie', 'SINGAPOUR': 'Singapour', 'CROATIE': 'Croatie', 'ESTONIA': 'Estonie', 'ESTONIE': 'Estonie', 'MOLDAVIE': 'Moldavie', 'MEXIQUE': 'Mexique', 'SUEDE': 'Suède', 'REPUBLIQUE TCHEQUE': 'République tchèque', 'POLOGNE': 'Pologne', 'AUTRICHE': 'Autriche', 'LIBAN': 'Liban', 'COMORES': 'Comores', 'AUSTRALIE': 'Australie', 'ALBANIE': 'Albanie', 'ESPAGNE': 'Espagne', 'BELGIQUE': 'Belgique', 'MONACO': 'Monaco', 'PORTUGAL': 'Portugal', 'JAPON': 'Japon', 'CHINA': 'Chine', 'EMIRATS ARABES UNIS': 'Émirats arabes unis', 'EAU': 'Émirats arabes unis', 'KOWEIT': 'Koweït', 'GRECE': 'Grèce', 'TURQUIE': 'Turquie', 'MAROC': 'Maroc', 'TUNISIE': 'Tunisie', 'ALGERIE': 'Algérie', 'COREE DU SUD': 'Corée du Sud', 'HONG KONG': 'Hong Kong', 'TAIWAN': 'Taïwan', 'ARGENTINE': 'Argentine', 'FINLANDE': 'Finlande', 'HONGRIE': 'Hongrie', 'ROUMANIE': 'Roumanie', 'LITUANIE': 'Lituanie', 'LETTONIE': 'Lettonie', 'SLOVAQUIE': 'Slovaquie', 'SLOVENIE': 'Slovénie', 'NOUVELLE ZELANDE': 'Nouvelle Zélande', 'AFRIQUE DU SUD': 'Afrique du Sud', 'NIGERIA': 'Nigeria', 'EGYPTE': 'Égypte', 'BAHREIN': 'Bahreïn', 'OMAN': 'Oman', 'JORDANIE': 'Jordanie', 'KAZAKHSTAN': 'Kazakhstan', 'GEORGIE': 'Géorgie', 'ARMENIE': 'Arménie', 'AZERBAIDJAN': 'Azerbaïdjan', 'THAILANDE': 'Thaïlande', 'VIETNAM': 'Vietnam', 'INDONESIE': 'Indonésie', 'MALAISIE': 'Malaisie', 'PHILIPPINES': 'Philippines', 'COLOMBIE': 'Colombie', 'CHILI': 'Chili', 'PEROU': 'Pérou', 'ISLANDE': 'Islande', 'MALTE': 'Malte', 'CHYPRE': 'Chypre', 'ANDORRE': 'Andorre' };
 const countryOf = v => { if (!v) return ''; const k = norm(v).toUpperCase().replace(/\s+/g, ' '); return COUNTRIES[k] || COUNTRIES[k.replace(/-/g, ' ')] || ''; };
+const REGIONS = {
+  'Europe': ['France', 'Monaco', 'Belgique', 'Suisse', 'Luxembourg', 'Allemagne', 'Autriche', 'Pays Bas', 'Royaume Uni', 'Irlande', 'Italie', 'Espagne', 'Portugal', 'Andorre', 'Danemark', 'Norvège', 'Suède', 'Finlande', 'Islande', 'Pologne', 'République tchèque', 'Slovaquie', 'Hongrie', 'Roumanie', 'Bulgarie', 'Croatie', 'Slovénie', 'Serbie', 'Albanie', 'Grèce', 'Chypre', 'Malte', 'Estonie', 'Lettonie', 'Lituanie', 'Ukraine', 'Moldavie', 'Russie', 'Turquie', 'Géorgie', 'Arménie', 'Azerbaïdjan'],
+  'Moyen-Orient': ['Arabie saoudite', 'Émirats arabes unis', 'Qatar', 'Koweït', 'Bahreïn', 'Oman', 'Liban', 'Jordanie', 'Israël'],
+  'Amériques': ['États Unis', 'Canada', 'Mexique', 'Brésil', 'Argentine', 'Colombie', 'Chili', 'Pérou'],
+  'Asie': ['Chine', 'Hong Kong', 'Taïwan', 'Japon', 'Corée du Sud', 'Singapour', 'Inde', 'Thaïlande', 'Vietnam', 'Indonésie', 'Malaisie', 'Philippines', 'Kazakhstan'],
+  'Afrique': ['Maroc', 'Tunisie', 'Algérie', 'Égypte', 'Nigeria', 'Afrique du Sud', 'Comores'],
+  'Océanie': ['Australie', 'Nouvelle Zélande']
+};
+const COLL_ORDER = ['Black Bay 58', 'Black Bay 58 GMT', 'Black Bay 54', 'Black Bay', 'Black Bay Chrono', 'Black Bay GMT', 'Black Bay Pro', 'Black Bay Ceramic', 'Black Bay Bronze', 'Black Bay 68', 'Black Bay One', 'Pelagos', 'Ranger', 'Royal', '1926', 'Clair de Rose', 'Monarch', 'Northflag', 'Heritage', 'Fastrider', 'Grantour', 'Glamour', 'Style', 'Submariner vintage', 'Chronographes vintage', 'Advisor vintage', 'Autre'];
+const collRank = c => { const i = COLL_ORDER.indexOf(c); return i < 0 ? 999 : i; };
 const QUICK_COUNTRIES = ['France', 'États Unis', 'Royaume Uni', 'Italie', 'Allemagne', 'Suisse', 'Pays Bas', 'Belgique', 'Monaco', 'Arabie saoudite', 'Qatar', 'Émirats arabes unis', 'Chine', 'Russie', 'Brésil', 'Canada'];
 
 /* ===================== crypto ===================== */
@@ -554,12 +618,14 @@ const DEFAULT_SETTINGS = () => ({ boutique: 'Tudor Cannes', sellers: {}, goal: {
 function emptyData() {
   const catalog = {};
   for (const [ref, model, price] of CATALOG) catalog[ref] = { ref, model, coll: collOf(ref), price };
+  for (const [ref, model, coll] of DISC) catalog[ref] = { ref, model, coll, price: 0, disc: true };
   return { v: 1, created: new Date().toISOString(), settings: DEFAULT_SETTINGS(), catalog, clients: {}, sales: {}, visits: {}, wishes: {}, stock: {}, tasks: {}, interactions: {}, log: [] };
 }
 function migrate(d) {
   const base = emptyData();
   for (const k of ['clients', 'sales', 'visits', 'wishes', 'stock', 'tasks', 'interactions', 'catalog']) if (!d[k] || typeof d[k] !== 'object') d[k] = k === 'catalog' ? base.catalog : {};
   if (!Array.isArray(d.log)) d.log = [];
+  for (const [ref, c] of Object.entries(base.catalog)) if (!d.catalog[ref]) d.catalog[ref] = c;
   d.settings = Object.assign(DEFAULT_SETTINGS(), d.settings || {});
   d.settings.tiers = Object.assign({ vic: 10000, or: 5000 }, d.settings.tiers || {});
   d.settings.goal = Object.assign({ ca: 110000, pcs: 26 }, d.settings.goal || {});
@@ -743,30 +809,10 @@ const IC = {
   analyses: '<path d="M4 20V11M10 20V5M16 20v-7M2 20.5h20"/>',
   settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
-  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', upload: '<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>', msg: '<path d="M4 5h16v11H9l-5 4z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', upload: '<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>', msg: '<path d="M4 5h16v11H9l-5 4z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.6-2.6z"/>', bag: '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>', door: '<path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3H15l4 2v16M3 21h18M14 12.5v.5"/>'
 };
 const icon = (k, sz = 18) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ''}</svg>`;
-const DIALS = [[/rose|pink/i, '#e9a7b8'], [/flamingo|turquoise/i, '#37bfbd'], [/lagoon/i, '#3a9fb2'], [/jaune|yellow/i, '#e2b33a'], [/bordeaux|burgundy|rouge/i, '#6e1b26'], [/bleu|blue/i, '#1f4f8f'], [/vert|green/i, '#2f5e3c'], [/champagne/i, '#cdb47e'], [/blanc|white|opalin|argent|silver/i, '#e8e6e0'], [/carbon/i, '#2a2a2c'], [/bronze/i, '#6b4a2e'], [/noir|black/i, '#17171a']];
-function watchSvg(ref, sz = 34) {
-  const info = refInfo(ref); const coll = info.coll || collOf(ref); const txt = (info.model || '') + ' ' + coll;
-  const type = /chrono/i.test(coll) ? 'chrono' : /gmt/i.test(txt) ? 'gmt' : /royal|1926|clair de rose|monarch/i.test(coll) ? 'dress' : 'diver';
-  let dial = (DIALS.find(([r]) => r.test(info.model || '')) || [0, ''])[1];
-  if (!dial) dial = type === 'dress' ? (/clair de rose/i.test(coll) ? '#ece3dc' : '#e6e3dc') : coll === 'Ranger' ? '#1c1c1e' : '#17171a';
-  const bronze = /bronze/i.test(txt), gold = /acier et or|or jaune|or rose/i.test(info.model || ''), cer = /ceramic/i.test(coll);
-  const cas = bronze ? '#b0814f' : cer ? '#2b2b2e' : '#c9ccd0', edge = bronze ? '#8a6238' : cer ? '#111' : '#9a9ea4';
-  const light = ['#e8e6e0', '#e6e3dc', '#ece3dc', '#cdb47e', '#e9a7b8', '#e2b33a', '#37bfbd'].includes(dial);
-  const hand = light ? '#1b1b1d' : '#f4f1e8', idx = gold ? '#c9a24a' : hand;
-  let bez = '';
-  if (type === 'diver') bez = `<circle cx="20" cy="20" r="12.7" fill="${/bleu|blue/i.test(info.model) ? '#1a3e70' : /bordeaux/i.test(info.model) ? '#5a1620' : cer ? '#161618' : bronze ? '#3b2a1a' : '#1a1a1c'}"/><path d="M20 8.4l1.3 2h-2.6z" fill="#e9e5da"/>`;
-  else if (type === 'gmt') bez = `<path d="M7.3 20a12.7 12.7 0 0 1 25.4 0z" fill="#7a1d28"/><path d="M32.7 20a12.7 12.7 0 0 1-25.4 0z" fill="#1d3557"/>`;
-  else if (type === 'chrono') bez = `<circle cx="20" cy="20" r="12.7" fill="${dial === '#17171a' ? '#1a1a1c' : '#2a2a2e'}"/>`;
-  else bez = `<circle cx="20" cy="20" r="12.7" fill="${gold ? '#d4b26a' : cas}" stroke="${edge}" stroke-width=".6"/>`;
-  const dr = type === 'dress' ? 11.4 : 10.3;
-  const ticks = [0, 90, 180, 270].map(a => `<rect x="19.4" y="${20 - dr + 1}" width="1.2" height="2.4" rx=".4" fill="${idx}" transform="rotate(${a} 20 20)"/>`).join('');
-  const subs = type === 'chrono' ? `<circle cx="15.8" cy="20.4" r="2.7" fill="none" stroke="${hand}" stroke-width=".7" opacity=".85"/><circle cx="24.2" cy="20.4" r="2.7" fill="none" stroke="${hand}" stroke-width=".7" opacity=".85"/>` : '';
-  const strap = cer || /bracelet acier|5 maillons|acier/i.test(info.model || '') ? '#b9bcc1' : bronze ? '#5a3d24' : '#2b2b2d';
-  return `<svg class="wsvg" viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><rect x="13.5" y="0" width="13" height="9" rx="2" fill="${strap}"/><rect x="13.5" y="31" width="13" height="9" rx="2" fill="${strap}"/><rect x="33" y="18" width="3.6" height="4" rx="1" fill="${edge}"/><circle cx="20" cy="20" r="14.2" fill="${gold ? '#d8b66c' : cas}" stroke="${edge}" stroke-width=".8"/>${bez}<circle cx="20" cy="20" r="${dr}" fill="${dial}"/>${ticks}${subs}<path d="M20 20L20 13.6" stroke="${hand}" stroke-width="1.7" stroke-linecap="round"/><path d="M20 20L26.2 22.6" stroke="${hand}" stroke-width="1.2" stroke-linecap="round"/><circle cx="20" cy="20" r="1.1" fill="${type === 'gmt' ? '#c8102e' : hand}"/></svg>`;
-}
+const watchSvg = () => '';
 const mdl = (ref, sz = 30) => `<span class="mdl">${watchSvg(ref, sz)}<span>${esc(refInfo(ref).model)}</span></span>`;
 
 /* ===================== briques d'affichage ===================== */
@@ -825,12 +871,13 @@ function vDash() {
   const V = ix().valid;
   if (!V.length && !Object.keys(D().clients).length) return `<div class="head"><h2>Bienvenue dans le terminal ${esc(D().settings.boutique)}</h2></div>
     <div class="grid g2">${panel('Pour commencer', `<div class="b"><p>Importez l'export des ventes de la caisse (fichier Excel comme Ventes2026.xlsx). Les contrepassations et refacturations sont détectées automatiquement grâce au numéro de série.</p><p class="hint">Les données restent chiffrées avec votre phrase secrète. Personne d'autre ne peut les lire.</p><button class="btn pri" data-act="import">Importer un fichier</button> <button class="btn" data-act="newSale">Saisir une vente</button> <button class="btn" data-act="newClient">Créer un client</button></div>`)}
+    ${panel('Entrée en boutique', visitEntry())}
     ${panel('Raccourcis clavier', `<div class="b"><div class="kv"><dt>1 à 9</dt><dd>Changer de vue</dd><dt>/</dt><dd>Rechercher</dd><dt>N</dt><dd>Nouvelle vente</dd><dt>C</dt><dd>Nouveau client</dd><dt>P</dt><dd>Nouveau passage</dd><dt>L</dt><dd>Verrouiller</dd><dt>Échap</dt><dd>Fermer une fenêtre</dd></div></div>`)}</div>`;
   const t = todayStr(), y = +t.slice(0, 4), ym = t.slice(0, 7);
   const yr = salesOfYear(y), ly = salesOfYear(y - 1), mon = V.filter(s => s.date.startsWith(ym)), wk = V.filter(s => s.date >= isoWeekStart() && s.date <= t), day = V.filter(s => s.date === t);
   const caY = sum(yr, s => s.price), caM = sum(mon, s => s.price), g = goalOf(ym);
   const withCost = yr.filter(s => s.cost > 0); const marg = sum(withCost, s => s.priceHT - s.cost), baseHT = sum(withCost, s => s.priceHT);
-  const vis = vals('visits').filter(v => v.date.startsWith(ym)); const conv = vis.length ? vis.filter(v => v.result === 'vendu').length / vis.length : null;
+  const vis = vals('visits').filter(v => v.date.startsWith(ym)); const cv = convOf(vis); const conv = cv.n ? cv.sold / cv.n : null;
   const due = dueTasks();
   const k = `<div class="kpis k4">${kpi("Aujourd'hui", eur(sum(day, s => s.price)), `${day.length} montre${day.length > 1 ? 's' : ''} vendue${day.length > 1 ? 's' : ''}`, '', 'hero')}${kpi('Semaine', eur(sum(wk, s => s.price)), `${wk.length} montres`)}
     ${kpi('Mois · objectif', eur(caM), `${mon.length} montres · ${g.ca ? fmtN(caM / g.ca * 100) + NB + '%' : '–'} de ${keur(g.ca)}<div class="meter"><div style="width:${clamp(g.ca ? caM / g.ca * 100 : 0, 0, 100).toFixed(1)}%"></div></div>`)}
@@ -850,13 +897,14 @@ function vDash() {
   if (sleepVic.length) al.push(`<div class="li click" data-act="vicSleep"><span class="pill t-vic">${sleepVic.length}</span><span class="sp"><span class="t">VIC sans contact depuis 6 mois</span><div class="d">${esc(sleepVic.slice(0, 3).map(c => c.name).join(', '))}</div></span></div>`);
   const alerts = panel('Alertes', al.length ? `<div class="list">${al.join('')}</div>` : emptyMsg('Rien à signaler. Tout est à jour.'));
   const refs = [...groupBy(yr, s => s.ref)].map(([r, a]) => ({ ref: r, v: a.length, ca: sum(a, s => s.price) })).sort((a, b) => b.v - a.v || b.ca - a.ca).slice(0, 8);
-  const topW = refs.length ? `<div class="topw">${refs.map((x, i) => `<div class="wcard"><span class="rk">${i + 1}</span>${watchSvg(x.ref, 58)}<div class="nm">${esc(refInfo(x.ref).model)}</div><div class="q"><b>${x.v}</b> vendues · ${keur(x.ca)}</div></div>`).join('')}</div>` : emptyMsg('Aucune vente cette année.');
+  const topW = refs.length ? `<div class="topw">${refs.map((x, i) => `<div class="wcard"><span class="rk">${i + 1}</span><div class="wcoll">${esc(refInfo(x.ref).coll || collOf(x.ref))}</div><div class="nm">${esc(refInfo(x.ref).model)}</div><div class="q"><b>${x.v}</b> vendues · ${keur(x.ca)}</div></div>`).join('')}</div>` : emptyMsg('Aucune vente cette année.');
   const coll = [...groupBy(yr, s => refInfo(s.ref).coll)].map(([c, a]) => ({ label: c, v: a.length, txt: `${a.length} · ${pct(a.length, yr.length)}` })).sort((a, b) => b.v - a.v);
   const sell = [...groupBy(mon, s => s.seller || '?')].map(([c, a]) => ({ label: sellerName(c) || '?', v: sum(a, s => s.price), txt: `${keur(sum(a, s => s.price))} · ${a.length}` })).sort((a, b) => b.v - a.v);
   const ctry = [...groupBy(yr, s => (D().clients[s.clientId] || {}).country || 'Non renseigné')].map(([c, a]) => ({ label: c, v: a.length, txt: `${a.length} · ${pct(a.length, yr.length)}` })).sort((a, b) => b.v - a.v).slice(0, 10);
   const last = V.slice(-12).reverse();
   const lastT = `<div class="list">${last.map(s => `<div class="li click" data-act="sale" data-id="${esc(s.id)}">${watchSvg(s.ref, 34)}<span class="sp"><span class="t">${esc(refInfo(s.ref).model)}</span><div class="d">${esc(clientName(s.clientId) || 'Client non renseigné')} · ${esc(fmtDs(s.date))}${s.seller ? ' · ' + esc(sellerName(s.seller)) : ''}</div></span><b class="num">${eur(s.price)}</b></div>`).join('')}</div>`;
   return `<div class="head"><h2>Tableau de bord</h2><span class="sp"></span><button class="btn opt" data-act="newVisit">${icon('visits', 16)} Passage</button><button class="btn opt" data-act="newClient">${icon('clients', 16)} Client</button><button class="btn pri opt" data-act="newSale">${icon('plus', 16)} Vente</button></div>${k}
+  <div class="grid g21 mb16" id="entree">${panel('Entrée en boutique', visitEntry(), `<button class="btn sm ghost" data-act="go" data-v="visits">Historique</button>`)}${panel("Aujourd'hui en boutique", todayEntries())}</div>
   <div class="grid g2 mb16">${chart}${alerts}</div>
   <div class="mb16">${panel(`Meilleures ventes · ${y}`, topW, `<button class="btn sm ghost" data-act="go" data-v="analyses">Classement complet</button>`)}</div>
   <div class="grid g3 mb16">${panel('Dernières ventes', lastT)}${panel(`Collections · ${y}`, bars(coll))}${panel('Vendeurs · ce mois', bars(sell))}</div>
@@ -917,33 +965,80 @@ function vClients() {
 
 /* ===================== passages ===================== */
 const MOTIFS = ['Achat', 'Découverte', 'Cadeau', 'SAV', 'Retrait', 'Autre'];
-const RESULTS = [['vendu', 'Vendu'], ['non', 'Pas vendu'], ['relance', 'À relancer']];
-const REASONS = ['Prix', 'Pas en stock', 'Réfléchit', 'Pas le bon modèle', 'Compare ailleurs', 'Autre'];
+const RESULTS = [['vendu', 'Vente', 'check'], ['non', 'Pas de vente', 'x'], ['visite', 'Simple visite', 'eye'], ['sav', 'SAV', 'tool'], ['retrait', 'Retrait', 'bag']];
+const RES_LABEL = { vendu: 'Vente', non: 'Pas de vente', visite: 'Simple visite', sav: 'SAV', retrait: 'Retrait', relance: 'À relancer' };
+const RES_CLS = { vendu: 's-ok', non: 's-bad', visite: 's-info', sav: '', retrait: '', relance: 's-warn' };
+const resPill = r => pill(RES_LABEL[r] || r || '–', RES_CLS[r] || '');
+const REASONS = ['Prix', 'Pas en stock', 'Réfléchit', 'Pas le bon modèle', 'Compare ailleurs', 'Repasse plus tard', 'Autre'];
+const countsForConv = v => !['sav', 'retrait'].includes(v.result);
+const convOf = arr => { const base = arr.filter(countsForConv); return { n: base.length, sold: base.filter(v => v.result === 'vendu').length }; };
+const vrefs = v => Array.isArray(v.refs) && v.refs.length ? v.refs : (v.ref ? [v.ref] : []);
+function vf() { S.ui.vform = Object.assign({ country: 'France', known: 'nouveau', result: '', people: '1', refs: [], reason: '', seller: S.ui.lastSeller || '', note: '', budget: '', followUp: false }, S.ui.vform || {}); if (!Array.isArray(S.ui.vform.refs)) S.ui.vform.refs = []; return S.ui.vform; }
+function visitEntry() {
+  const f = vf();
+  const chips = (k, opts, cur) => `<div class="chips">${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<button class="chip ${String(v) === String(cur) ? 'on' : ''}" data-act="vchip" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`; }).join('')}</div>`;
+  const quick = QUICK_COUNTRIES.slice(0, 6); const natOpts = quick.includes(f.country) || !f.country ? quick : [...quick, f.country];
+  return `<div class="b ventry">
+    <div class="fl"><span class="lbl">Ce qui s'est passé</span><div class="resgrid">${RESULTS.map(([v, l, ic]) => `<button class="resbtn r-${v} ${f.result === v ? 'on' : ''}" data-act="vchip" data-k="result" data-v="${v}">${icon(ic, 22)}<span>${esc(l)}</span></button>`).join('')}</div></div>
+    <div class="vgrid">
+      <div class="fl"><span class="lbl">Nationalité</span><div class="chips">${natOpts.map(c => `<button class="chip ${c === f.country ? 'on' : ''}" data-act="vchip" data-k="country" data-v="${esc(c)}">${esc(c)}</button>`).join('')}<button class="chip more" data-act="natPick">${icon('globe', 16)} Autre…</button></div></div>
+      <div class="fl"><span class="lbl">Personnes</span>${chips('people', [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4 et +']], f.people)}</div>
+      <div class="fl"><span class="lbl">Client</span>${chips('known', [['nouveau', 'Nouveau'], ['connu', 'Déjà client']], f.known)}</div>
+    </div>
+    <div class="fl"><span class="lbl">Modèles vus ou essayés</span><div class="chips">${f.refs.map(r => `<span class="mchip">${watchSvg(r, 24)}<span>${esc(refInfo(r).model)}</span><button data-act="vrefDel" data-v="${esc(r)}" aria-label="Retirer">×</button></span>`).join('')}<button class="chip more" data-act="vref">${icon('plus', 16)} Ajouter un modèle</button></div></div>
+    ${f.result === 'non' ? `<div class="fl"><span class="lbl">Pourquoi pas de vente ?</span>${chips('reason', REASONS, f.reason)}</div>` : ''}
+    <div class="form">
+      <label>Client (facultatif)<span class="sugg"><input class="inp" data-sugg="client" data-target="vclient" placeholder="Nom du client" value="${esc(f.clientLabel || '')}" autocomplete="off"><input type="hidden" id="vclient" value="${esc(f.clientId || '')}"></span></label>
+      <label>Vendeur${sel('', [['', '–'], ...sellersAll().map(c => [c, sellerName(c)])], f.seller, 'data-vf="seller"')}</label>
+      <label>Budget évoqué<input class="inp" type="number" min="0" data-vf="budget" value="${esc(f.budget)}" placeholder="€"></label>
+      <label>Note<input class="inp" data-vf="note" value="${esc(f.note)}" placeholder="Ce qu'il a aimé, prochaine étape…"></label>
+      ${f.result === 'non' || f.result === 'visite' ? `<label class="ck full"><input type="checkbox" data-vf="followUp" ${f.followUp ? 'checked' : ''}> À relancer dans 2 jours (avec un client renseigné)</label>` : ''}
+    </div>
+    <div class="vsave"><button class="btn pri" data-act="saveVisit">${icon('check', 16)} Enregistrer l'entrée</button>${f.result === 'vendu' ? '<span class="hint">Après l\'enregistrement, je vous propose de saisir la vente.</span>' : '<span class="hint">Raccourci : touche P</span>'}</div>
+  </div>`;
+}
+function todayEntries() {
+  const t = todayStr(); const arr = vals('visits').filter(v => v.date === t).sort((a, b) => b.time.localeCompare(a.time)); const c = convOf(arr);
+  const people = sum(arr, v => num(v.people) || 1);
+  const head = `<div class="tstats"><div><b>${arr.length}</b><span>entrées</span></div><div><b>${people}</b><span>personnes</span></div><div><b>${c.sold}</b><span>ventes</span></div><div><b>${c.n ? fmtN(c.sold / c.n * 100) + NB + '%' : '–'}</b><span>conversion</span></div></div>`;
+  return head + (arr.length ? `<div class="list">${arr.slice(0, 14).map(v => `<div class="li"><span class="num tm">${esc(v.time)}</span><span class="sp"><span class="t">${esc(v.country || 'Nationalité ?')}${num(v.people) > 1 ? ' · ' + esc(v.people) + ' pers.' : ''}${v.clientId ? ' · ' + esc(clientName(v.clientId)) : ''}</span><div class="d">${esc(vrefs(v).map(r => refInfo(r).model).join(', ') || (v.note || 'Aucun modèle noté'))}${v.reason ? ' · ' + esc(v.reason) : ''}</div></span>${resPill(v.result)}</div>`).join('')}</div>` : emptyMsg("Aucune entrée aujourd'hui. Chaque personne qui entre, notez-la ici en quelques secondes."));
+}
 function vVisits() {
-  const u = ui('visits', { period: 'mois' }); const f = S.ui.vform = Object.assign({ country: 'France', known: 'nouveau', motive: 'Achat', result: 'non', reason: '', seller: (S.ui.vform || {}).seller || '' }, S.ui.vform || {});
-  const R = periodRange(u.period, u.from, u.to); const arr = vals('visits').filter(v => inR(v, R)).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
-  const sold = arr.filter(v => v.result === 'vendu').length;
-  const chips = (k, opts, cur) => `<div class="chips">${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<button class="chip ${v === cur ? 'on' : ''}" data-act="vchip" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`; }).join('')}</div>`;
-  const form = `<div class="b"><div class="form">
-    <div class="fl full">Nationalité ${chips('country', QUICK_COUNTRIES.slice(0, 10), f.country)}<input class="inp" data-vf="country" list="dl-countries" placeholder="Autre pays…" value="${esc(QUICK_COUNTRIES.slice(0, 10).includes(f.country) ? '' : f.country)}"></div>
-    <div class="fl">Client ${chips('known', [['nouveau', 'Nouveau'], ['connu', 'Déjà client']], f.known)}</div>
-    <div class="fl">Motif ${chips('motive', MOTIFS, f.motive)}</div>
-    <label class="full">Modèle demandé <span class="sugg"><input class="inp" data-sugg="ref" data-target="vref" placeholder="Référence ou modèle (facultatif)" value="${esc(f.refLabel || '')}"><input type="hidden" id="vref" value="${esc(f.ref || '')}"></span></label>
-    <div class="fl">Résultat ${chips('result', RESULTS, f.result)}</div>
-    ${f.result !== 'vendu' ? `<div class="fl">Raison ${chips('reason', REASONS, f.reason)}</div>` : '<span></span>'}
-    <label>Vendeur ${sel('', [['', '–'], ...sellersAll().map(c => [c, sellerName(c)])], f.seller, 'data-vf="seller"')}</label>
-    <label>Client (facultatif) <span class="sugg"><input class="inp" data-sugg="client" data-target="vclient" placeholder="Nom du client" value="${esc(f.clientLabel || '')}"><input type="hidden" id="vclient" value="${esc(f.clientId || '')}"></span></label>
-    <label class="full">Note <input class="inp" data-vf="note" value="${esc(f.note || '')}" placeholder="Ce qu'il a aimé, budget, prochaine étape…"></label>
-  </div>${countryDl()}<div style="margin-top:10px;display:flex;gap:8px"><button class="btn pri" data-act="saveVisit">Enregistrer le passage</button><span class="hint" style="align-self:center">Raccourci : P depuis n'importe quelle vue</span></div></div>`;
-  const reasons = [...groupBy(arr.filter(v => v.result !== 'vendu' && v.reason), v => v.reason)].map(([k, a]) => ({ label: k, v: a.length })).sort((a, b) => b.v - a.v);
-  const asked = [...groupBy(arr.filter(v => v.ref), v => v.ref)].map(([k, a]) => ({ label: refInfo(k).model, v: a.length, txt: `${a.length} · ${a.filter(x => x.result === 'vendu').length} vendus` })).sort((a, b) => b.v - a.v).slice(0, 10);
-  const nat = [...groupBy(arr, v => v.country || '?')].map(([k, a]) => ({ label: k, v: a.length, txt: `${a.length} · ${pct(a.filter(x => x.result === 'vendu').length, a.length)} conv.` })).sort((a, b) => b.v - a.v).slice(0, 10);
+  const u = ui('visits', { period: 'mois' }); const R = periodRange(u.period, u.from, u.to);
+  const arr = vals('visits').filter(v => inR(v, R)).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time)); const c = convOf(arr);
+  const byRes = RESULTS.map(([v, l]) => ({ label: l, v: arr.filter(x => x.result === v).length, color: v === 'vendu' ? 'var(--grn)' : v === 'non' ? 'var(--red)' : '' }));
+  const reasons = [...groupBy(arr.filter(v => v.result === 'non' && v.reason), v => v.reason)].map(([k, a]) => ({ label: k, v: a.length })).sort((a, b) => b.v - a.v);
+  const asked = new Map(); for (const v of arr) for (const r of vrefs(v)) { const x = asked.get(r) || { n: 0, sold: 0 }; x.n++; if (v.result === 'vendu') x.sold++; asked.set(r, x); }
+  const askedL = [...asked].map(([r, x]) => ({ label: refInfo(r).model, icon: watchSvg(r, 20), v: x.n, txt: `${x.n} · ${x.sold} vendue${x.sold > 1 ? 's' : ''}` })).sort((a, b) => b.v - a.v).slice(0, 12);
+  const nat = [...groupBy(arr, v => v.country || '?')].map(([k, a]) => { const cc = convOf(a); return { label: k, v: a.length, txt: `${a.length} · ${cc.n ? pct(cc.sold, cc.n) : '–'} conv.` }; }).sort((a, b) => b.v - a.v).slice(0, 12);
   const byHour = Array(11).fill(0); for (const v of arr) { const h = +String(v.time).slice(0, 2); if (h >= 10 && h <= 20) byHour[h - 10]++; }
   return `<div class="head"><h2>Passages en boutique</h2><span class="sp"></span>${periodCtl(u)}</div>
-  <div class="kpis">${kpi('Passages', String(arr.length), periodLabel(u.period))}${kpi('Vendus', String(sold))}${kpi('Conversion', arr.length ? pct(sold, arr.length, 1) : '–')}${kpi('À relancer', String(arr.filter(v => v.result === 'relance').length))}${kpi('Nouveaux visiteurs', String(arr.filter(v => v.known === 'nouveau').length))}</div>
-  <div class="grid g2 mb16">${panel('Nouveau passage', form)}<div class="grid">${panel('Raisons de non vente', bars(reasons))}${panel('Modèles demandés', bars(asked))}</div></div>
-  <div class="grid g2 mb16">${panel('Nationalités et conversion', bars(nat))}${panel('Affluence par heure', colsChart(byHour, null, byHour.map((_, i) => (i + 10) + 'h')))}</div>
-  ${panel('Historique des passages', `<div class="tw"><table class="cards"><thead><tr><th>Pays</th><th>Date</th><th>Client</th><th>Motif</th><th>Modèle demandé</th><th>Résultat</th><th>Raison</th><th>Vendeur</th><th>Note</th><th></th></tr></thead><tbody>${arr.slice(0, 400).map(v => `<tr><td class="c1">${esc(v.country || 'Pays inconnu')}</td><td class="num c2">${esc(fmtDs(v.date))} ${esc(v.time)}</td><td class="ell">${v.clientId ? `<a href="#" data-act="client" data-id="${esc(v.clientId)}">${esc(clientName(v.clientId))}</a>` : esc(v.known === 'connu' ? 'Déjà client' : 'Nouveau')}</td><td>${esc(v.motive)}</td><td class="ell">${esc(v.ref ? refInfo(v.ref).model : '')}</td><td>${v.result === 'vendu' ? pill('Vendu', 's-ok') : v.result === 'relance' ? pill('À relancer', 's-warn') : pill('Pas vendu', '')}</td><td>${esc(v.reason)}</td><td>${esc(sellerName(v.seller))}</td><td class="ell">${esc(v.note)}</td><td class="cx"><button class="btn sm ghost" data-act="delVisit" data-id="${esc(v.id)}">Supprimer</button></td></tr>`).join('') || `<tr><td colspan="10" class="cx">${emptyMsg('Aucun passage enregistré sur la période.')}</td></tr>`}</tbody></table></div>`)}`;
+  <div class="kpis">${kpi('Entrées', String(arr.length), periodLabel(u.period))}${kpi('Personnes', String(sum(arr, v => num(v.people) || 1)))}${kpi('Ventes', String(c.sold))}${kpi('Conversion', c.n ? pct(c.sold, c.n, 1) : '–', 'hors SAV et retraits')}${kpi('Nouveaux visiteurs', String(arr.filter(v => v.known === 'nouveau').length))}</div>
+  <div class="grid g21 mb16">${panel('Nouvelle entrée', visitEntry())}<div class="grid">${panel('Résultats', bars(byRes))}${panel('Raisons de non vente', bars(reasons))}</div></div>
+  <div class="grid g3 mb16">${panel('Modèles demandés', bars(askedL))}${panel('Nationalités et conversion', bars(nat))}${panel('Affluence par heure', colsChart(byHour, null, byHour.map((_, i) => (i + 10) + 'h')))}</div>
+  ${panel('Historique des entrées', `<div class="tw"><table class="cards"><thead><tr><th>Nationalité</th><th>Résultat</th><th>Date</th><th>Personnes</th><th>Client</th><th>Modèles</th><th>Raison</th><th>Vendeur</th><th>Note</th><th></th></tr></thead><tbody>${arr.slice(0, 400).map(v => `<tr><td class="c1">${esc(v.country || 'Nationalité ?')}</td><td class="c2">${resPill(v.result)}</td><td class="num nolab">${esc(fmtDs(v.date))} ${esc(v.time)}</td><td class="r">${esc(v.people || '1')}</td><td class="ell nolab">${v.clientId ? `<a href="#" data-act="client" data-id="${esc(v.clientId)}">${esc(clientName(v.clientId))}</a>` : esc(v.known === 'connu' ? 'Déjà client' : 'Nouveau')}</td><td class="ell">${esc(vrefs(v).map(r => refInfo(r).model).join(', '))}</td><td>${esc(v.reason)}</td><td>${esc(sellerName(v.seller))}</td><td class="ell">${esc(v.note)}</td><td class="cx"><button class="btn sm ghost" data-act="delVisit" data-id="${esc(v.id)}">Supprimer</button></td></tr>`).join('') || `<tr><td colspan="10" class="cx">${emptyMsg('Aucune entrée enregistrée sur la période.')}</td></tr>`}</tbody></table></div>`)}`;
+}
+
+/* ---------- sélecteurs repliés par collection et par région ---------- */
+function refPicker() {
+  const sel_ = new Set(vf().refs); const groups = groupBy(Object.values(D().catalog), c => c.coll || 'Autre');
+  const order = [...groups.keys()].sort((a, b) => collRank(a) - collRank(b) || a.localeCompare(b));
+  return `<div class="mh"><h3>Modèles vus ou essayés</h3><button class="btn sm ghost" data-act="refPickDone">Fermer</button></div>
+  <div class="mb"><input class="inp" data-pq placeholder="Rechercher : 7939, Black Bay 58, Pelagos, bordeaux…" autocomplete="off">
+  <p class="hint">${Object.keys(D().catalog).length} références, rangées par collection. Touchez une collection pour la déplier.</p>
+  ${order.map(c => { const items = groups.get(c).sort((a, b) => (a.disc ? 1 : 0) - (b.disc ? 1 : 0) || a.model.localeCompare(b.model) || a.ref.localeCompare(b.ref)); const nsel = items.filter(i => sel_.has(i.ref)).length; const allDisc = items.every(i => i.disc);
+    return `<details class="acc" ${nsel ? 'open' : ''}><summary><span>${esc(c)}</span>${allDisc ? pill('Hors catalogue', '') : ''}<span class="cnt">${items.length}</span>${nsel ? `<span class="pill s-ok">${nsel}</span>` : ''}</summary><div class="rplist">${items.map(i => `<button class="rprow ${sel_.has(i.ref) ? 'on' : ''}" data-act="pickRef" data-v="${esc(i.ref)}" data-s="${esc(norm(i.ref + ' ' + i.model + ' ' + c))}">${watchSvg(i.ref, 34)}<span class="rpt"><b>${esc(i.model)}</b><span class="mono">${esc(i.ref)}</span></span>${i.disc && !allDisc ? pill('Hors catalogue', '') : ''}<span class="tick">${icon('check', 18)}</span></button>`).join('')}</div></details>`; }).join('')}
+  <div class="form" style="margin-top:14px"><label class="full">Référence absente de la liste<span style="display:flex;gap:8px"><input class="inp mono" id="rp_new" placeholder="ex. M7939A1A0NU-0003"><button class="btn" data-act="refAddManual">Ajouter</button></span></label></div></div>
+  <div class="mf"><button class="btn pri" data-act="refPickDone"><span>Valider la sélection (<b id="rp_n">${sel_.size}</b>)</span></button></div>`;
+}
+function natPicker() {
+  const cur = vf().country; const known = new Set(Object.values(REGIONS).flat());
+  const extra = [...new Set(Object.values(COUNTRIES))].filter(c => !known.has(c)).sort();
+  const regs = Object.entries(REGIONS).concat(extra.length ? [['Autres', extra]] : []);
+  return `<div class="mh"><h3>Nationalité</h3><button class="btn sm ghost" data-act="close">Fermer</button></div>
+  <div class="mb"><input class="inp" data-nq placeholder="Rechercher un pays" autocomplete="off">
+  ${regs.map(([r, list]) => `<details class="acc" ${list.includes(cur) || r === 'Europe' ? 'open' : ''}><summary><span>${esc(r)}</span><span class="cnt">${list.length}</span></summary><div class="natlist">${[...list].sort((a, b) => a.localeCompare(b, 'fr')).map(c => `<button class="chip ${c === cur ? 'on' : ''}" data-act="natSet" data-v="${esc(c)}" data-s="${esc(norm(c))}">${esc(c)}</button>`).join('')}</div></details>`).join('')}
+  <div class="form" style="margin-top:14px"><label class="full">Pays absent de la liste<span style="display:flex;gap:8px"><input class="inp" id="nat_new" placeholder="Nom du pays"><button class="btn" data-act="natManual">Valider</button></span></label></div></div>`;
 }
 
 /* ===================== envies / liste d'attente ===================== */
@@ -971,7 +1066,7 @@ function vStock() {
   arr.sort((a, b) => (a.arrival || '').localeCompare(b.arrival || ''));
   const inS = vals('stock').filter(p => p.status === 'stock');
   const wanted = new Map(); for (const w of vals('wishes')) if (w.status === 'attente') wanted.set(w.ref, (wanted.get(w.ref) || 0) + 1);
-  for (const v of vals('visits')) if (v.ref && v.result !== 'vendu' && v.date >= addDays(t, -90)) wanted.set(v.ref, (wanted.get(v.ref) || 0) + 1);
+  for (const v of vals('visits')) if (v.result !== 'vendu' && v.date >= addDays(t, -90)) for (const r of vrefs(v)) wanted.set(r, (wanted.get(r) || 0) + 1);
   const inRefs = new Set(inS.map(p => p.ref));
   const missing = [...wanted].filter(([r]) => !inRefs.has(r)).map(([r, n]) => ({ label: refInfo(r).model, v: n, txt: `${n} demande${n > 1 ? 's' : ''}` })).sort((a, b) => b.v - a.v).slice(0, 10);
   const byColl = [...groupBy(inS, p => refInfo(p.ref).coll)].map(([c, a]) => ({ label: c, v: a.length, txt: `${a.length} · ${keur(sum(a, p => num(p.price) || refInfo(p.ref).price))}` })).sort((a, b) => b.v - a.v);
@@ -1064,7 +1159,7 @@ function vSettings() {
     <div style="margin-top:10px"><button class="btn danger" data-act="wipe">Effacer toutes les données</button></div></div>`)}
   ${panel("Journal d'activité", `<div class="tw" style="max-height:360px"><table><tbody>${D().log.slice(0, 150).map(l => `<tr><td class="num nowrap">${esc(new Date(l.t).toLocaleString('fr-FR'))}</td><td>${esc(l.msg)}</td></tr>`).join('') || `<tr><td>${emptyMsg('Aucune activité.')}</td></tr>`}</tbody></table></div>`)}
   </div>
-  ${panel(`Catalogue des références (${Object.keys(D().catalog).length})`, `<div class="b filters" style="margin:0"><input class="inp grow" data-f="catq" placeholder="Rechercher une référence" value="${esc(u.catq)}"><button class="btn" data-act="newRef">+ Référence</button></div><div class="tw"><table class="cards"><thead><tr><th>Modèle</th><th class="r">Prix public</th><th>Référence</th><th>Collection</th><th></th></tr></thead><tbody>${cat.map(c => `<tr class="click" data-act="editRef" data-id="${esc(c.ref)}"><td class="c1">${mdl(c.ref, 26)}</td><td class="r c2">${eur(c.price)}</td><td class="mono nolab">${esc(c.ref)}</td><td class="nolab">${esc(c.coll)}</td><td class="nolab">${DARING.has(c.ref) ? pill('Daring', 's-info') : ''}</td></tr>`).join('')}</tbody></table></div>`)}`;
+  ${panel(`Catalogue des références (${Object.keys(D().catalog).length})`, `<div class="b filters" style="margin:0"><input class="inp grow" data-f="catq" placeholder="Rechercher une référence" value="${esc(u.catq)}"><button class="btn" data-act="newRef">+ Référence</button></div><div class="tw"><table class="cards"><thead><tr><th>Modèle</th><th class="r">Prix public</th><th>Référence</th><th>Collection</th><th></th></tr></thead><tbody>${cat.map(c => `<tr class="click" data-act="editRef" data-id="${esc(c.ref)}"><td class="c1">${mdl(c.ref, 26)}</td><td class="r c2">${eur(c.price)}</td><td class="mono nolab">${esc(c.ref)}</td><td class="nolab">${esc(c.coll)}</td><td class="nolab">${DARING.has(c.ref) ? pill('Daring', 's-info') : ''}${c.disc ? pill('Hors catalogue', '') : ''}</td></tr>`).join('')}</tbody></table></div>`)}`;
 }
 
 /* ===================== fiche client ===================== */
@@ -1072,7 +1167,7 @@ function clientSheet(id) {
   const c = D().clients[id]; if (!c) return '';
   const st = cs(id); const ints = (ix().ints.get(id) || []); const vis = vals('visits').filter(v => v.clientId === id); const wish = vals('wishes').filter(w => w.clientId === id); const tasks = Object.values(D().tasks).filter(t => t.clientId === id).sort((a, b) => a.due.localeCompare(b.due));
   const allSales = Object.values(D().sales).filter(s => s.clientId === id).sort((a, b) => b.date.localeCompare(a.date));
-  const ev = [...allSales.map(s => ({ d: s.date, k: 'sale', t: `${s.status === 'annulee' ? 'Vente contrepassée' : 'Achat'} : ${refInfo(s.ref).model}`, x: eur(s.price) })), ...ints.map(i => ({ d: i.date, k: 'int', t: `${i.channel} : ${i.note}`, x: '' })), ...vis.map(v => ({ d: v.date, k: 'visit', t: `Passage (${v.motive}${v.ref ? ', ' + refInfo(v.ref).model : ''})`, x: v.result === 'vendu' ? 'vendu' : '' })), ...wish.map(w => ({ d: w.date, k: 'int', t: `Envie : ${refInfo(w.ref).model}`, x: STATUS[w.status] ? STATUS[w.status][0] : '' }))].sort((a, b) => b.d.localeCompare(a.d));
+  const ev = [...allSales.map(s => ({ d: s.date, k: 'sale', t: `${s.status === 'annulee' ? 'Vente contrepassée' : 'Achat'} : ${refInfo(s.ref).model}`, x: eur(s.price) })), ...ints.map(i => ({ d: i.date, k: 'int', t: `${i.channel} : ${i.note}`, x: '' })), ...vis.map(v => ({ d: v.date, k: 'visit', t: `Passage en boutique${vrefs(v).length ? ' : ' + vrefs(v).map(r => refInfo(r).model).join(', ') : ''}`, x: RES_LABEL[v.result] || '' })), ...wish.map(w => ({ d: w.date, k: 'int', t: `Envie : ${refInfo(w.ref).model}`, x: STATUS[w.status] ? STATUS[w.status][0] : '' }))].sort((a, b) => b.d.localeCompare(a.d));
   const phone = c.phone ? esc(c.phone) : '–';
   return `<div class="mh"><h3>${esc(c.name)} ${tierPill(st.tier)} ${c.consent ? pill('Consentement', 's-ok') : pill('Sans consentement', '')}</h3><button class="btn sm ghost" data-act="close" aria-label="Fermer">Fermer</button></div>
   <div class="mb"><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"><button class="btn sm" data-act="editClient" data-id="${esc(id)}">Modifier</button><button class="btn sm" data-act="msg" data-id="${esc(id)}">Message</button><button class="btn sm" data-act="newInt" data-id="${esc(id)}">+ Échange</button><button class="btn sm" data-act="newWish" data-id="${esc(id)}">+ Envie</button><button class="btn sm" data-act="newTask" data-id="${esc(id)}">+ Relance</button><button class="btn sm" data-act="newSale" data-id="${esc(id)}">+ Vente</button><span style="flex:1"></span><button class="btn sm danger" data-act="forget" data-id="${esc(id)}">Supprimer définitivement</button></div>
@@ -1154,14 +1249,13 @@ function pickSugg(inp, v) {
     label = refInfo(v).model; const pp = document.getElementById('f_pub'); if (pp && !num(pp.value) && refInfo(v).price) { pp.value = refInfo(v).price; recalcPrice(); }
   }
   if (hid) hid.value = v; inp.value = label; const m = inp.parentElement.querySelector('.menu'); if (m) m.remove();
-  if (inp.dataset.target === 'vref') Object.assign(S.ui.vform, { ref: v, refLabel: label });
-  if (inp.dataset.target === 'vclient') Object.assign(S.ui.vform, { clientId: v, clientLabel: label, known: 'connu' });
+  if (inp.dataset.target === 'vclient') Object.assign(vf(), { clientId: v, clientLabel: label, known: 'connu' });
 }
 function recalcPrice() { const p = $('#f_pub'), r = $('#f_rem'), x = $('#f_price'); if (p && r && x && !x.dataset.touched) x.value = Math.max(0, num(p.value) - num(r.value)) || ''; }
 
 /* ===================== formulaires ===================== */
-function saleForm(id, clientId) {
-  const s = id ? D().sales[id] : null; const x = s || { date: todayStr(), time: nowTime(), clientId: clientId || '', ref: '', serial: '', pricePublic: '', discount: '', price: '', cost: '', seller: S.ui.lastSeller || '', payment: '', taxfree: false, note: '', invoice: '' };
+function saleForm(id, clientId, preRef) {
+  const s = id ? D().sales[id] : null; const x = s || { date: todayStr(), time: nowTime(), clientId: clientId || '', ref: preRef || '', serial: '', pricePublic: preRef ? (refInfo(preRef).price || '') : '', discount: '', price: '', cost: '', seller: S.ui.lastSeller || '', payment: '', taxfree: false, note: '', invoice: '' };
   openModal(`${mh(s ? 'Vente' : 'Nouvelle vente')}<div class="mb"><div class="form">
   <label>Date<input class="inp" type="date" id="f_date" value="${esc(x.date)}"></label><label>Heure<input class="inp" type="time" id="f_time" value="${esc(x.time)}"></label>
   <label class="full">Client<span class="sugg"><input class="inp" data-sugg="client" data-target="f_client" value="${esc(clientName(x.clientId))}" placeholder="Rechercher ou créer un client" autocomplete="off" ${s ? '' : 'autofocus'}><input type="hidden" id="f_client" value="${esc(x.clientId)}"></span></label>
@@ -1422,13 +1516,24 @@ const ACTIONS = {
   newClient: () => clientForm(null), client: el => openClient(el.dataset.id), editClient: el => clientForm(el.dataset.id), saveClient: el => saveClient(el.dataset.id),
   forget: async el => { const id = el.dataset.id; const c = D().clients[id]; if (!c) return; if (!await confirmBox('Supprimer définitivement ce client ?', `Droit à l'effacement (RGPD) : la fiche de ${c.name}, ses échanges, envies, relances et passages seront supprimés. Ses ventes restent dans les chiffres mais deviennent anonymes.`, 'Supprimer définitivement', true, 'SUPPRIMER')) return;
     const d = D(); for (const s of Object.values(d.sales)) if (s.clientId === id) s.clientId = ''; for (const k of ['wishes', 'tasks', 'interactions']) for (const x of Object.values(d[k])) if (x.clientId === id) delete d[k][x.id]; for (const v of Object.values(d.visits)) if (v.clientId === id) v.clientId = ''; delete d.clients[id]; closeModal(); commit('Client supprimé définitivement (RGPD)'); toast('Client supprimé'); },
-  newVisit: () => { go('visits'); setTimeout(() => { const f = $('[data-sugg=ref]'); if (f) f.focus(); }, 30); },
-  vchip: el => { S.ui.vform[el.dataset.k] = el.dataset.v; if (el.dataset.k === 'country') { const i = $('[data-vf=country]'); if (i) i.value = ''; } render(); },
-  saveVisit: () => { const f = S.ui.vform; const ref = ($('#vref') || {}).value || ''; const cid = ($('#vclient') || {}).value || ''; const id = uid(); const country = countryOf(f.country) || titleCase(f.country || '');
-    D().visits[id] = { id, date: todayStr(), time: nowTime(), country, known: f.known, motive: f.motive, ref, result: f.result, reason: f.result === 'vendu' ? '' : f.reason, seller: f.seller, clientId: cid, note: f.note || '' };
-    if (f.result === 'relance' && cid) addAutoTask('visit:' + id, cid, 'relance', addDays(todayStr(), 2), `Relancer après passage${ref ? ' (' + refInfo(ref).model + ')' : ''}`);
-    S.ui.vform = { country: 'France', known: 'nouveau', motive: 'Achat', result: 'non', reason: '', seller: f.seller };
-    commit(`Passage enregistré : ${country || '?'}, ${f.result === 'vendu' ? 'vendu' : f.result === 'relance' ? 'à relancer' : 'pas vendu'}`); toast('Passage enregistré'); },
+  newVisit: () => { go('dash'); setTimeout(() => { const e = $('#entree'); if (e) e.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 40); },
+  vchip: el => { const f = vf(); const k = el.dataset.k, v = el.dataset.v; f[k] = (k === 'result' || k === 'reason') && f[k] === v ? '' : v; render(); },
+  vref: () => { openModal(refPicker()); S.modalCtx = { picker: 'ref' }; },
+  pickRef: el => { const f = vf(); const r = el.dataset.v; const i = f.refs.indexOf(r); if (i >= 0) f.refs.splice(i, 1); else f.refs.push(r); el.classList.toggle('on', i < 0); const n = $('#rp_n'); if (n) n.textContent = f.refs.length; },
+  refPickDone: () => { closeModal(); render(); },
+  refAddManual: () => { const r = ($('#rp_new').value || '').trim().toUpperCase(); if (!/^[A-Z0-9][A-Z0-9-]{3,}$/.test(r)) return toast('Référence invalide', 'warn'); if (!D().catalog[r]) { D().catalog[r] = { ref: r, model: r, coll: collOf(r), price: 0 }; logAct('Référence ajoutée au catalogue : ' + r); S.ver++; scheduleSave(); } const f = vf(); if (!f.refs.includes(r)) f.refs.push(r); closeModal(); render(); toast('Référence ajoutée'); },
+  vrefDel: el => { const f = vf(); f.refs = f.refs.filter(r => r !== el.dataset.v); render(); },
+  natPick: () => openModal(natPicker()),
+  natSet: el => { vf().country = el.dataset.v; closeModal(); render(); },
+  natManual: () => { const v = ($('#nat_new').value || '').trim(); if (!v) return; vf().country = countryOf(v) || titleCase(v); closeModal(); render(); },
+  saveVisit: async () => { const f = vf(); if (!f.result) return toast("Choisissez d'abord ce qui s'est passé : vente, pas de vente, simple visite…", 'warn');
+    const cid = ($('#vclient') || {}).value || f.clientId || ''; const id = uid(); const country = countryOf(f.country) || titleCase(f.country || ''); const refs = [...f.refs];
+    D().visits[id] = { id, date: todayStr(), time: nowTime(), country, known: cid ? 'connu' : f.known, motive: '', refs, ref: refs[0] || '', result: f.result, reason: f.result === 'non' ? f.reason : '', people: f.people || '1', budget: f.budget || '', seller: f.seller || '', clientId: cid, note: f.note || '' };
+    let fu = false; if (f.followUp && (f.result === 'non' || f.result === 'visite')) { if (cid) fu = addAutoTask('visit:' + id, cid, 'relance', addDays(todayStr(), 2), `Relancer après passage${refs[0] ? ' (' + refInfo(refs[0]).model + ')' : ''}`); else toast('Relance non créée : renseignez le client', 'warn'); }
+    if (f.seller) S.ui.lastSeller = f.seller; const result = f.result;
+    S.ui.vform = { country: 'France', known: 'nouveau', result: '', people: '1', refs: [], reason: '', seller: f.seller || '', note: '', budget: '', followUp: false };
+    commit(`Entrée en boutique : ${country || '?'}, ${RES_LABEL[result]}${refs.length ? ', ' + refs.map(r => refInfo(r).model).join(', ') : ''}`); toast('Entrée enregistrée' + (fu ? ' · relance prévue dans 2 jours' : ''));
+    if (result === 'vendu' && await confirmBox('Saisir la vente maintenant ?', 'Le modèle et le client de cette entrée seront déjà remplis. Vous pourrez ajouter le numéro de série et le prix.', 'Saisir la vente')) saleForm(null, cid, refs[0] || ''); },
   delVisit: async el => { if (!await confirmBox('Supprimer ce passage ?', 'Il ne comptera plus dans le taux de conversion.', 'Supprimer', true)) return; delete D().visits[el.dataset.id]; commit('Passage supprimé'); },
   newWish: el => wishForm(null, el.dataset.id), editWish: el => wishForm(el.dataset.id), saveWish: el => saveWish(el.dataset.id),
   delWish: async el => { if (!await confirmBox('Supprimer cette envie ?', 'Elle disparaîtra de la liste d\'attente.', 'Supprimer', true)) return; delete D().wishes[el.dataset.id]; commit('Envie supprimée'); },
@@ -1524,14 +1629,15 @@ function bindGlobal() {
     const t = e.target;
     if (t.dataset.sugg) { const h = document.getElementById(t.dataset.target); if (h) h.value = ''; showSugg(t); return; }
     if (t.id === 'f_pub' || t.id === 'f_rem') recalcPrice(); if (t.id === 'f_price') t.dataset.touched = '1';
-    if (t.dataset.vf) { S.ui.vform[t.dataset.vf] = t.value; return; }
+    if (t.dataset.vf) { vf()[t.dataset.vf] = t.type === 'checkbox' ? t.checked : t.value; return; }
+    if (t.dataset.pq !== undefined || t.dataset.nq !== undefined) { const q = norm(t.value); const box = t.closest('.mb'); for (const d of box.querySelectorAll('details.acc')) { let any = false; for (const b of d.querySelectorAll('[data-s]')) { const ok = !q || b.dataset.s.includes(q); b.style.display = ok ? '' : 'none'; if (ok) any = true; } d.style.display = any ? '' : 'none'; if (q) d.open = any; } return; }
     if (t.dataset.f && t.tagName === 'INPUT' && t.type !== 'date') { const u = S.ui[S.view] || (S.ui[S.view] = {}); u[t.dataset.f] = t.value; clearTimeout(ft); ft = setTimeout(render, 180); }
     if (t.id === 'm_type' || t.id === 'm_lang') updateMsg();
   });
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.dataset.f && (t.tagName === 'SELECT' || t.type === 'date')) { const u = S.ui[S.view] || (S.ui[S.view] = {}); u[t.dataset.f] = t.value; render(); }
-    if (t.dataset.vf) S.ui.vform[t.dataset.vf] = t.value;
+    if (t.dataset.vf) vf()[t.dataset.vf] = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset.set) setSetting(t.dataset.set, t.value);
     if (t.dataset.seller !== undefined) { const v = t.value.trim(); if (v) D().settings.sellers[t.dataset.seller] = v; else delete D().settings.sellers[t.dataset.seller]; commit('Nom du vendeur ' + t.dataset.seller + ' modifié'); }
     if (t.id === 'm_type' || t.id === 'm_lang') updateMsg();
