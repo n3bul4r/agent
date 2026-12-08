@@ -292,6 +292,14 @@ details.acc .cnt{font-size:12px;color:var(--mut);font-weight:500}
 .natlist{display:flex;flex-wrap:wrap;gap:7px;padding:12px 14px;border-top:1px solid var(--ln)}
 @media (max-width:1180px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 
+/* mail de fin de journée */
+.mailp{display:flex;flex-direction:column;gap:14px}
+.mailtools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mailtools .inp{width:auto}
+.mailtools .sp{flex:1}
+.mailbox{background:#fff;color:#000;border:1px solid var(--ln2);border-radius:10px;padding:18px 20px;max-height:520px;overflow:auto;user-select:text;-webkit-user-select:text}
+.mailbox p{line-height:1.45}
+
 /* ===== tablette et téléphone ===== */
 @media (max-width:980px){
   #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -377,6 +385,8 @@ details.acc .cnt{font-size:12px;color:var(--mut);font-weight:500}
   .tstats div{padding:10px}
 }
 
+a.btn{text-decoration:none}
+
 #app>#top,#app>#ticker,#app>#main{grid-column:2}
 @media (max-width:980px){#app>#top,#app>#ticker,#app>#main{grid-column:1}}
 </style>
@@ -453,6 +463,10 @@ const REGIONS = {
   'Afrique': ['Maroc', 'Tunisie', 'Algérie', 'Égypte', 'Nigeria', 'Afrique du Sud', 'Comores'],
   'Océanie': ['Australie', 'Nouvelle Zélande']
 };
+const ISO = { 'France': 'FR', 'Monaco': 'MC', 'Belgique': 'BE', 'Suisse': 'CH', 'Luxembourg': 'LU', 'Allemagne': 'DE', 'Autriche': 'AT', 'Pays Bas': 'NL', 'Royaume Uni': 'UK', 'Irlande': 'IE', 'Italie': 'IT', 'Espagne': 'ES', 'Portugal': 'PT', 'Andorre': 'AD', 'Danemark': 'DK', 'Norvège': 'NO', 'Suède': 'SE', 'Finlande': 'FI', 'Islande': 'IS', 'Pologne': 'PL', 'République tchèque': 'CZ', 'Slovaquie': 'SK', 'Hongrie': 'HU', 'Roumanie': 'RO', 'Bulgarie': 'BG', 'Croatie': 'HR', 'Slovénie': 'SI', 'Serbie': 'RS', 'Albanie': 'AL', 'Grèce': 'GR', 'Chypre': 'CY', 'Malte': 'MT', 'Estonie': 'EE', 'Lettonie': 'LV', 'Lituanie': 'LT', 'Ukraine': 'UA', 'Moldavie': 'MD', 'Russie': 'RU', 'Turquie': 'TR', 'Géorgie': 'GE', 'Arménie': 'AM', 'Azerbaïdjan': 'AZ', 'Arabie saoudite': 'SA', 'Émirats arabes unis': 'AE', 'Qatar': 'QA', 'Koweït': 'KW', 'Bahreïn': 'BH', 'Oman': 'OM', 'Liban': 'LB', 'Jordanie': 'JO', 'Israël': 'IL', 'États Unis': 'US', 'Canada': 'CA', 'Mexique': 'MX', 'Brésil': 'BR', 'Argentine': 'AR', 'Colombie': 'CO', 'Chili': 'CL', 'Pérou': 'PE', 'Chine': 'CN', 'Hong Kong': 'HK', 'Taïwan': 'TW', 'Japon': 'JP', 'Corée du Sud': 'KR', 'Singapour': 'SG', 'Inde': 'IN', 'Thaïlande': 'TH', 'Vietnam': 'VN', 'Indonésie': 'ID', 'Malaisie': 'MY', 'Philippines': 'PH', 'Kazakhstan': 'KZ', 'Maroc': 'MA', 'Tunisie': 'TN', 'Algérie': 'DZ', 'Égypte': 'EG', 'Nigeria': 'NG', 'Afrique du Sud': 'ZA', 'Comores': 'KM', 'Australie': 'AU', 'Nouvelle Zélande': 'NZ' };
+const isoOf = c => ISO[c] || (c ? norm(c).replace(/[^a-z]/g, '').slice(0, 2).toUpperCase() : '??');
+const mEur = n => { const r = Math.round(num(n) * 100) / 100; return (Number.isInteger(r) ? String(r) : r.toFixed(2).replace('.', ',')) + '€'; };
+const joinEt = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1];
 const COLL_ORDER = ['Black Bay 58', 'Black Bay 58 GMT', 'Black Bay 54', 'Black Bay', 'Black Bay Chrono', 'Black Bay GMT', 'Black Bay Pro', 'Black Bay Ceramic', 'Black Bay Bronze', 'Black Bay 68', 'Black Bay One', 'Pelagos', 'Ranger', 'Royal', '1926', 'Clair de Rose', 'Monarch', 'Northflag', 'Heritage', 'Fastrider', 'Grantour', 'Glamour', 'Style', 'Submariner vintage', 'Chronographes vintage', 'Advisor vintage', 'Autre'];
 const collRank = c => { const i = COLL_ORDER.indexOf(c); return i < 0 ? 999 : i; };
 const QUICK_COUNTRIES = ['France', 'États Unis', 'Royaume Uni', 'Italie', 'Allemagne', 'Suisse', 'Pays Bas', 'Belgique', 'Monaco', 'Arabie saoudite', 'Qatar', 'Émirats arabes unis', 'Chine', 'Russie', 'Brésil', 'Canada'];
@@ -551,25 +565,30 @@ async function readXlsx(buf) {
   const tx = el => { const ts = el.getElementsByTagName('t'); let s = ''; for (const t of ts) s += t.textContent; return s; };
   const ssx = await get('xl/sharedStrings.xml'); const shared = [];
   if (ssx) for (const si of xml(ssx).getElementsByTagName('si')) shared.push(tx(si));
-  let sheetPath = 'xl/worksheets/sheet1.xml';
+  const paths = [];
   try {
-    const wb = xml(await get('xl/workbook.xml')); const s1 = wb.getElementsByTagName('sheet')[0];
-    const rid = s1 && (s1.getAttribute('r:id') || s1.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id'));
-    const rels = xml(await get('xl/_rels/workbook.xml.rels'));
-    for (const r of rels.getElementsByTagName('Relationship')) if (r.getAttribute('Id') === rid) { const t = r.getAttribute('Target'); sheetPath = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, ''); }
-  } catch (e) { /* première feuille par défaut */ }
-  const sx = await get(sheetPath); if (!sx) throw new Error('Feuille introuvable dans le classeur');
-  const rows = [];
-  for (const row of xml(sx).getElementsByTagName('row')) {
-    const arr = [];
-    for (const c of row.getElementsByTagName('c')) {
-      const r = c.getAttribute('r'); const t = c.getAttribute('t'); const vEl = c.getElementsByTagName('v')[0]; let v = vEl ? vEl.textContent : null;
-      if (t === 's') v = shared[+v] ?? ''; else if (t === 'inlineStr') v = tx(c); else if (t === 'b') v = v === '1'; else if (t === 'str' || t === 'e') v = v ?? ''; else if (v !== null) v = Number(v);
-      arr[r ? colIdx(r) : arr.length] = v;
+    const rels = xml(await get('xl/_rels/workbook.xml.rels')); const map = {};
+    for (const r of rels.getElementsByTagName('Relationship')) { const t = r.getAttribute('Target') || ''; map[r.getAttribute('Id')] = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, ''); }
+    for (const sh of xml(await get('xl/workbook.xml')).getElementsByTagName('sheet')) { const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id'); if (map[rid]) paths.push(map[rid]); }
+  } catch (e) { /* ordre par défaut */ }
+  if (!paths.length) paths.push('xl/worksheets/sheet1.xml');
+  let best = null, bestN = -1;
+  for (const p of paths) {
+    const sx = await get(p); if (!sx) continue; const rows = [];
+    for (const row of xml(sx).getElementsByTagName('row')) {
+      const arr = [];
+      for (const c of row.getElementsByTagName('c')) {
+        const r = c.getAttribute('r'); const t = c.getAttribute('t'); const vEl = c.getElementsByTagName('v')[0]; let v = vEl ? vEl.textContent : null;
+        if (t === 's') v = shared[+v] ?? ''; else if (t === 'inlineStr') v = tx(c); else if (t === 'b') v = v === '1'; else if (t === 'str' || t === 'e') v = v ?? ''; else if (v !== null) v = Number(v);
+        arr[r ? colIdx(r) : arr.length] = v;
+      }
+      rows.push(arr);
     }
-    rows.push(arr);
+    const n = rows.filter(r => r.some(v => v !== null && v !== undefined && v !== '')).length;
+    if (n > bestN) { best = rows; bestN = n; }
   }
-  return rows;
+  if (!best) throw new Error('Feuille introuvable dans le classeur');
+  return best;
 }
 function readCsv(text) {
   text = text.replace(/^﻿/, ''); const first = text.split(/\r?\n/)[0] || '';
@@ -614,16 +633,18 @@ function pick(r, hm, ...names) { for (const n of names) { const k = norm(n); if 
 
 /* ===================== état et modèle ===================== */
 const S = { key: null, salt: null, iter: KDF_ITER, data: null, store: null, ver: 0, view: 'dash', dirty: false, saving: false, lastSaved: null, saveErr: null, ui: {} };
-const DEFAULT_SETTINGS = () => ({ boutique: 'Tudor Cannes', sellers: {}, goal: { ca: 110000, pcs: 26 }, goals: {}, tiers: { vic: 10000, or: 5000 }, lockMin: 10, stockAge: 180 });
+const PAY_MODES = ['TPE FR', 'TPE HT', 'VIREMENT', 'ESPÈCES', 'ACOMPTE SOLDE', 'CHÈQUE', 'FINANCEMENT'];
+const DEFAULT_PAYMAP = () => ({ 'Cartes (Eu)': 'TPE FR', 'AMEX': 'TPE HT', 'VIREMENT (Eu)': 'VIREMENT', 'Espèces Euros': 'ESPÈCES', 'COMPTABLE': 'COMPTABLE', 'Acompte': 'ACOMPTE SOLDE' });
+const DEFAULT_SETTINGS = () => ({ boutique: 'Tudor Cannes', sellers: {}, goal: { ca: 110000, pcs: 26 }, goals: {}, tiers: { vic: 10000, or: 5000 }, lockMin: 10, stockAge: 180, mailSign: 'Mehdi et Louis', mailTo: '', payMap: DEFAULT_PAYMAP() });
 function emptyData() {
   const catalog = {};
   for (const [ref, model, price] of CATALOG) catalog[ref] = { ref, model, coll: collOf(ref), price };
   for (const [ref, model, coll] of DISC) catalog[ref] = { ref, model, coll, price: 0, disc: true };
-  return { v: 1, created: new Date().toISOString(), settings: DEFAULT_SETTINGS(), catalog, clients: {}, sales: {}, visits: {}, wishes: {}, stock: {}, tasks: {}, interactions: {}, log: [] };
+  return { v: 1, created: new Date().toISOString(), settings: DEFAULT_SETTINGS(), catalog, clients: {}, sales: {}, visits: {}, wishes: {}, stock: {}, tasks: {}, interactions: {}, days: {}, log: [] };
 }
 function migrate(d) {
   const base = emptyData();
-  for (const k of ['clients', 'sales', 'visits', 'wishes', 'stock', 'tasks', 'interactions', 'catalog']) if (!d[k] || typeof d[k] !== 'object') d[k] = k === 'catalog' ? base.catalog : {};
+  for (const k of ['clients', 'sales', 'visits', 'wishes', 'stock', 'tasks', 'interactions', 'catalog', 'days']) if (!d[k] || typeof d[k] !== 'object') d[k] = k === 'catalog' ? base.catalog : {};
   if (!Array.isArray(d.log)) d.log = [];
   for (const [ref, c] of Object.entries(base.catalog)) if (!d.catalog[ref]) d.catalog[ref] = c;
   d.settings = Object.assign(DEFAULT_SETTINGS(), d.settings || {});
@@ -631,6 +652,7 @@ function migrate(d) {
   d.settings.goal = Object.assign({ ca: 110000, pcs: 26 }, d.settings.goal || {});
   if (!d.settings.goals || typeof d.settings.goals !== 'object') d.settings.goals = {};
   if (!d.settings.sellers || typeof d.settings.sellers !== 'object') d.settings.sellers = {};
+  d.settings.payMap = Object.assign(DEFAULT_PAYMAP(), d.settings.payMap || {});
   d.v = 1; return d;
 }
 const D = () => S.data;
@@ -724,41 +746,51 @@ const dueTasks = () => { const t = todayStr(); return openTasks().filter(x => x.
 /* ---------- import des ventes (export caisse) ---------- */
 function importSales(rows) {
   const h = findHeader(rows, ['date', 'reference']); if (h < 0) throw new Error("En-têtes introuvables : il faut au moins les colonnes Date et Référence");
-  const hm = headerMap(rows[h]); const d = D();
+  const hm = headerMap(rows[h]); const d = D(); const P = (r, ...n) => pick(r, hm, ...n);
   const lines = [];
   for (let i = h + 1; i < rows.length; i++) {
-    const r = rows[i] || []; const date = xlDate(pick(r, hm, 'Date')); const ref = String(pick(r, hm, 'Référence fournisseur', 'Ref fournisseur', 'Référence') || '').trim().toUpperCase();
+    const r = rows[i] || []; const date = xlDate(P(r, 'Date de vente', 'Date', 'Date vente', 'Date de pièce'));
+    const ref = String(P(r, 'Référence fournisseur', 'Ref fournisseur', 'Référence', 'Reference') || '').trim().toUpperCase();
     if (!date || !ref) continue;
-    const cand = [pick(r, hm, 'Code pays'), pick(r, hm, 'Pays'), pick(r, hm, 'Ville')];
+    const lineTot = num(P(r, 'Prix vendu ligne')); let qty = num(P(r, 'Quantité', 'Qte', 'Qté', 'Quantite')); if (!qty) qty = lineTot < 0 ? -1 : 1;
+    const cand = [P(r, 'Code pays'), P(r, 'Pays'), P(r, 'Ville')];
     let country = ''; let ci = -1; for (let k = 0; k < cand.length; k++) { const c = countryOf(cand[k]); if (c) { country = c; ci = k; break; } }
-    let city = ''; const pv = String(pick(r, hm, 'Pays') || ''), vv = String(pick(r, hm, 'Ville') || '');
+    let city = ''; const pv = String(P(r, 'Pays') || ''), vv = String(P(r, 'Ville') || '');
     if (ci === 0 && pv && !countryOf(pv)) city = pv; else if (vv && !countryOf(vv) && vv.length > 3) city = vv;
-    const pub = num(pick(r, hm, 'Prix de vente')); const price = num(pick(r, hm, 'Prix vendu', 'Prix vendu ligne', 'Montant')) || pub;
-    lines.push({ date, time: xlTime(pick(r, hm, 'Heure')), invoice: String(pick(r, hm, 'N° facture', 'No facture', 'Facture') || ''), ref, serial: String(pick(r, hm, 'Gravure', 'Numéro de série', 'Serie') || '').trim().toUpperCase(),
-      lib: String(pick(r, hm, 'Libelle', 'Libellé', 'Désignation') || ''), pricePublic: pub || price, discount: num(pick(r, hm, 'Remise')), price, priceHT: num(pick(r, hm, 'Prix vendu HT')) || Math.round(price / 1.2 * 100) / 100,
-      cost: num(pick(r, hm, 'Prix achat HT')), seller: String(pick(r, hm, 'Vendeur') || '').trim(), posId: String(pick(r, hm, 'No Client', 'N° client', 'Code client') || '').trim(), cname: String(pick(r, hm, 'Nom Client', 'Client') || '').trim(),
-      cp: String(pick(r, hm, 'C.P.', 'CP', 'Code postal') || '').trim(), city: titleCase(city), country, email: String(pick(r, hm, 'Email', 'E-mail', 'Mail') || '').trim().toLowerCase() });
+    const pub = Math.abs(num(P(r, 'PVTTC', 'Prix de vente', 'Prix public'))); const price = Math.abs(num(P(r, 'Prix vendu', 'Montant'))) || Math.abs(lineTot) || pub;
+    const pays = [];
+    for (let k = 1; k <= 6; k++) { const m = String(P(r, 'Règlement ' + k, 'Réglement ' + k, 'Reglement ' + k) || '').trim(); const a = Math.abs(num(P(r, 'Montant règlement ' + k, 'Montant reglement ' + k, 'Montant ' + k))); if (m && a) pays.push({ m, a }); }
+    const ac = Math.abs(num(P(r, 'Ac/Av soldé'))); if (ac) pays.push({ m: 'Acompte', a: ac });
+    lines.push({ idx: i, date, time: xlTime(P(r, 'Heure')), qty, ticket: num(P(r, 'N° de ticket de caisse', 'N° ticket', 'Ticket')), invoice: String(P(r, 'N° facture', 'No facture', 'Facture', 'N° de ticket de caisse') || ''), ref,
+      serial: String(P(r, 'Gravure', 'N° gravure', 'Numéro de série', 'Série', 'Serie') || '').trim().toUpperCase(),
+      lib: String(P(r, 'Libelle', 'Libellé', 'Libellé article', 'Désignation') || ''), pricePublic: pub || price, discount: Math.abs(num(P(r, 'Remise', 'Remise unitaire'))), price, priceHT: Math.abs(num(P(r, 'Prix vendu HT'))) || Math.round(price / 1.2 * 100) / 100,
+      cost: Math.abs(num(P(r, 'Prix achat HT'))), seller: String(P(r, 'Vendeur') || '').trim(), posId: String(P(r, 'No Client', 'N° client', 'Numéro client', 'Code client') || '').trim(), cname: String(P(r, 'Nom Client', 'Nom du client', 'Client') || '').trim(),
+      cp: String(P(r, 'C.P.', 'CP', 'Code postal') || '').trim(), city: titleCase(city), country, email: String(P(r, 'Email', 'E-mail', 'Mail') || '').trim().toLowerCase(), exp: norm(P(r, 'Export')).includes('export'), pays });
   }
-  if (!lines.length) throw new Error('Aucune ligne de vente trouvée dans le fichier');
+  if (!lines.length) throw new Error('Aucune ligne de vente trouvée : vérifiez que le fichier contient les colonnes Date de vente, Référence fournisseur et N° gravure');
   const groups = groupBy(lines, l => l.serial || `${l.invoice}|${l.ref}|${l.date}`);
-  const rep = { lines: lines.length, sales: 0, added: 0, updated: 0, reversed: 0, clients: 0, tasks: 0, refs: 0 };
+  const rep = { lines: lines.length, sales: 0, added: 0, updated: 0, reversed: 0, cancelled: 0, clients: 0, tasks: 0, refs: 0 };
   const bySer = new Map(), byKey = new Map(); for (const s of Object.values(d.sales)) { if (s.serial) bySer.set(s.serial, s); if (s.importKey) byKey.set(s.importKey, s); }
+  const manual = Object.values(d.sales).filter(s => !s.importKey && s.source === 'manuel');
   for (const [key, arr] of groups) {
-    arr.sort((a, b) => (a.date + a.time + a.invoice).localeCompare(b.date + b.time + b.invoice));
-    const l = arr[arr.length - 1]; rep.reversed += arr.length - 1; rep.sales++;
+    arr.sort((a, b) => a.date.localeCompare(b.date) || (a.ticket - b.ticket) || a.time.localeCompare(b.time) || a.idx - b.idx);
+    const net = sum(arr, l => Math.sign(l.qty)); const pos = arr.filter(l => l.qty > 0); const l = pos.length ? pos[pos.length - 1] : arr[arr.length - 1];
+    const cancelled = net <= 0; rep.reversed += arr.length - 1; rep.sales++; if (cancelled) rep.cancelled++;
     let clientId = '';
     if (l.posId || l.cname) {
-      clientId = l.posId ? 'P' + l.posId.replace(/[^\w-]/g, '') : 'N' + norm(l.cname).replace(/[^a-z0-9]/g, '').slice(0, 30);
+      clientId = l.posId ? 'P' + l.posId.replace(/\.0$/, '').replace(/[^\w-]/g, '') : 'N' + norm(l.cname).replace(/[^a-z0-9]/g, '').slice(0, 30);
       const nm = splitName(l.cname); const ex = d.clients[clientId];
       if (!ex) { d.clients[clientId] = { id: clientId, posId: l.posId, name: nm.name || 'Client ' + l.posId, first: nm.first, last: nm.last, email: l.email, phone: '', cp: l.cp, city: l.city, country: l.country, lang: l.country && l.country !== 'France' ? 'EN' : 'FR', birthday: '', consent: false, notes: '', tags: [], created: todayStr(), source: 'import' }; rep.clients++; }
       else { for (const [k, v] of [['email', l.email], ['cp', l.cp], ['city', l.city], ['country', l.country]]) if (v && !ex[k]) ex[k] = v; }
     }
     if (!d.catalog[l.ref]) { d.catalog[l.ref] = { ref: l.ref, model: shortModel(l.lib), coll: collOf(l.ref), price: l.pricePublic }; rep.refs++; }
-    const exist = l.serial ? bySer.get(l.serial) : byKey.get(key);
-    const core = { date: l.date, time: l.time, invoice: l.invoice, ref: l.ref, serial: l.serial, pricePublic: l.pricePublic, discount: l.discount, price: l.price, priceHT: l.priceHT, cost: l.cost, seller: l.seller, clientId, importKey: key, reversals: arr.length - 1 };
-    if (exist) { Object.assign(exist, core); rep.updated++; }
-    else { const id = uid(); d.sales[id] = Object.assign({ id, status: 'ok', source: 'import', payment: '', taxfree: false, note: '' }, core); if (l.serial) bySer.set(l.serial, d.sales[id]); byKey.set(key, d.sales[id]); rep.added++; rep.tasks += tasksForSale(d.sales[id], true); }
-    if (l.serial) for (const p of Object.values(d.stock)) if (p.serial === l.serial && p.status !== 'vendu') p.status = 'vendu';
+    let exist = l.serial ? bySer.get(l.serial) : byKey.get(key);
+    if (!exist) { const mi = manual.findIndex(s => s.date === l.date && s.ref === l.ref && (!s.serial || s.serial === l.serial)); if (mi >= 0) { exist = manual[mi]; manual.splice(mi, 1); } }
+    const core = { date: l.date, time: l.time || (exist && exist.date === l.date ? exist.time : ''), invoice: l.invoice, ref: l.ref, serial: l.serial, pricePublic: l.pricePublic, discount: l.discount, price: l.price, priceHT: l.priceHT, cost: l.cost, seller: l.seller, clientId: clientId || (exist ? exist.clientId : ''), importKey: key, reversals: arr.length - 1, taxfree: l.exp };
+    if (l.pays.length) { core.posPays = l.pays; core.pays = []; }
+    if (exist) { Object.assign(exist, core); if (cancelled) exist.status = 'annulee'; rep.updated++; }
+    else { const id = uid(); d.sales[id] = Object.assign({ id, status: cancelled ? 'annulee' : 'ok', source: 'import', payment: '', note: '' }, core); if (l.serial) bySer.set(l.serial, d.sales[id]); byKey.set(key, d.sales[id]); rep.added++; if (!cancelled) rep.tasks += tasksForSale(d.sales[id], true); }
+    if (l.serial && !cancelled) for (const p of Object.values(d.stock)) if (p.serial === l.serial && p.status !== 'vendu') p.status = 'vendu';
   }
   return rep;
 }
@@ -768,7 +800,7 @@ function importClients(rows) {
   const hm = headerMap(rows[h]); const d = D(); const rep = { added: 0, updated: 0 };
   for (let i = h + 1; i < rows.length; i++) {
     const r = rows[i] || []; const nom = String(pick(r, hm, 'NOM', 'Nom') || '').trim(); if (!nom) continue;
-    const pre = String(pick(r, hm, 'PRENOM', 'Prénom') || '').trim(); const pos = String(pick(r, hm, 'NUMERO', 'No Client', 'N° client', 'Code client', 'Code') || '').trim();
+    const pre = String(pick(r, hm, 'PRENOM', 'Prénom') || '').trim(); const pos = String(pick(r, hm, 'NUMERO', 'No Client', 'N° client', 'Numéro client', 'Code client', 'Code') || '').trim();
     const id = pos ? 'P' + pos.replace(/\.0$/, '').replace(/[^\w-]/g, '') : 'N' + norm(nom + pre).replace(/[^a-z0-9]/g, '').slice(0, 30);
     const first = titleCase(pre), last = COMPANY.test(nom) ? nom : nom.toUpperCase();
     const country = countryOf(pick(r, hm, 'PAYS', 'Pays', 'Nationalité')) || ''; const ca = num(pick(r, hm, 'CA TTC', 'CA', 'Chiffre d\'affaires'));
@@ -796,6 +828,53 @@ function fillTpl(type, c, model, seller) {
   return t.replace(/\{prenom\}/g, (c && (c.first || c.name)) || '').replace(/\{modele\}/g, model || 'montre').replace(/\{boutique\}/g, D().settings.boutique).replace(/\{vendeur\}/g, sellerName(seller) || '');
 }
 const waLink = (phone, text) => { let p = String(phone || '').replace(/[^\d+]/g, ''); if (/^0\d{9}$/.test(p)) p = '33' + p.slice(1); p = p.replace(/^\+/, '').replace(/^00/, ''); return p.length >= 8 ? `https://wa.me/${p}?text=${encodeURIComponent(text)}` : ''; };
+
+/* ---------- règlements et mail de fin de journée ---------- */
+function payLabel(m) { const map = D().settings.payMap || {}; const k = Object.keys(map).find(x => norm(x) === norm(m)); return k ? map[k] : String(m).toUpperCase(); }
+function salePays(s) {
+  if (Array.isArray(s.pays) && s.pays.length) return s.pays;
+  if (Array.isArray(s.posPays) && s.posPays.length) return s.posPays.map(p => ({ m: payLabel(p.m), a: p.a }));
+  if (s.payment) return [{ m: ({ carte: 'TPE FR', especes: 'ESPÈCES', virement: 'VIREMENT', cheque: 'CHÈQUE', financement: 'FINANCEMENT' })[norm(s.payment)] || String(s.payment).toUpperCase(), a: num(s.price) }];
+  return [];
+}
+function mailName(ref) {
+  const c = D().catalog[ref] || {}; if (c.mail) return c.mail;
+  let base = String(c.model || ref).split(',')[0].replace(/[«»"]/g, '').replace(/\s+/g, ' ').trim(); const mm = /(\d{2})\s*mm/.exec(c.model || '');
+  if (mm && /^(Royal|1926|Clair de Rose|Ranger|Black Bay One|Black Bay)$/i.test(base)) base += ' ' + mm[1];
+  return /^Black Bay/i.test(base) ? base : 'Tudor ' + base;
+}
+function crmAuto(date) {
+  const arr = vals('interactions').filter(i => i.date === date); if (!arr.length) return 'Aucun appel';
+  const by = groupBy(arr, i => i.channel || 'Appel');
+  return joinEt([...by].map(([ch, a]) => ch === 'Appel' ? `${a.length} appel${a.length > 1 ? 's' : ''}` : `${a.length} ${ch}`));
+}
+function buildMail(date) {
+  const d = D(); const st = d.settings; const day = (d.days || {})[date] || {};
+  const ok = Object.values(d.sales).filter(s => s.status !== 'annulee');
+  const sales = ok.filter(s => s.date === date).sort((a, b) => (a.time || '99').localeCompare(b.time || '99') || num(a.invoice) - num(b.invoice));
+  const month = ok.filter(s => s.date.slice(0, 7) === date.slice(0, 7) && s.date <= date);
+  const pays = new Map(); for (const s of sales) for (const p of salePays(s)) pays.set(p.m, (pays.get(p.m) || 0) + num(p.a));
+  const vis = vals('visits').filter(v => v.date === date).sort((a, b) => a.time.localeCompare(b.time));
+  const no = new Map(sales.map((s, i) => [s.id, i + 1])); const linked = new Set(vis.map(v => v.saleId).filter(id => no.has(id))); const free = sales.filter(s => !linked.has(s.id)).map(s => s.id);
+  const item = v => {
+    if (v.result === 'vendu') { const id = v.saleId && no.has(v.saleId) ? v.saleId : free.shift(); return id ? `Vente ${no.get(id)}.` : 'Vente'; }
+    const refs = vrefs(v).map(mailName); if (refs.length) return refs.join(', ');
+    if (v.note) return v.note;
+    return { visite: 'Visite courtoisie', sav: 'SAV', retrait: 'Retrait', non: 'Pas de vente' + (v.reason ? ' (' + v.reason.toLowerCase() + ')' : '') }[v.result] || 'Visite';
+  };
+  const nat = new Map(); for (const v of vis) { const k = isoOf(v.country); if (!nat.has(k)) nat.set(k, []); nat.get(k).push(item(v)); }
+  const natL = [...nat].sort((a, b) => b[1].length - a[1].length).map(([k, a]) => `${a.length} ${k} : ${a.join(' – ')}`);
+  const saleL = sales.map(s => `Une vente${s.taxfree ? ' export' : ''} d’une ${mailName(s.ref)} : ${mEur(s.price)}`);
+  const B = [{ p: 'Bonjour,' }, { t: 'CA', v: mEur(sum(sales, s => num(s.price))) }, { t: 'TRANSACTIONS', v: String(sales.length) }];
+  if (saleL.length) B.push({ lines: saleL });
+  B.push({ t: 'TOTAUX MODES DE PAIEMENT', v: joinEt([...pays].map(([m, a]) => `${m} – ${mEur(a)}`)) || 'aucun' }, { t: 'CUMUL MOIS', v: mEur(sum(month, s => num(s.price))) }, { t: 'TRAFFIC ET INTERETS', v: `${vis.length} entrée${vis.length > 1 ? 's' : ''}` });
+  for (const n of natL) B.push({ p: n });
+  B.push({ t: 'CRM', v: day.crm || crmAuto(date) }, { t: 'AUTRES INFORMATIONS', v: day.other || 'RAS' }, { lines: ['Belle soirée,', '', st.mailSign || ''] });
+  const text = B.map(b => b.lines ? b.lines.join('\n') : b.t ? `${b.t} : ${b.v}` : b.p).join('\n\n');
+  const T = t => `<span style="color:#c00000;font-weight:bold;text-decoration:underline">${esc(t)}</span>`;
+  const html = `<div style="font-family:Calibri,Arial,sans-serif;font-size:11pt;color:#000000">${B.map(b => `<p style="margin:0 0 12px 0">${b.lines ? b.lines.map(esc).join('<br>') : b.t ? `${T(b.t)} : ${esc(b.v)}` : esc(b.p)}</p>`).join('')}</div>`;
+  return { text, html, sales: sales.length, visits: vis.length };
+}
 
 /* ===================== icônes et cadrans ===================== */
 const IC = {
@@ -872,6 +951,7 @@ function vDash() {
   if (!V.length && !Object.keys(D().clients).length) return `<div class="head"><h2>Bienvenue dans le terminal ${esc(D().settings.boutique)}</h2></div>
     <div class="grid g2">${panel('Pour commencer', `<div class="b"><p>Importez l'export des ventes de la caisse (fichier Excel comme Ventes2026.xlsx). Les contrepassations et refacturations sont détectées automatiquement grâce au numéro de série.</p><p class="hint">Les données restent chiffrées avec votre phrase secrète. Personne d'autre ne peut les lire.</p><button class="btn pri" data-act="import">Importer un fichier</button> <button class="btn" data-act="newSale">Saisir une vente</button> <button class="btn" data-act="newClient">Créer un client</button></div>`)}
     ${panel('Entrée en boutique', visitEntry())}
+    ${panel('Mail de fin de journée', mailPanel())}
     ${panel('Raccourcis clavier', `<div class="b"><div class="kv"><dt>1 à 9</dt><dd>Changer de vue</dd><dt>/</dt><dd>Rechercher</dd><dt>N</dt><dd>Nouvelle vente</dd><dt>C</dt><dd>Nouveau client</dd><dt>P</dt><dd>Nouveau passage</dd><dt>L</dt><dd>Verrouiller</dd><dt>Échap</dt><dd>Fermer une fenêtre</dd></div></div>`)}</div>`;
   const t = todayStr(), y = +t.slice(0, 4), ym = t.slice(0, 7);
   const yr = salesOfYear(y), ly = salesOfYear(y - 1), mon = V.filter(s => s.date.startsWith(ym)), wk = V.filter(s => s.date >= isoWeekStart() && s.date <= t), day = V.filter(s => s.date === t);
@@ -905,6 +985,7 @@ function vDash() {
   const lastT = `<div class="list">${last.map(s => `<div class="li click" data-act="sale" data-id="${esc(s.id)}">${watchSvg(s.ref, 34)}<span class="sp"><span class="t">${esc(refInfo(s.ref).model)}</span><div class="d">${esc(clientName(s.clientId) || 'Client non renseigné')} · ${esc(fmtDs(s.date))}${s.seller ? ' · ' + esc(sellerName(s.seller)) : ''}</div></span><b class="num">${eur(s.price)}</b></div>`).join('')}</div>`;
   return `<div class="head"><h2>Tableau de bord</h2><span class="sp"></span><button class="btn opt" data-act="newVisit">${icon('visits', 16)} Passage</button><button class="btn opt" data-act="newClient">${icon('clients', 16)} Client</button><button class="btn pri opt" data-act="newSale">${icon('plus', 16)} Vente</button></div>${k}
   <div class="grid g21 mb16" id="entree">${panel('Entrée en boutique', visitEntry(), `<button class="btn sm ghost" data-act="go" data-v="visits">Historique</button>`)}${panel("Aujourd'hui en boutique", todayEntries())}</div>
+  <div class="mb16" id="mail">${panel('Mail de fin de journée', mailPanel())}</div>
   <div class="grid g2 mb16">${chart}${alerts}</div>
   <div class="mb16">${panel(`Meilleures ventes · ${y}`, topW, `<button class="btn sm ghost" data-act="go" data-v="analyses">Classement complet</button>`)}</div>
   <div class="grid g3 mb16">${panel('Dernières ventes', lastT)}${panel(`Collections · ${y}`, bars(coll))}${panel('Vendeurs · ce mois', bars(sell))}</div>
@@ -1017,6 +1098,20 @@ function vVisits() {
   <div class="grid g21 mb16">${panel('Nouvelle entrée', visitEntry())}<div class="grid">${panel('Résultats', bars(byRes))}${panel('Raisons de non vente', bars(reasons))}</div></div>
   <div class="grid g3 mb16">${panel('Modèles demandés', bars(askedL))}${panel('Nationalités et conversion', bars(nat))}${panel('Affluence par heure', colsChart(byHour, null, byHour.map((_, i) => (i + 10) + 'h')))}</div>
   ${panel('Historique des entrées', `<div class="tw"><table class="cards"><thead><tr><th>Nationalité</th><th>Résultat</th><th>Date</th><th>Personnes</th><th>Client</th><th>Modèles</th><th>Raison</th><th>Vendeur</th><th>Note</th><th></th></tr></thead><tbody>${arr.slice(0, 400).map(v => `<tr><td class="c1">${esc(v.country || 'Nationalité ?')}</td><td class="c2">${resPill(v.result)}</td><td class="num nolab">${esc(fmtDs(v.date))} ${esc(v.time)}</td><td class="r">${esc(v.people || '1')}</td><td class="ell nolab">${v.clientId ? `<a href="#" data-act="client" data-id="${esc(v.clientId)}">${esc(clientName(v.clientId))}</a>` : esc(v.known === 'connu' ? 'Déjà client' : 'Nouveau')}</td><td class="ell">${esc(vrefs(v).map(r => refInfo(r).model).join(', '))}</td><td>${esc(v.reason)}</td><td>${esc(sellerName(v.seller))}</td><td class="ell">${esc(v.note)}</td><td class="cx"><button class="btn sm ghost" data-act="delVisit" data-id="${esc(v.id)}">Supprimer</button></td></tr>`).join('') || `<tr><td colspan="10" class="cx">${emptyMsg('Aucune entrée enregistrée sur la période.')}</td></tr>`}</tbody></table></div>`)}`;
+}
+
+/* ---------- mail de fin de journée ---------- */
+const mailDate = () => S.ui.mailDate || todayStr();
+const payKeys = () => { const k = new Set(Object.keys(D().settings.payMap || {})); for (const s of vals('sales')) for (const p of s.posPays || []) k.add(p.m); return [...k]; };
+function mailPanel() {
+  const date = mailDate(); const m = buildMail(date); const day = (D().days || {})[date] || {}; const st = D().settings;
+  const href = `mailto:${encodeURIComponent(st.mailTo || '').replace(/%40/g, '@')}?subject=${encodeURIComponent('Bilan ' + st.boutique + ' du ' + fmtD(date))}&body=${encodeURIComponent(m.text)}`;
+  return `<div class="b mailp">
+    <div class="mailtools"><input class="inp" type="date" data-mdate value="${esc(date)}" max="${esc(todayStr())}"><span class="hint">${m.sales} vente${m.sales > 1 ? 's' : ''} · ${m.visits} entrée${m.visits > 1 ? 's' : ''} · se remplit tout seul</span><span class="sp"></span><a class="btn" href="${esc(href)}" target="_blank" rel="noopener">Ouvrir dans Mail</a><button class="btn pri" data-act="copyMail">${icon('check', 16)} Copier le mail</button></div>
+    <div class="form"><label class="full">CRM<input class="inp" data-day="crm" value="${esc(day.crm || '')}" placeholder="${esc(crmAuto(date))} (ex. 6 appels dont 3 intéressés par Pelagos LHD…)"></label>
+    <label class="full">Autres informations<input class="inp" data-day="other" value="${esc(day.other || '')}" placeholder="RAS (ex. Réception commande boissons Lyreco)"></label></div>
+    <div class="mailbox" id="mailBox">${m.html}</div>
+  </div>`;
 }
 
 /* ---------- sélecteurs repliés par collection et par région ---------- */
@@ -1149,6 +1244,10 @@ function vSettings() {
     <label>Verrouillage automatique (minutes)<input class="inp" type="number" min="1" max="240" data-set="lockMin" value="${esc(st.lockMin)}"></label>
     <label>Alerte stock ancien (jours)<input class="inp" type="number" min="30" data-set="stockAge" value="${esc(st.stockAge)}"></label>
   </div><p class="hint">Les changements sont enregistrés dès que vous quittez le champ.</p></div>`)}
+  ${panel('Mail de fin de journée', `<div class="b"><div class="form">
+    <label>Signature<input class="inp" data-set="mailSign" value="${esc(st.mailSign || '')}"></label>
+    <label>Destinataire (bouton Ouvrir dans Mail)<input class="inp" type="email" data-set="mailTo" value="${esc(st.mailTo || '')}" placeholder="manager@…"></label></div>
+    <p class="hint" style="margin-top:12px">Nom de chaque règlement de la caisse dans le mail :</p><div class="form">${payKeys().map(k => `<label>${esc(k)}<input class="inp" data-paymap="${esc(k)}" value="${esc(st.payMap[k] || '')}" list="dl-pay"></label>`).join('')}</div><datalist id="dl-pay">${PAY_MODES.map(m => `<option value="${esc(m)}">`).join('')}</datalist></div>`)}
   ${panel('Vendeurs', `<div class="b"><p class="hint">Donnez un nom à chaque code vendeur de la caisse.</p><div class="form">${sellersAll().map(c => `<label>Code ${esc(c)}<input class="inp" data-seller="${esc(c)}" value="${esc(st.sellers[c] || '')}" placeholder="Nom affiché"></label>`).join('') || '<span class="hint">Aucun vendeur pour le moment.</span>'}<label>Ajouter un code<input class="inp" id="newSellerCode" placeholder="ex. LO"></label><label>Nom<span style="display:flex;gap:6px"><input class="inp" id="newSellerName" placeholder="ex. Louis"><button class="btn" data-act="addSeller">Ajouter</button></span></label></div></div>`)}
   </div>
   <div class="grid g2 mb16">
@@ -1254,8 +1353,8 @@ function pickSugg(inp, v) {
 function recalcPrice() { const p = $('#f_pub'), r = $('#f_rem'), x = $('#f_price'); if (p && r && x && !x.dataset.touched) x.value = Math.max(0, num(p.value) - num(r.value)) || ''; }
 
 /* ===================== formulaires ===================== */
-function saleForm(id, clientId, preRef) {
-  const s = id ? D().sales[id] : null; const x = s || { date: todayStr(), time: nowTime(), clientId: clientId || '', ref: preRef || '', serial: '', pricePublic: preRef ? (refInfo(preRef).price || '') : '', discount: '', price: '', cost: '', seller: S.ui.lastSeller || '', payment: '', taxfree: false, note: '', invoice: '' };
+function saleForm(id, clientId, preRef, visitId) {
+  S.saleLink = id ? '' : (visitId || ''); const s = id ? D().sales[id] : null; const x = s || { date: todayStr(), time: nowTime(), clientId: clientId || '', ref: preRef || '', serial: '', pricePublic: preRef ? (refInfo(preRef).price || '') : '', discount: '', price: preRef ? (refInfo(preRef).price || '') : '', cost: '', seller: S.ui.lastSeller || '', payment: '', taxfree: false, note: '', invoice: '' };
   openModal(`${mh(s ? 'Vente' : 'Nouvelle vente')}<div class="mb"><div class="form">
   <label>Date<input class="inp" type="date" id="f_date" value="${esc(x.date)}"></label><label>Heure<input class="inp" type="time" id="f_time" value="${esc(x.time)}"></label>
   <label class="full">Client<span class="sugg"><input class="inp" data-sugg="client" data-target="f_client" value="${esc(clientName(x.clientId))}" placeholder="Rechercher ou créer un client" autocomplete="off" ${s ? '' : 'autofocus'}><input type="hidden" id="f_client" value="${esc(x.clientId)}"></span></label>
@@ -1263,8 +1362,9 @@ function saleForm(id, clientId, preRef) {
   <label>N° de série<input class="inp mono" id="f_serial" value="${esc(x.serial)}"></label><label>N° de facture<input class="inp mono" id="f_inv" value="${esc(x.invoice || '')}"></label>
   <label>Prix public TTC<input class="inp" type="number" step="0.01" min="0" id="f_pub" value="${esc(x.pricePublic)}"></label><label>Remise TTC<input class="inp" type="number" step="0.01" min="0" id="f_rem" value="${esc(x.discount || '')}"></label>
   <label>Prix vendu TTC<input class="inp" type="number" step="0.01" min="0" id="f_price" value="${esc(x.price)}" ${s ? 'data-touched="1"' : ''}></label><label>Prix d'achat HT (marge)<input class="inp" type="number" step="0.01" min="0" id="f_cost" value="${esc(x.cost || '')}"></label>
-  <label>Vendeur${sel('', sellerOpts(x.seller), x.seller, 'id="f_seller"')}</label><label>Paiement${sel('', ['', 'Carte', 'Espèces', 'Virement', 'Financement', 'Chèque', 'Mixte'], x.payment, 'id="f_pay"')}</label>
-  <label class="ck full"><input type="checkbox" id="f_tax" ${x.taxfree ? 'checked' : ''}> Vente en détaxe</label>
+  <label>Vendeur${sel('', sellerOpts(x.seller), x.seller, 'id="f_seller"')}</label><span></span>
+  ${(() => { const ps = s ? salePays(s) : []; return [0, 1, 2].map(i => `<label>${i ? 'Règlement ' + (i + 1) + ' (si paiement en plusieurs fois)' : 'Règlement'}${sel('', ['', ...new Set([...PAY_MODES, ...ps.map(p => p.m)])], ps[i] ? ps[i].m : '', `id="f_pm${i}"`)}</label><label>Montant${i ? '' : ' (vide = tout le prix)'}<input class="inp" type="number" step="0.01" min="0" id="f_pa${i}" value="${esc(ps[i] ? ps[i].a : '')}"></label>`).join(''); })()}
+  <label class="ck full"><input type="checkbox" id="f_tax" ${x.taxfree ? 'checked' : ''}> Vente export (détaxe)</label>
   <label class="full">Note<textarea class="inp" id="f_note">${esc(x.note)}</textarea></label></div>
   ${s && s.reversals ? `<p class="hint">Cette vente a été refacturée ou contrepassée ${s.reversals} fois dans l'export de caisse : seule la dernière ligne est comptée.</p>` : ''}</div>
   <div class="mf">${s ? `<button class="btn danger" data-act="delSale" data-id="${esc(id)}">Supprimer</button><button class="btn" data-act="reverseSale" data-id="${esc(id)}">${s.status === 'annulee' ? 'Rétablir la vente' : 'Contrepasser'}</button>` : ''}<span style="flex:1"></span><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveSale" data-id="${esc(id || '')}">Enregistrer</button></div>`);
@@ -1276,7 +1376,11 @@ function saveSale(id) {
   if (serial) { const dup = Object.values(D().sales).find(s => s.serial === serial && s.id !== id && s.status !== 'annulee'); if (dup) return toast(`Ce numéro de série est déjà vendu le ${fmtD(dup.date)} : contrepassez d'abord l'ancienne vente.`, 'bad'); }
   const d = D(); const isNew = !id; if (isNew) id = uid();
   const prev = d.sales[id] || { id, status: 'ok', source: 'manuel' };
-  const s = Object.assign(prev, { date, time: fv('f_time'), clientId: fv('f_client'), ref, serial, invoice: fv('f_inv'), pricePublic: num(fv('f_pub')) || price, discount: num(fv('f_rem')), price, priceHT: Math.round(price / 1.2 * 100) / 100, cost: num(fv('f_cost')), seller: fv('f_seller'), payment: fv('f_pay'), taxfree: fv('f_tax'), note: fv('f_note') });
+  const s = Object.assign(prev, { date, time: fv('f_time'), clientId: fv('f_client'), ref, serial, invoice: fv('f_inv'), pricePublic: num(fv('f_pub')) || price, discount: num(fv('f_rem')), price, priceHT: Math.round(price / 1.2 * 100) / 100, cost: num(fv('f_cost')), seller: fv('f_seller'), taxfree: fv('f_tax'), note: fv('f_note') });
+  const pays = [0, 1, 2].map(i => ({ m: fv('f_pm' + i), a: num(fv('f_pa' + i)) })).filter(p => p.m); if (pays.length === 1 && !pays[0].a) pays[0].a = price;
+  s.pays = pays; s.payment = pays.map(p => p.m).join(' + ');
+  if (pays.length && Math.abs(sum(pays, p => p.a) - price) > 0.5) toast(`Attention : règlements ${eur(sum(pays, p => p.a))} pour un prix de ${eur(price)}`, 'warn');
+  if (isNew && S.saleLink && D().visits[S.saleLink]) D().visits[S.saleLink].saleId = id; S.saleLink = '';
   d.sales[id] = s; S.ui.lastSeller = s.seller;
   if (serial) for (const p of Object.values(d.stock)) if (p.serial === serial) p.status = 'vendu';
   if (isNew && s.clientId) { tasksForSale(s, true); for (const w of Object.values(d.wishes)) if (w.clientId === s.clientId && w.ref === ref && w.status !== 'vendu') w.status = 'vendu'; }
@@ -1373,6 +1477,7 @@ function refForm(ref) {
   openModal(`${mh(ref ? 'Référence ' + ref : 'Nouvelle référence')}<div class="mb"><div class="form">
   <label>Référence<input class="inp mono" id="r_ref" value="${esc(c.ref)}" ${ref ? 'disabled' : 'autofocus'} placeholder="M7939A1A0NU-0001"></label><label>Prix public TTC<input class="inp" type="number" min="0" id="r_price" value="${esc(c.price)}"></label>
   <label class="full">Modèle<input class="inp" id="r_model" value="${esc(c.model)}" ${ref ? 'autofocus' : ''}></label>
+  <label class="full">Nom dans le mail de fin de journée<input class="inp" id="r_mail" value="${esc(c.mail || '')}" placeholder="${esc(ref ? mailName(ref) : 'ex. Black Bay 54 Lagoon Blue')}"></label>
   <label class="full">Collection<input class="inp" id="r_coll" list="dl-colls" value="${esc(c.coll)}" placeholder="déduite de la référence si vide"></label><datalist id="dl-colls">${colls.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div></div>
   <div class="mf"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveRef" data-id="${esc(ref || '')}">Enregistrer</button></div>`);
 }
@@ -1388,16 +1493,23 @@ function importDialog(kind = 'ventes') {
   drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) runImport(f); };
 }
 function importStock(rows) {
-  const h = findHeader(rows, ['reference']); if (h < 0) throw new Error('Colonne Référence introuvable'); const hm = headerMap(rows[h]); const d = D(); const rep = { added: 0, skipped: 0 };
+  const h = findHeader(rows, ['reference']); if (h < 0) throw new Error('Colonne Référence introuvable'); const hm = headerMap(rows[h]); const d = D(); const P = (r, ...n) => pick(r, hm, ...n);
+  const rep = { added: 0, updated: 0, sold: 0, missing: 0 }; const seen = new Set();
+  const soldSer = new Set(Object.values(d.sales).filter(s => s.status !== 'annulee' && s.serial).map(s => s.serial));
   for (let i = h + 1; i < rows.length; i++) {
-    const r = rows[i] || []; const ref = String(pick(r, hm, 'Référence fournisseur', 'Référence', 'Ref') || '').trim().toUpperCase(); if (!ref) continue;
-    const serial = String(pick(r, hm, 'Gravure', 'Série', 'Numéro de série', 'Serie') || '').trim().toUpperCase();
-    if (serial && Object.values(d.stock).some(p => p.serial === serial)) { rep.skipped++; continue; }
-    const sold = serial && Object.values(d.sales).some(s => s.serial === serial && s.status !== 'annulee');
-    const id = uid(); d.stock[id] = { id, ref, serial, arrival: xlDate(pick(r, hm, 'Date arrivée', 'Arrivée', 'Date réception', 'Date')) || todayStr(), price: num(pick(r, hm, 'Prix', 'Prix public', 'Prix de vente')) || '', status: sold ? 'vendu' : 'stock', note: '' };
-    if (!d.catalog[ref]) d.catalog[ref] = { ref, model: shortModel(pick(r, hm, 'Libelle', 'Libellé', 'Modèle')) || ref, coll: collOf(ref), price: num(pick(r, hm, 'Prix', 'Prix public', 'Prix de vente')) };
-    rep.added++;
+    const r = rows[i] || []; const ref = String(P(r, 'Référence fournisseur', 'Ref fournisseur', 'Référence', 'Reference', 'Ref') || '').trim().toUpperCase(); if (!ref) continue;
+    const q = P(r, 'Quantité', 'Qte', 'Qté', 'Stock', 'Quantité en stock'); if (q !== '' && num(q) <= 0) continue;
+    const serial = String(P(r, 'Gravure', 'N° gravure', 'Numéro de série', 'Série', 'Serie') || '').trim().toUpperCase(); const tag = String(P(r, 'Etiquette', 'Étiquette', 'N° étiquette') || '').trim();
+    const price = Math.abs(num(P(r, 'Prix public', 'PVTTC', 'Prix de vente', 'Prix', 'Prix public TTC'))); const arrival = xlDate(P(r, 'Date arrivée', 'Date d\'arrivée', 'Date entrée', 'Date d\'entrée', 'Date réception', 'Arrivée', 'Date de pièce', 'Date'));
+    const ex = Object.values(d.stock).find(p => (serial && p.serial === serial) || (tag && p.tag === tag));
+    const sold = serial && soldSer.has(serial);
+    if (ex) { Object.assign(ex, { ref, tag: tag || ex.tag || '', price: price || ex.price, arrival: arrival || ex.arrival }); if (sold) ex.status = 'vendu'; seen.add(ex.id); rep.updated++; }
+    else { const id = uid(); d.stock[id] = { id, ref, serial, tag, arrival: arrival || todayStr(), price: price || '', status: sold ? 'vendu' : 'stock', note: '', source: 'import' }; seen.add(id); rep.added++; }
+    if (sold) rep.sold++;
+    if (!d.catalog[ref]) d.catalog[ref] = { ref, model: shortModel(P(r, 'Libellé article', 'Libelle', 'Libellé', 'Modèle', 'Désignation')) || ref, coll: collOf(ref), price };
   }
+  if (!rep.added && !rep.updated) throw new Error('Aucune pièce trouvée : il faut au moins une colonne Référence fournisseur');
+  rep.missing = Object.values(d.stock).filter(p => p.status === 'stock' && !seen.has(p.id)).length;
   return rep;
 }
 async function runImport(file) {
@@ -1405,9 +1517,9 @@ async function runImport(file) {
   try {
     if (file.size > 30 * 1024 * 1024) throw new Error('Fichier trop volumineux (30 Mo maximum)');
     const rows = await readTable(file); let msg;
-    if (kind === 'ventes') { const r = importSales(rows); msg = `${r.lines} lignes lues · ${r.sales} ventes retenues (${r.added} nouvelles, ${r.updated} mises à jour) · ${r.reversed} lignes de contrepassation ou refacturation écartées · ${r.clients} nouveaux clients · ${r.refs} nouvelles références · ${r.tasks} relances créées`; }
+    if (kind === 'ventes') { const r = importSales(rows); msg = `${r.lines} lignes lues · ${r.sales} montres (${r.added} nouvelles, ${r.updated} mises à jour) · ${r.cancelled} contrepassées au final · ${r.reversed} lignes de contrepassation ou refacturation regroupées · ${r.clients} nouveaux clients · ${r.refs} nouvelles références · ${r.tasks} relances créées`; }
     else if (kind === 'clients') { const r = importClients(rows); msg = `${r.added} clients ajoutés · ${r.updated} mis à jour`; }
-    else { const r = importStock(rows); msg = `${r.added} pièces ajoutées · ${r.skipped} déjà présentes`; }
+    else { const r = importStock(rows); msg = `${r.added} pièces ajoutées · ${r.updated} mises à jour · ${r.sold} déjà vendues d'après les ventes${r.missing ? ` · ${r.missing} pièces en stock dans l'app absentes du fichier (à vérifier)` : ''}`; }
     commit(`Import ${kind} (${file.name}) : ${msg}`);
     out.innerHTML = `<div class="toast" style="box-shadow:none">${esc(msg)}</div>`; toast('Import terminé');
   } catch (e) { out.innerHTML = `<div class="toast bad" style="box-shadow:none">${esc(e && e.message ? e.message : 'Fichier illisible')}</div>`; }
@@ -1526,6 +1638,14 @@ const ACTIONS = {
   natPick: () => openModal(natPicker()),
   natSet: el => { vf().country = el.dataset.v; closeModal(); render(); },
   natManual: () => { const v = ($('#nat_new').value || '').trim(); if (!v) return; vf().country = countryOf(v) || titleCase(v); closeModal(); render(); },
+  copyMail: async () => {
+    const m = buildMail(mailDate());
+    try { if (navigator.clipboard && window.ClipboardItem) { await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([m.html], { type: 'text/html' }), 'text/plain': new Blob([m.text], { type: 'text/plain' }) })]); return toast('Mail copié : collez-le dans votre messagerie'); } } catch (e) { /* copie de secours */ }
+    const box = $('#mailBox'); let ok = false;
+    if (box) { const r = document.createRange(); r.selectNodeContents(box); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); try { ok = document.execCommand('copy'); } catch (e) { ok = false; } sl.removeAllRanges(); }
+    if (!ok) { try { await navigator.clipboard.writeText(m.text); ok = true; } catch (e) { ok = false; } }
+    toast(ok ? 'Mail copié : collez-le dans votre messagerie' : 'Copie bloquée par le navigateur : sélectionnez le texte du mail et copiez-le', ok ? '' : 'warn');
+  },
   saveVisit: async () => { const f = vf(); if (!f.result) return toast("Choisissez d'abord ce qui s'est passé : vente, pas de vente, simple visite…", 'warn');
     const cid = ($('#vclient') || {}).value || f.clientId || ''; const id = uid(); const country = countryOf(f.country) || titleCase(f.country || ''); const refs = [...f.refs];
     D().visits[id] = { id, date: todayStr(), time: nowTime(), country, known: cid ? 'connu' : f.known, motive: '', refs, ref: refs[0] || '', result: f.result, reason: f.result === 'non' ? f.reason : '', people: f.people || '1', budget: f.budget || '', seller: f.seller || '', clientId: cid, note: f.note || '' };
@@ -1533,7 +1653,7 @@ const ACTIONS = {
     if (f.seller) S.ui.lastSeller = f.seller; const result = f.result;
     S.ui.vform = { country: 'France', known: 'nouveau', result: '', people: '1', refs: [], reason: '', seller: f.seller || '', note: '', budget: '', followUp: false };
     commit(`Entrée en boutique : ${country || '?'}, ${RES_LABEL[result]}${refs.length ? ', ' + refs.map(r => refInfo(r).model).join(', ') : ''}`); toast('Entrée enregistrée' + (fu ? ' · relance prévue dans 2 jours' : ''));
-    if (result === 'vendu' && await confirmBox('Saisir la vente maintenant ?', 'Le modèle et le client de cette entrée seront déjà remplis. Vous pourrez ajouter le numéro de série et le prix.', 'Saisir la vente')) saleForm(null, cid, refs[0] || ''); },
+    if (result === 'vendu' && await confirmBox('Saisir la vente maintenant ?', 'Le modèle et le client de cette entrée seront déjà remplis. Vous pourrez ajouter le numéro de série et le prix.', 'Saisir la vente')) saleForm(null, cid, refs[0] || '', id); },
   delVisit: async el => { if (!await confirmBox('Supprimer ce passage ?', 'Il ne comptera plus dans le taux de conversion.', 'Supprimer', true)) return; delete D().visits[el.dataset.id]; commit('Passage supprimé'); },
   newWish: el => wishForm(null, el.dataset.id), editWish: el => wishForm(el.dataset.id), saveWish: el => saveWish(el.dataset.id),
   delWish: async el => { if (!await confirmBox('Supprimer cette envie ?', 'Elle disparaîtra de la liste d\'attente.', 'Supprimer', true)) return; delete D().wishes[el.dataset.id]; commit('Envie supprimée'); },
@@ -1560,7 +1680,7 @@ const ACTIONS = {
   wipe: async () => { if (!await confirmBox('Effacer toutes les données ?', 'Ventes, clients, passages, stock, relances : tout sera supprimé de ce coffre. Faites une sauvegarde avant si besoin.', 'Tout effacer', true, 'EFFACER')) return; const st = D().settings; S.data = emptyData(); S.data.settings = st; logAct('Toutes les données ont été effacées'); commit(); toast('Données effacées'); },
   addSeller: () => { const c = ($('#newSellerCode').value || '').trim().toUpperCase(), n = ($('#newSellerName').value || '').trim(); if (!c) return toast('Indiquez un code', 'warn'); D().settings.sellers[c] = n || c; commit('Vendeur ajouté : ' + c); },
   newRef: () => refForm(null), editRef: el => refForm(el.dataset.id),
-  saveRef: el => { const ref = (el.dataset.id || fv('r_ref')).toUpperCase().trim(); if (!/^[A-Z0-9][A-Z0-9-]{3,}$/.test(ref)) return toast('Référence invalide', 'warn'); const d = D(); d.catalog[ref] = { ref, model: fv('r_model') || ref, coll: fv('r_coll') || collOf(ref), price: num(fv('r_price')) }; closeModal(); commit('Référence enregistrée : ' + ref); },
+  saveRef: el => { const ref = (el.dataset.id || fv('r_ref')).toUpperCase().trim(); if (!/^[A-Z0-9][A-Z0-9-]{3,}$/.test(ref)) return toast('Référence invalide', 'warn'); const d = D(); d.catalog[ref] = Object.assign(d.catalog[ref] || {}, { ref, model: fv('r_model') || ref, coll: fv('r_coll') || collOf(ref), price: num(fv('r_price')), mail: fv('r_mail').trim() }); closeModal(); commit('Référence enregistrée : ' + ref); },
   vicSleep: () => { S.ui.clients = Object.assign(S.ui.clients || {}, { tier: 'VIC', sort: 'last', dir: 'asc', q: '' }); go('clients'); },
   install: async el => { try { if (el.dataset.state === 'installed' && CAP.desktop.install.open) await CAP.desktop.install.open(); else await CAP.desktop.install.request(); } catch (e) { toast('Installation impossible ici', 'warn'); } }
 };
@@ -1639,6 +1759,9 @@ function bindGlobal() {
     if (t.dataset.f && (t.tagName === 'SELECT' || t.type === 'date')) { const u = S.ui[S.view] || (S.ui[S.view] = {}); u[t.dataset.f] = t.value; render(); }
     if (t.dataset.vf) vf()[t.dataset.vf] = t.type === 'checkbox' ? t.checked : t.value;
     if (t.dataset.set) setSetting(t.dataset.set, t.value);
+    if (t.dataset.mdate !== undefined) { S.ui.mailDate = t.value && t.value <= todayStr() ? t.value : ''; render(); }
+    if (t.dataset.day) { const d = D(); if (!d.days) d.days = {}; const k = mailDate(); const o = d.days[k] || (d.days[k] = {}); o[t.dataset.day] = t.value.trim(); if (!o.crm && !o.other) delete d.days[k]; commit('Mail du ' + fmtD(k) + ' complété'); }
+    if (t.dataset.paymap !== undefined) { const v = t.value.trim(); if (v) D().settings.payMap[t.dataset.paymap] = v; else delete D().settings.payMap[t.dataset.paymap]; commit('Règlement ' + t.dataset.paymap + ' renommé'); }
     if (t.dataset.seller !== undefined) { const v = t.value.trim(); if (v) D().settings.sellers[t.dataset.seller] = v; else delete D().settings.sellers[t.dataset.seller]; commit('Nom du vendeur ' + t.dataset.seller + ' modifié'); }
     if (t.id === 'm_type' || t.id === 'm_lang') updateMsg();
   });
@@ -1667,6 +1790,7 @@ function bindGlobal() {
 function setSetting(path, v) {
   const st = D().settings; const n = num(v); const ym = todayStr().slice(0, 7);
   if (path === 'boutique') st.boutique = String(v).trim() || 'Tudor Cannes';
+  else if (path === 'mailSign' || path === 'mailTo') st[path] = String(v).trim();
   else if (path === 'lockMin') st.lockMin = clamp(Math.round(n) || 10, 1, 240);
   else if (path === 'stockAge') st.stockAge = clamp(Math.round(n) || 180, 30, 2000);
   else if (path.startsWith('goalm.')) { const k = path.slice(6); const g = st.goals[ym] || {}; if (v === '' || !n) delete g[k]; else g[k] = n; if (Object.keys(g).length) st.goals[ym] = Object.assign({}, st.goal, g, { [k]: n || st.goal[k] }); else delete st.goals[ym]; }
