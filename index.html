@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>Terminal boutique</title>
+<meta name="claude:search" content="Terminal de gestion pour une boutique d'horlogerie : CRM clients, suivi des ventes, passages en boutique, liste d'attente, stock, relances et analyses. On importe l'export de caisse, on suit les clients VIC et on prépare les messages de suivi. Style maison horlogère noir, blanc et rouge, adapté au téléphone, données chiffrées par phrase secrète.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+/*
+VOICE: une boutique d'horlogerie : précise, sobre, sûre d'elle. Lisible au premier coup d'œil, au comptoir comme sur un téléphone.
+IDEA: le carnet de boutique d'une maison horlogère : registre des ventes, fiches clients, bandeau de cotations.
+PICTURE: les chiffres du jour en grand, des cadrans dessinés pour chaque modèle, des graphiques nets.
+COLOUR and TYPE: noir, blanc cassé, rouge maison en accent, bleu nuit pour les données. Titres en capitales espacées (Montserrat), texte et chiffres en Inter à chasse fixe.
+LAYOUT: barre latérale sur ordinateur, barre d'onglets en bas et bouton + sur téléphone, cartes au lieu de tableaux sur petit écran.
+*/
+:root{color-scheme:light;--bg:#f4f2ee;--p1:#ffffff;--p2:#f6f4f0;--p3:#ece9e2;--ln:#e4e0d7;--ln2:#d3cec2;--ink:#121212;--dim:#55524c;--mut:#8b877e;--red:#b4121b;--red2:#d6202a;--redbg:#fbeaea;--redln:#f0c4c6;--blue:#1d4f91;--blue2:#4f86c9;--bluebg:#e8eff9;--blueln:#c3d5ee;--grn:#1e7a43;--grnbg:#e5f3ea;--grnln:#bfe0cb;--org:#a8610b;--orgbg:#fbf0de;--orgln:#efd5a8;--ghost:#d9dde3;--shadow:0 1px 2px rgba(20,18,14,.06),0 4px 14px rgba(20,18,14,.05);--side:#111111;--sideink:#e9e6df;--sidedim:#8f8b82;--head:"Montserrat",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;--sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"Inter",-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0b0c;--p1:#141416;--p2:#1a1a1d;--p3:#222226;--ln:#2a2a2f;--ln2:#3a3a41;--ink:#f3f1ec;--dim:#b0aca3;--mut:#7d7a73;--red:#e2363f;--red2:#ef4a52;--redbg:#2b1215;--redln:#5c2126;--blue:#6aa3e8;--blue2:#8db9f0;--bluebg:#13233a;--blueln:#244a75;--grn:#4cc77b;--grnbg:#112a1b;--grnln:#1f4d31;--org:#f0a648;--orgbg:#2c1e0c;--orgln:#5b3d12;--ghost:#2f3a48;--shadow:none;--side:#0f0f11;--sideink:#ece9e2;--sidedim:#86837b;--hero:#5a1218}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0c;--p1:#141416;--p2:#1a1a1d;--p3:#222226;--ln:#2a2a2f;--ln2:#3a3a41;--ink:#f3f1ec;--dim:#b0aca3;--mut:#7d7a73;--red:#e2363f;--red2:#ef4a52;--redbg:#2b1215;--redln:#5c2126;--blue:#6aa3e8;--blue2:#8db9f0;--bluebg:#13233a;--blueln:#244a75;--grn:#4cc77b;--grnbg:#112a1b;--grnln:#1f4d31;--org:#f0a648;--orgbg:#2c1e0c;--orgln:#5b3d12;--ghost:#2f3a48;--shadow:none;--side:#0f0f11;--sideink:#ece9e2;--sidedim:#86837b;--hero:#5a1218}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button,input,select,textarea{font:inherit;color:inherit}
+.num,.mono,td.r,.kpi .v,.tk b{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.92em;letter-spacing:-.01em}
+.hidden{display:none!important}
+a{color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cap{font-family:var(--head);text-transform:uppercase;letter-spacing:.16em;font-weight:600}
+
+/* verrouillage */
+#lock{min-height:100vh;display:grid;place-items:center;padding:24px;background:#0c0c0d;color:#f3f1ec}
+#lock .lockbox{width:min(430px,100%)}
+.wordmark{font-family:var(--head);font-weight:700;letter-spacing:.32em;text-transform:uppercase;font-size:22px;line-height:1}
+.wordmark small{display:block;font-size:10.5px;letter-spacing:.42em;font-weight:500;color:#a8a49b;margin-top:8px}
+.rule{height:2px;width:46px;background:var(--red);margin:22px 0}
+#lock h1{font-family:var(--head);font-weight:600;font-size:20px;margin:0 0 6px;letter-spacing:.01em}
+#lock p{color:#b5b1a8;margin:0 0 18px}
+#lock .inp{background:#18181a;border-color:#38383e;color:#f3f1ec;font-size:16px;min-height:48px}
+#lock .btn.pri{min-height:48px;font-size:15px}
+#lock .hint{color:#8d8981}
+#lock label{color:#b5b1a8}
+.warn{background:var(--orgbg);border:1px solid var(--orgln);color:var(--org);border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0}
+#lock .warn{background:#2c1e0c;border-color:#5b3d12;color:#f6c98a}
+.err{color:var(--red2);min-height:20px;font-size:13px;margin-top:10px}
+
+/* cadre */
+#app{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);min-height:100vh}
+#side{grid-row:1/-1;background:var(--side);color:var(--sideink);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+#side .wm{padding:24px 22px 20px;border-bottom:1px solid #26262a}
+#side .wordmark{font-size:17px;color:#fff}
+#nav{padding:12px 10px;display:flex;flex-direction:column;gap:2px;flex:1}
+#nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-radius:8px;padding:10px 12px;color:var(--sidedim);cursor:pointer;min-height:42px;font-size:14.5px;position:relative}
+#nav button svg{width:19px;height:19px;flex:none;stroke:currentColor}
+#nav button:hover{background:#1c1c20;color:#fff}
+#nav button.on{background:#1f1f24;color:#fff}
+#nav button.on::before{content:"";position:absolute;left:-10px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--red)}
+#nav kbd{margin-left:auto;font:11px/1 var(--sans);color:#5f5c56;border:1px solid #2e2e33;border-radius:4px;padding:3px 6px}
+#nav .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--red);color:#fff;border-radius:10px;padding:1px 7px}
+#nav .badge+kbd{margin-left:6px}
+#nav .navsep{height:1px;background:#26262a;margin:10px 6px}
+#side .foot{padding:14px 18px;border-top:1px solid #26262a;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--sidedim)}
+#side .foot .btn{background:#1c1c20;border-color:#2e2e33;color:#e9e6df;justify-content:center}
+#top{display:flex;align-items:center;gap:14px;padding:14px 26px 10px;background:var(--bg)}
+#top .ttl{font-family:var(--head);font-weight:600;font-size:20px;letter-spacing:.01em}
+#top .sub{color:var(--mut);font-size:13px}
+#top .sp{flex:1}
+#top .mwm{display:none}
+#sync{font-size:12px;padding:4px 10px;border-radius:20px;border:1px solid var(--ln2);color:var(--dim);white-space:nowrap;background:var(--p1)}
+#sync.ok{color:var(--grn);border-color:var(--grnln)}
+#sync.busy{color:var(--org);border-color:var(--orgln)}
+#sync.bad{color:var(--red);border-color:var(--redln)}
+#ticker{display:flex;overflow-x:auto;margin:0 26px;background:var(--p1);border:1px solid var(--ln);border-radius:12px;box-shadow:var(--shadow);scrollbar-width:none}
+#ticker::-webkit-scrollbar{display:none}
+.tk{flex:none;padding:9px 18px;border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.tk:last-child{border-right:0}
+.tk span{color:var(--mut);font-size:10.5px;font-family:var(--head);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+.tk b{font-size:14.5px;font-weight:600}
+.tk .up,.up{color:var(--grn)}.tk .dn,.dn{color:var(--red)}
+#main{padding:18px 26px 40px}
+#bnav,#fab,#sheet{display:none}
+
+/* blocs */
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:2px 0 16px}
+.head h2{font-family:var(--head);font-size:13px;margin:0;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.head .sp{flex:1}
+.head .inp{width:auto}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mb16{margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .l{font-family:var(--head);font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.13em;font-weight:600}
+.kpi .v{font-size:26px;font-weight:650;margin-top:6px;white-space:nowrap;letter-spacing:-.02em;line-height:1.1}
+.kpi .s{font-size:12.5px;color:var(--dim);margin-top:4px}
+.kpi.hero{background:var(--hero,var(--side));color:#f3f1ec;border-color:var(--hero,var(--side))}
+.kpi.hero .l{color:#a39f96}.kpi.hero .s{color:#bdb9b0}
+.kpi.hero .v{font-size:30px}
+.panel{background:var(--p1);border:1px solid var(--ln);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.panel>h3{margin:0;font-family:var(--head);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);padding:14px 16px 12px;display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--ln)}
+.panel>h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
+.panel>h3 .sp{flex:1}
+.panel>.b{padding:14px 16px}
+.empty{color:var(--mut);padding:18px 16px;font-size:14px}
+@media (max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:820px){.g2,.g4,.g21{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:981px){.head h2{display:none}}
+
+/* tableaux */
+.tw{overflow:auto;max-height:72vh}
+.tw.short{max-height:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{position:sticky;top:0;background:var(--p2);color:var(--mut);font-family:var(--head);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;text-align:left;padding:10px 12px;border-bottom:1px solid var(--ln);white-space:nowrap;z-index:1}
+th.sort{cursor:pointer}th.sort:hover{color:var(--ink)}
+td{padding:9px 12px;border-bottom:1px solid var(--ln);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
+tr.off td{color:var(--mut);text-decoration:line-through}
+td.r,th.r{text-align:right}
+td.r,td.num{white-space:nowrap}
+tfoot td{background:var(--p2);font-weight:650;border-top:1px solid var(--ln2)}
+.nowrap{white-space:nowrap}
+.ell{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdl{display:flex;align-items:center;gap:10px;min-width:0}
+.mdl .wsvg{flex:none}
+.mdl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* pastilles */
+.pill{display:inline-block;font-size:11.5px;font-weight:600;border-radius:20px;padding:2px 9px;border:1px solid var(--ln2);color:var(--dim);white-space:nowrap;line-height:1.5}
+.t-vic{background:var(--side);color:#fff;border-color:var(--side)}
+.t-vic::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red2);margin-right:6px;vertical-align:1px}
+.t-or{background:var(--orgbg);color:var(--org);border-color:var(--orgln)}
+.t-cli{background:var(--bluebg);color:var(--blue);border-color:var(--blueln)}
+.t-pro{color:var(--mut)}
+.s-ok{background:var(--grnbg);color:var(--grn);border-color:var(--grnln)}
+.s-warn{background:var(--orgbg);color:var(--org);border-color:var(--orgln)}
+.s-bad{background:var(--redbg);color:var(--red);border-color:var(--redln)}
+.s-info{background:var(--bluebg);color:var(--blue);border-color:var(--blueln)}
+
+/* commandes */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--p1);border:1px solid var(--ln2);border-radius:9px;padding:8px 14px;cursor:pointer;min-height:40px;white-space:nowrap;color:var(--ink);font-weight:500;font-size:14px}
+.btn:hover{border-color:var(--ink)}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--red2);border-color:var(--red2)}
+.btn.dark{background:var(--side);border-color:var(--side);color:#fff}
+.btn.ghost{background:none;border-color:transparent;color:var(--dim)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--ln2)}
+.btn.sm{min-height:32px;padding:4px 11px;font-size:13px;border-radius:8px}
+.btn.danger{color:var(--red);border-color:var(--redln);background:var(--redbg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn svg{width:16px;height:16px;stroke:currentColor}
+.inp,select.inp,textarea.inp{background:var(--p1);border:1px solid var(--ln2);border-radius:9px;padding:8px 12px;min-height:42px;width:100%;font-size:15px}
+textarea.inp{min-height:90px;resize:vertical}
+.inp:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--bluebg)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.filters .inp{width:auto;min-width:140px}
+.filters .grow{flex:1;min-width:200px}
+.seg{display:inline-flex;border:1px solid var(--ln2);border-radius:10px;overflow:hidden;background:var(--p1);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{background:none;border:0;padding:7px 13px;color:var(--dim);cursor:pointer;border-right:1px solid var(--ln);min-height:40px;white-space:nowrap;flex:none}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--side);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{background:var(--p1);border:1px solid var(--ln2);border-radius:20px;padding:7px 14px;cursor:pointer;min-height:40px;color:var(--dim);font-size:14px}
+.chip.on{background:var(--side);border-color:var(--side);color:#fff}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.form .full{grid-column:1/-1}
+.form label,.form .fl{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--dim);font-weight:500}
+.form label.ck{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:14px}
+.form label.ck input{width:20px;height:20px;accent-color:var(--red)}
+.hint{font-size:12.5px;color:var(--mut)}
+
+/* graphiques */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(100px,44%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13.5px}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);display:flex;align-items:center;gap:8px}
+.bar .lab span{overflow:hidden;text-overflow:ellipsis}
+.bar .trk{height:10px;background:var(--p3);border-radius:6px;overflow:hidden}
+.bar .fil{height:100%;background:var(--blue);border-radius:6px}
+.bar .val{font-size:13px;white-space:nowrap;color:var(--dim);font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:7px;height:190px;padding-top:20px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.col .stk{width:100%;max-width:40px;display:flex;align-items:flex-end;gap:3px;height:100%}
+.col .bx{flex:1;background:var(--blue);border-radius:5px 5px 2px 2px;position:relative;min-height:2px}
+.col .bx.ghost{background:var(--ghost)}
+.col .bx.now{background:var(--red)}
+.col .bx i{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.col .xl{font-size:11px;color:var(--mut)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--dim);margin-top:8px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.heat{display:grid;grid-template-columns:44px repeat(11,minmax(0,1fr));gap:3px;font-size:11.5px}
+.heat div{text-align:center;padding:6px 0;border-radius:4px;font-variant-numeric:tabular-nums}
+.heat .hl{color:var(--mut);text-align:left}
+.meter{height:8px;background:rgba(255,255,255,.14);border-radius:5px;overflow:hidden;margin-top:10px}
+.meter>div{height:100%;background:var(--red2);border-radius:5px}
+.kpi:not(.hero) .meter{background:var(--p3)}
+
+/* listes */
+.list{display:flex;flex-direction:column}
+.li{display:flex;gap:12px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--ln);font-size:14px}
+.li:last-child{border-bottom:0}
+.li .sp{flex:1;min-width:0}
+.li .t{font-weight:600}
+.li .d{color:var(--dim);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.li.click{cursor:pointer}.li.click:hover{background:var(--p2)}
+.topw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px 16px}
+@media (min-width:1320px){.topw{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.kpis.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wcard{border:1px solid var(--ln);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--p2);position:relative}
+.wcard .rk{position:absolute;top:8px;left:10px;font-family:var(--head);font-weight:700;font-size:12px;color:var(--mut)}
+.wcard .nm{font-size:12.5px;line-height:1.3;font-weight:600;min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wcard .q{font-size:12px;color:var(--dim)}
+
+/* fenêtres, notifications */
+#modal{position:fixed;inset:0;background:rgba(8,8,10,.55);display:grid;place-items:center;padding:18px;z-index:50;backdrop-filter:blur(2px)}
+#modal .box{width:min(740px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--p1);border:1px solid var(--ln);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+#modal .box.wide{width:min(1020px,100%)}
+#modal .mh{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--p1);z-index:2;flex-wrap:wrap}
+#modal .mh h3{margin:0;font-family:var(--head);font-weight:600;font-size:17px;flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#modal .mb{padding:18px 20px}
+#modal .mf{display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid var(--ln);position:sticky;bottom:0;background:var(--p1);flex-wrap:wrap}
+#toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:60;max-width:calc(100vw - 36px)}
+.toast{background:var(--side);color:#f3f1ec;border-left:3px solid var(--grn);border-radius:10px;padding:11px 14px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.bad{border-left-color:var(--red2)}.toast.warn{border-left-color:var(--org)}
+.toast.flat{box-shadow:none}
+.kv{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;font-size:14px;margin:0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;overflow-wrap:anywhere}
+.tl{border-left:2px solid var(--ln2);margin-left:6px;padding-left:16px}
+.tl .ev{position:relative;padding:7px 0;font-size:14px}
+.tl .ev::before{content:"";position:absolute;left:-23px;top:13px;width:10px;height:10px;border-radius:50%;background:var(--p1);border:2px solid var(--blue)}
+.tl .ev.sale::before{border-color:var(--red);background:var(--red)}.tl .ev.visit::before{border-color:var(--mut)}.tl .ev.int::before{border-color:var(--org)}
+.tl .ev .d{color:var(--mut);font-size:12px}
+.drop{display:block;border:2px dashed var(--ln2);border-radius:12px;padding:26px;text-align:center;color:var(--dim);cursor:pointer}
+.drop.on{border-color:var(--blue);background:var(--bluebg)}
+.sugg{position:relative;display:block}
+.sugg .menu{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--p1);border:1px solid var(--ln2);border-radius:10px;max-height:260px;overflow:auto;z-index:5;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.sugg .menu div{padding:10px 12px;cursor:pointer;font-size:14px;border-bottom:1px solid var(--ln);color:var(--ink)}
+.sugg .menu div:hover,.sugg .menu div.act{background:var(--p2)}
+.sugg .menu small{color:var(--mut);margin-left:6px}
+.h4{margin:18px 0 8px;font-family:var(--head);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.sheet-h{display:flex;align-items:center;gap:14px}
+
+/* ===== tablette et téléphone ===== */
+@media (max-width:980px){
+  #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  #side{display:none}
+  #top{padding:12px 16px 8px;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--ln)}
+  #top .mwm{display:block;font-family:var(--head);font-weight:700;letter-spacing:.26em;text-transform:uppercase;font-size:13px}
+  #top .ttl{display:none}#top .sub{display:none}
+  #ticker{margin:10px 16px 0;border-radius:10px}
+  .tk{padding:7px 14px}.tk b{font-size:13.5px}
+  #main{padding:14px 16px 24px}
+  #bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--side);padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #26262a}
+  #bnav button{background:none;border:0;color:#8f8b82;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;padding:6px 2px;min-height:52px;cursor:pointer;position:relative;border-radius:10px}
+  #bnav button svg{width:22px;height:22px;stroke:currentColor}
+  #bnav button.on{color:#fff}
+  #bnav button.on::after{content:"";position:absolute;top:0;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--red2)}
+  #bnav .badge{position:absolute;top:3px;right:calc(50% - 20px);background:var(--red2);color:#fff;font-size:10px;font-weight:700;border-radius:9px;padding:0 5px;line-height:16px}
+  #fab{display:flex;position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:31;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:0;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(180,18,27,.35);cursor:pointer}
+  #fab svg{width:26px;height:26px;stroke:#fff}
+  #sheet{position:fixed;inset:0;z-index:45;background:rgba(8,8,10,.5);align-items:flex-end}
+  #sheet.open{display:flex}
+  #sheet .sh{width:100%;background:var(--p1);border-radius:18px 18px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-height:80vh;overflow:auto}
+  #sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--ln2);margin:2px auto 12px}
+  #sheet .sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  #sheet .sgrid button{background:var(--p2);border:1px solid var(--ln);border-radius:14px;padding:14px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ink);font-size:13px;cursor:pointer;min-height:84px;position:relative}
+  #sheet .sgrid button svg{width:24px;height:24px;stroke:currentColor}
+  #sheet .sgrid button.pri{background:var(--red);border-color:var(--red);color:#fff}
+  #sheet .sgrid .badge{position:absolute;top:8px;right:10px;background:var(--red);color:#fff;font-size:10.5px;font-weight:700;border-radius:9px;padding:0 6px}
+  #toasts{bottom:calc(150px + env(safe-area-inset-bottom));right:12px;left:12px}
+  .head{margin-bottom:12px}
+  .head .btn.opt{display:none}
+}
+@media (max-width:700px){
+  body{font-size:15px}
+  .kpis,.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+  .kpi{padding:10px 12px;border-radius:12px}
+  .kpi .l{font-size:9.5px;letter-spacing:.1em}
+  .kpi .v{font-size:19px;margin-top:4px}.kpi.hero .v{font-size:24px}
+  .kpi.hero{grid-column:1/-1}
+  .kpi .s{font-size:11.5px;margin-top:2px}
+  #modal .mb>div:first-child .btn.sm{min-height:36px}
+  #ticker{display:none}
+  .filters{gap:8px}
+  .filters .grow{order:-1;flex:1 1 100%;min-width:0}
+  .filters .seg{flex:1 1 100%;max-width:100%}
+  .filters .inp{flex:1 1 calc(50% - 4px);min-width:0;width:auto}
+  .filters input[type=date]{flex:1 1 calc(50% - 4px)}
+  #sync{font-size:11px;padding:3px 9px}
+  .panel{border-radius:14px}
+  .tw{max-height:none;overflow:visible}
+  table.cards thead{display:none}
+  table.cards,table.cards tbody{display:block}
+  table.cards tr{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;row-gap:4px;padding:12px 14px;border-bottom:1px solid var(--ln)}
+  table.cards tbody tr:last-child{border-bottom:0}
+  table.cards td{border:0;padding:0;display:block;font-size:13px;color:var(--dim);text-align:left;flex:0 1 auto}
+  table.cards td:empty{display:none}
+  table.cards td.c1{order:-2;flex:1 1 55%;font-size:15px;color:var(--ink);font-weight:600}
+  table.cards td.c2{order:-1;margin-left:auto;text-align:right;font-size:15px;color:var(--ink);font-weight:650}
+  table.cards td.c1+td.c2{}
+  table.cards td.ell{max-width:100%}
+  table.cards td.cx{flex-basis:100%;padding-top:4px}
+  table.cards td:not(.c1):not(.c2):not(.cx):not(.nolab)::before{content:attr(data-l) " ";color:var(--mut);font-size:11.5px}
+  table.cards .mdl .wsvg{width:30px;height:30px}
+  table.cards tfoot{display:block}
+  table.cards tfoot tr{display:flex;justify-content:space-between}
+  tr.click:hover td{background:none}
+  table.cards tr.click:active{background:var(--p2)}
+  .form{grid-template-columns:minmax(0,1fr)}
+  #modal{padding:0;place-items:end stretch}
+  #modal .box,#modal .box.wide{width:100%;max-height:94vh;border-radius:18px 18px 0 0}
+  #modal .mf{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  #modal .mf .btn{flex:1}
+  .kv{grid-template-columns:110px minmax(0,1fr)}
+  .heat{font-size:10px;gap:2px}
+  .heat div{padding:5px 0}
+  .cols{height:160px;gap:4px}
+  .col .bx i{font-size:9.5px}
+  .bar{grid-template-columns:minmax(90px,46%) minmax(0,1fr) auto;font-size:13px}
+  .topw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hide-m{display:none!important}
+}
+
+#app>#top,#app>#ticker,#app>#main{grid-column:2}
+@media (max-width:980px){#app>#top,#app>#ticker,#app>#main{grid-column:1}}
+</style>
+</head>
+<body>
+<div id="lock"></div>
+<div id="app" class="hidden">
+  <aside id="side"><div class="wm"><div class="wordmark" id="bname">Tudor Cannes<small>Terminal boutique</small></div></div><nav id="nav" aria-label="Vues"></nav><div class="foot"><span id="where"></span><button class="btn sm" data-act="lock">Verrouiller</button></div></aside>
+  <header id="top"><span class="mwm" id="mname">Tudor Cannes</span><div><div class="ttl" id="ttl"></div><div class="sub" id="tsub"></div></div><span class="sp"></span><span id="sync">…</span><button class="btn sm ghost" data-act="lock" title="Verrouiller (L)" aria-label="Verrouiller" id="lockTop"></button></header>
+  <div id="ticker"></div>
+  <main id="main"></main>
+</div>
+<nav id="bnav" aria-label="Navigation"></nav>
+<button id="fab" data-act="fab" aria-label="Ajouter"></button>
+<div id="sheet" data-act="sheetBg"><div class="sh" id="sheetBox"></div></div>
+<div id="modal" class="hidden"></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+const CATALOG = [["M79012M-0001","Black Bay 58 Bronze, 39 mm",5330],["M79000N-0001","Black Bay 54, 37 mm, cadran noir, bracelet acier",4320],["M7939A1A0NU-0001","Black Bay 58, 39 mm, bracelet acier 5 maillons",4880],["M79360B-0002","Black Bay Chrono « Blue », 41 mm",6410],["M79360N-0019","Black Bay Chrono « Pink », 41 mm",6410],["M79360N-0024","Black Bay Chrono « Flamingo Blue », 41 mm",6410],["M7939A1A0RU-0001","Black Bay 58, 39 mm, bordeaux, bracelet acier",4880],["M7939G1A0NRU-0003","Black Bay 58 GMT, 39 mm, bracelet 5 maillons",5160],["M7941A1ACNU-0001","Black Bay Ceramic, 41 mm, bracelet céramique",7040],["M2542G267NU-0002","Pelagos FXD GMT, 42 mm",5010],["M2639W1A0U-0001","Monarch, 39 mm",5400],["M2840D1A0-0002","Royal, 40 mm",3360],["M2840D1A0-0004","Royal, 40 mm",3360],["M7941A1A0NU-0003","Black Bay, 41 mm",4990],["M79950-0008","Ranger, 39 mm",3670],["M2836C1A0-0102","Royal, 36 mm",3130],["M2840D1A0-0003","Royal, 40 mm",3360],["M79030B-0001","Black Bay 58, 39 mm",4430],["M79030N-0001","Black Bay 58, 39 mm",4430],["M79360N-0014","Black Bay Chrono blanc, 41 mm",6410],["M91650-0002","1926, 41 mm",2410],["M2836C1A0-0103","Royal, 36 mm",3130],["M2840D1A0-0001","Royal, 40 mm",3360],["M28600-0003","Royal Day Date, 41 mm",2910],["M79000N-0002","Black Bay 54, 37 mm",4090],["M79310N-0001","Black Bay Chrono, 39 mm",6150],["M7939A1A0NU-0002","Black Bay 58, 39 mm",4770],["M7939G1A0NRU-0001","Black Bay 58 GMT, 39 mm",5050],["M7941A1A0NU-0002","Black Bay, 41 mm",4650],["M79930-0007","Ranger, 36 mm",3490],["M9140G1A0U-0001","NorthFlag Boutique Edition, 40 mm",5050],["M91450-0010","1926, 36 mm",2190],["M2543C1A7NU-0001","Pelagos Ultra, 43 mm",6260],["M25600TN-0001","Pelagos, 42 mm",5500],["M25610TNL-0001","Pelagos LHD, 42 mm",5500],["M2830A1A0-0001","Royal, 30 mm",3750],["M2830A1A0-0003","Royal, 30 mm",2970],["M28400-0001","Royal, 34 mm",2690],["M2840D1A3-0002","Royal acier et or, 40 mm",5780],["M79000-0001","Black Bay 54 Lagoon Blue, 37 mm",4480],["M79000B-0002","Black Bay 54, 37 mm",4090],["M79210CNU-0001","Black Bay Ceramic, 41 mm",5620],["M79377KN-0003","Black Bay Chrono « Carbon 26 », 42 mm",7920],["M7939A1A0RU-0003","Black Bay 58, 39 mm",4540],["M7939G1A0NRU-0002","Black Bay 58 GMT, 39 mm",4820],["M7943A1A0NU-0002","Black Bay 68 argenté, 43 mm",5000],["M79470-0003","Black Bay Pro, 39 mm",4310],["M79640-0002","Black Bay One, 36 mm",4320],["M79640-0004","Black Bay One, 36 mm",5220],["M79950-0001","Ranger, 39 mm",3670],["M79950-0011","Ranger, 39 mm",3330],["M91350-0005","1926, 28 mm",2190],["M91550-0002","1926, 39 mm",2360],["M91560-0003","1926, 39 mm",2750],["M91650-0001","1926, 41 mm",2410],["M2542G257NU-0002","Pelagos FXD GMT, 42 mm",4900],["M28300-0004","Royal, 28 mm",3350],["M28303-0008","Royal acier et or, 28 mm",4290],["M2830A1A0-0002","Royal, 30 mm",2970],["M2830A1A0-0004","Royal, 30 mm",2970],["M28323-0002","Royal acier et or, 28 mm",6330],["M2836C1A0-0101","Royal, 36 mm",3130],["M2836C1A0-0104","Royal, 36 mm",3130],["M2836C1A0-0105","Royal, 36 mm",3130],["M2836C1A3-0002","Royal acier et or, 36 mm",5380],["M28400-0002","Royal, 34 mm",3470],["M28400-0003","Royal, 34 mm",2690],["M28400-0009","Royal, 34 mm",2690],["M28403-0003","Royal acier et or, 34 mm",4590],["M28403-0006","Royal acier et or, 34 mm",5370],["M28403-0008","Royal acier et or, 34 mm",4500],["M2840D1A3-0001","Royal acier et or, 40 mm",5780],["M28500-0001","Royal, 38 mm",2860],["M28500-0005","Royal, 38 mm",2800],["M28500-0006","Royal, 38 mm",3570],["M28500-0007","Royal, 38 mm",2860],["M28600-0005","Royal Day Date, 41 mm",2910],["M28600-0006","Royal Day Date, 41 mm",3750],["M28600-0009","Royal Day Date, 41 mm",2970],["M28603-0007","Royal Day Date acier et or, 41 mm",5040],["M35200-0009","Clair de Rose, 26 mm",2820],["M35500-0001","Clair de Rose, 30 mm",2940],["M35500-0004","Clair de Rose, 30 mm",3610],["M35800-0004","Clair de Rose, 34 mm",3720],["M79000B-0001","Black Bay 54, 37 mm",4320],["M79030B-0003","Black Bay 58, 39 mm",4090],["M79250BA-0001","Black Bay Bronze, 43 mm",4910],["M79360N-0013","Black Bay Chrono noir, 41 mm",6410],["M7939A1A0NU-0003","Black Bay 58, 39 mm",4540],["M7939A1A0RU-0002","Black Bay 58, 39 mm",4670],["M7941A1A0RU-0001","Black Bay, 41 mm",4880],["M7941A1A0RU-0002","Black Bay, 41 mm",4650],["M7941A1A0RU-0003","Black Bay, 41 mm",4990],["M79600-0002","Black Bay One, 31 mm",4200],["M79600-0004","Black Bay One, 31 mm",4980],["M79600-0006","Black Bay One, 31 mm",4890],["M79640-0001","Black Bay One, 36 mm",4320],["M79640-0003","Black Bay One, 36 mm",4320],["M79640-0005","Black Bay One, 36 mm",5220],["M79660-0001","Black Bay One, 39 mm",4430],["M79660-0002","Black Bay One, 39 mm",4340],["M79660-0003","Black Bay One, 39 mm",4430],["M79660-0006","Black Bay One, 39 mm",5330],["M79680-0002","Black Bay One, 41 mm",4540],["M79833MN-0003","Black Bay GMT acier et or, 41 mm",5310],["M79930-0001","Ranger, 36 mm",3560],["M79930-0008","Ranger, 36 mm",3220],["M91350-0011","1926, 28 mm",2140],["M91550-0010","1926, 39 mm",2250],["M91560-0001","1926 Luna, 39 mm",2750],["M91650-0005","1926, 41 mm",2410],["M91650-0011","1926, 41 mm",2360]];
+'use strict';
+/* ===================== utilitaires ===================== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const esc = v => (v === null || v === undefined) ? '' : String(v).replace(/[&<>"']/g, c => ESC[c]);
+const uid = () => { const a = new Uint8Array(9); crypto.getRandomValues(a); return [...a].map(b => b.toString(36).padStart(2, '0')).join('').slice(0, 14); };
+const pad = n => String(n).padStart(2, '0');
+const todayStr = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const nowTime = (d = new Date()) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const parseD = s => { if (!s) return null; const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+const addDays = (s, n) => { const d = parseD(s); if (!d) return s; d.setDate(d.getDate() + n); return todayStr(d); };
+const addMonths = (s, n) => { const d = parseD(s); if (!d) return s; const day = d.getDate(); d.setDate(1); d.setMonth(d.getMonth() + n); const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); d.setDate(Math.min(day, last)); return todayStr(d); };
+const daysBetween = (a, b) => { const x = parseD(a), y = parseD(b); return (x && y) ? Math.round((y - x) / 864e5) : 0; };
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MOISL = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const JOURS = ['Lun.', 'Mar.', 'Mer.', 'Jeu.', 'Ven.', 'Sam.', 'Dim.'];
+const fmtD = s => { const d = parseD(s); return d ? `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}` : ''; };
+const fmtDs = s => { const d = parseD(s); return d ? `${d.getDate()} ${MOIS[d.getMonth()]}` : ''; };
+const NB = ' ';
+const fmtN = (n, dec = 0) => { if (n === null || n === undefined || !isFinite(n)) return '–'; const s = Number(n).toFixed(dec).split('.'); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, NB); return s.join(','); };
+const eur = (n, dec = 0) => (n === null || n === undefined || !isFinite(n)) ? '–' : fmtN(n, dec) + NB + '€';
+const keur = n => !isFinite(n) ? '–' : (Math.abs(n) >= 1e6 ? fmtN(n / 1e6, 2) + NB + 'M€' : Math.abs(n) >= 1e4 ? fmtN(n / 1e3, 0) + NB + 'k€' : eur(n));
+const pct = (a, b, dec = 0) => b ? fmtN(a / b * 100, dec) + NB + '%' : '–';
+const num = v => { if (v === null || v === undefined || v === '') return 0; if (typeof v === 'number') return isFinite(v) ? v : 0; const s = String(v).replace(/\s| |€/g, '').replace(/%$/, ''); const t = s.includes(',') && !s.includes('.') ? s.replace(',', '.') : s.replace(/,/g, ''); const n = parseFloat(t); return isFinite(n) ? n : 0; };
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const titleCase = s => String(s || '').toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const sum = (arr, f) => arr.reduce((t, x) => t + (f ? f(x) : x), 0);
+const groupBy = (arr, f) => { const m = new Map(); for (const x of arr) { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; };
+const isoWeekStart = (d = new Date()) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); const wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() - wd); return todayStr(x); };
+
+/* ===================== référentiel ===================== */
+const COLL_RULES = [
+  ['M9140G', 'Northflag'], ['M2639', 'Monarch'], ['M7941A1AC', 'Black Bay Ceramic'], ['M79210', 'Black Bay Ceramic'],
+  ['M79012', 'Black Bay 58'], ['M79010', 'Black Bay 58'], ['M79018', 'Black Bay 58'], ['M79030', 'Black Bay 58'], ['M7939G', 'Black Bay 58 GMT'], ['M7939', 'Black Bay 58'],
+  ['M79000', 'Black Bay 54'], ['M7931', 'Black Bay Chrono'], ['M7936', 'Black Bay Chrono'], ['M7937', 'Black Bay Chrono'],
+  ['M7960', 'Black Bay One'], ['M7964', 'Black Bay One'], ['M7966', 'Black Bay One'], ['M7968', 'Black Bay One'],
+  ['M7947', 'Black Bay Pro'], ['M7983', 'Black Bay GMT'], ['M7943', 'Black Bay 68'], ['M7925', 'Black Bay Bronze'], ['M7941', 'Black Bay'], ['M7922', 'Black Bay'],
+  ['M2542', 'Pelagos'], ['M2543', 'Pelagos'], ['M2560', 'Pelagos'], ['M2561', 'Pelagos'], ['M2550', 'Pelagos'],
+  ['M7993', 'Ranger'], ['M7995', 'Ranger'], ['M35', 'Clair de Rose'], ['M91', '1926'], ['M28', 'Royal']
+];
+const collOf = ref => { const r = String(ref || '').toUpperCase(); for (const [p, c] of COLL_RULES) if (r.startsWith(p)) return c; return 'Autre'; };
+const DARING = new Set(['M79360N-0019', 'M79360N-0024', 'M79310N-0001', 'M79377KN-0003', 'M79000-0001']);
+const NEW_ROYAL = /^M28(40D|36C|30A)/;
+const COUNTRIES = { 'FRANCE': 'France', 'ETATS UNIS': 'États Unis', 'ETATS-UNIS': 'États Unis', 'USA': 'États Unis', 'ITALIE': 'Italie', 'ALLEMAGNE': 'Allemagne', 'ANGLETERRE': 'Royaume Uni', 'ROYAUME UNI': 'Royaume Uni', 'ROYAUME-UNI': 'Royaume Uni', 'UK': 'Royaume Uni', 'BRESIL': 'Brésil', 'SUISSE': 'Suisse', 'ARABIE SAOUDITE': 'Arabie saoudite', 'CANADA': 'Canada', 'IRELAND': 'Irlande', 'IRLANDE': 'Irlande', 'LUXEMBOURG': 'Luxembourg', 'UKRAINE': 'Ukraine', 'ISRAEL': 'Israël', 'RUSSIE': 'Russie', 'DANEMARK': 'Danemark', 'HOLLANDE': 'Pays Bas', 'PAYS BAS': 'Pays Bas', 'PAYS-BAS': 'Pays Bas', 'QATAR': 'Qatar', 'INDIA': 'Inde', 'INDE': 'Inde', 'BULGARIE': 'Bulgarie', 'CHINE': 'Chine', 'NORVEGE': 'Norvège', 'SERBIE': 'Serbie', 'SINGAPOUR': 'Singapour', 'CROATIE': 'Croatie', 'ESTONIA': 'Estonie', 'ESTONIE': 'Estonie', 'MOLDAVIE': 'Moldavie', 'MEXIQUE': 'Mexique', 'SUEDE': 'Suède', 'REPUBLIQUE TCHEQUE': 'République tchèque', 'POLOGNE': 'Pologne', 'AUTRICHE': 'Autriche', 'LIBAN': 'Liban', 'COMORES': 'Comores', 'AUSTRALIE': 'Australie', 'ALBANIE': 'Albanie', 'ESPAGNE': 'Espagne', 'BELGIQUE': 'Belgique', 'MONACO': 'Monaco', 'PORTUGAL': 'Portugal', 'JAPON': 'Japon', 'CHINA': 'Chine', 'EMIRATS ARABES UNIS': 'Émirats arabes unis', 'EAU': 'Émirats arabes unis', 'KOWEIT': 'Koweït', 'GRECE': 'Grèce', 'TURQUIE': 'Turquie', 'MAROC': 'Maroc', 'TUNISIE': 'Tunisie', 'ALGERIE': 'Algérie', 'COREE DU SUD': 'Corée du Sud', 'HONG KONG': 'Hong Kong', 'TAIWAN': 'Taïwan', 'ARGENTINE': 'Argentine', 'FINLANDE': 'Finlande', 'HONGRIE': 'Hongrie', 'ROUMANIE': 'Roumanie', 'LITUANIE': 'Lituanie', 'LETTONIE': 'Lettonie', 'SLOVAQUIE': 'Slovaquie', 'SLOVENIE': 'Slovénie', 'NOUVELLE ZELANDE': 'Nouvelle Zélande', 'AFRIQUE DU SUD': 'Afrique du Sud', 'NIGERIA': 'Nigeria', 'EGYPTE': 'Égypte', 'BAHREIN': 'Bahreïn', 'OMAN': 'Oman', 'JORDANIE': 'Jordanie', 'KAZAKHSTAN': 'Kazakhstan', 'GEORGIE': 'Géorgie', 'ARMENIE': 'Arménie', 'AZERBAIDJAN': 'Azerbaïdjan', 'THAILANDE': 'Thaïlande', 'VIETNAM': 'Vietnam', 'INDONESIE': 'Indonésie', 'MALAISIE': 'Malaisie', 'PHILIPPINES': 'Philippines', 'COLOMBIE': 'Colombie', 'CHILI': 'Chili', 'PEROU': 'Pérou', 'ISLANDE': 'Islande', 'MALTE': 'Malte', 'CHYPRE': 'Chypre', 'ANDORRE': 'Andorre' };
+const countryOf = v => { if (!v) return ''; const k = norm(v).toUpperCase().replace(/\s+/g, ' '); return COUNTRIES[k] || COUNTRIES[k.replace(/-/g, ' ')] || ''; };
+const QUICK_COUNTRIES = ['France', 'États Unis', 'Royaume Uni', 'Italie', 'Allemagne', 'Suisse', 'Pays Bas', 'Belgique', 'Monaco', 'Arabie saoudite', 'Qatar', 'Émirats arabes unis', 'Chine', 'Russie', 'Brésil', 'Canada'];
+
+/* ===================== crypto ===================== */
+const TE = new TextEncoder(), TD = new TextDecoder();
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; };
+const rand = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return a; };
+const KDF_ITER = 310000;
+async function deriveKey(pass, saltB64, iter) {
+  const base = await crypto.subtle.importKey('raw', TE.encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(saltB64), iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+const canGzip = typeof CompressionStream === 'function' && typeof DecompressionStream === 'function';
+async function streamBytes(u8, ts) { const s = new Blob([u8]).stream().pipeThrough(ts); return new Uint8Array(await new Response(s).arrayBuffer()); }
+async function seal(key, obj) {
+  let bytes = TE.encode(JSON.stringify(obj)); let comp = '';
+  if (canGzip) { bytes = await streamBytes(bytes, new CompressionStream('gzip')); comp = 'gzip'; }
+  const iv = rand(12);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes));
+  return { comp, payload: b64(iv) + '.' + b64(ct) };
+}
+async function open_(key, payload, comp) {
+  const [ivS, ctS] = String(payload).split('.');
+  const pt = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(ivS) }, key, unb64(ctS)));
+  const bytes = comp === 'gzip' ? await streamBytes(pt, new DecompressionStream('gzip')) : pt;
+  return JSON.parse(TD.decode(bytes));
+}
+
+/* ===================== stockage ===================== */
+const LS_KEY = 'tcterm.vault.v1';
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const lsDel = k => { try { localStorage.removeItem(k); } catch (e) { /* rien */ } };
+const LocalStore = {
+  kind: 'local',
+  async load() { const raw = lsGet(LS_KEY); if (!raw) return null; try { return JSON.parse(raw); } catch (e) { return null; } },
+  async save(v) { if (!lsSet(LS_KEY, JSON.stringify(v))) throw new Error('Stockage local indisponible ou plein'); },
+  async wipe() { lsDel(LS_KEY); }
+};
+const CHUNK = 180000;
+function makeDbStore(db, id) {
+  const metaRef = db.doc(`data/users/${id}/tcvault`);
+  const chunks = metaRef.collection('chunks');
+  let lastMeta = null;
+  const withRetry = async f => { try { return await f(); } catch (e) { if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); return f(); } throw e; } };
+  return {
+    kind: 'db',
+    async load() {
+      const m = await withRetry(() => metaRef.get());
+      if (!m.exists) return null;
+      const meta = m.data(); lastMeta = meta;
+      const parts = [];
+      for (let i = 0; i < meta.n; i++) { const c = await withRetry(() => chunks.doc(`${meta.gen}-${i}`).get()); if (!c.exists) throw new Error('Coffre incomplet (morceau ' + i + ' manquant)'); parts.push(c.data().d); }
+      return { salt: meta.salt, iter: meta.iter, comp: meta.comp, payload: parts.join(''), updatedAt: meta.updatedAt, v: meta.v };
+    },
+    async save(v) {
+      const gen = uid(); const n = Math.max(1, Math.ceil(v.payload.length / CHUNK));
+      for (let i = 0; i < n; i++) await withRetry(() => chunks.doc(`${gen}-${i}`).set({ d: v.payload.slice(i * CHUNK, (i + 1) * CHUNK) }));
+      const meta = { v: v.v, salt: v.salt, iter: v.iter, comp: v.comp, gen, n, updatedAt: v.updatedAt };
+      await withRetry(() => metaRef.set(meta));
+      const old = lastMeta; lastMeta = meta;
+      if (old && old.gen && old.gen !== gen) for (let i = 0; i < old.n; i++) { try { await chunks.doc(`${old.gen}-${i}`).delete(); } catch (e) { /* nettoyage plus tard */ } }
+    },
+    async wipe() { const old = lastMeta; await metaRef.delete(); if (old) for (let i = 0; i < old.n; i++) { try { await chunks.doc(`${old.gen}-${i}`).delete(); } catch (e) { /* rien */ } } lastMeta = null; }
+  };
+}
+
+/* ===================== lecture Excel (xlsx) et CSV ===================== */
+async function unzip(buf) {
+  const dv = new DataView(buf); const u8 = new Uint8Array(buf); let eo = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eo = i; break; }
+  if (eo < 0) throw new Error("Ce fichier n'est pas un classeur Excel (.xlsx) valide");
+  const cnt = dv.getUint16(eo + 10, true); let p = dv.getUint32(eo + 16, true); const files = {};
+  for (let k = 0; k < cnt; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true), nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), lho = dv.getUint32(p + 42, true);
+    const name = TD.decode(u8.subarray(p + 46, p + 46 + nlen));
+    files[name] = { method, csize, lho };
+    p += 46 + nlen + xlen + clen;
+  }
+  return async name => {
+    const f = files[name]; if (!f) return null;
+    const ln = dv.getUint16(f.lho + 26, true), lx = dv.getUint16(f.lho + 28, true);
+    const data = u8.subarray(f.lho + 30 + ln + lx, f.lho + 30 + ln + lx + f.csize);
+    if (f.method === 0) return TD.decode(data);
+    if (f.method === 8) { if (typeof DecompressionStream !== 'function') throw new Error('Navigateur trop ancien pour lire les .xlsx : exportez en CSV'); return TD.decode(await streamBytes(data, new DecompressionStream('deflate-raw'))); }
+    throw new Error('Compression non prise en charge');
+  };
+}
+const colIdx = ref => { const m = /^([A-Z]+)/.exec(ref); let n = 0; for (const ch of m[1]) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+async function readXlsx(buf) {
+  const get = await unzip(buf); const P = new DOMParser();
+  const xml = s => P.parseFromString(s, 'application/xml');
+  const tx = el => { const ts = el.getElementsByTagName('t'); let s = ''; for (const t of ts) s += t.textContent; return s; };
+  const ssx = await get('xl/sharedStrings.xml'); const shared = [];
+  if (ssx) for (const si of xml(ssx).getElementsByTagName('si')) shared.push(tx(si));
+  let sheetPath = 'xl/worksheets/sheet1.xml';
+  try {
+    const wb = xml(await get('xl/workbook.xml')); const s1 = wb.getElementsByTagName('sheet')[0];
+    const rid = s1 && (s1.getAttribute('r:id') || s1.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id'));
+    const rels = xml(await get('xl/_rels/workbook.xml.rels'));
+    for (const r of rels.getElementsByTagName('Relationship')) if (r.getAttribute('Id') === rid) { const t = r.getAttribute('Target'); sheetPath = t.startsWith('/') ? t.slice(1) : 'xl/' + t.replace(/^\.\//, ''); }
+  } catch (e) { /* première feuille par défaut */ }
+  const sx = await get(sheetPath); if (!sx) throw new Error('Feuille introuvable dans le classeur');
+  const rows = [];
+  for (const row of xml(sx).getElementsByTagName('row')) {
+    const arr = [];
+    for (const c of row.getElementsByTagName('c')) {
+      const r = c.getAttribute('r'); const t = c.getAttribute('t'); const vEl = c.getElementsByTagName('v')[0]; let v = vEl ? vEl.textContent : null;
+      if (t === 's') v = shared[+v] ?? ''; else if (t === 'inlineStr') v = tx(c); else if (t === 'b') v = v === '1'; else if (t === 'str' || t === 'e') v = v ?? ''; else if (v !== null) v = Number(v);
+      arr[r ? colIdx(r) : arr.length] = v;
+    }
+    rows.push(arr);
+  }
+  return rows;
+}
+function readCsv(text) {
+  text = text.replace(/^﻿/, ''); const first = text.split(/\r?\n/)[0] || '';
+  const d = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : (first.includes('\t') ? '\t' : ',');
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true; else if (c === d) { row.push(f); f = ''; } else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; } else f += c;
+  }
+  if (f !== '' || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => String(x).trim() !== ''));
+}
+async function readTable(file) {
+  const name = file.name.toLowerCase();
+  if (name.endsWith('.xlsx') || name.endsWith('.xlsm')) return readXlsx(await file.arrayBuffer());
+  if (name.endsWith('.xls')) throw new Error('Ancien format .xls : enregistrez le fichier en .xlsx ou .csv');
+  return readCsv(await file.text());
+}
+const xlDate = v => {
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v === 'number') { const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v * 864e5)); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`; }
+  const s = String(v).trim(); let m;
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s))) return `${m[1]}-${m[2]}-${m[3]}`;
+  if ((m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})/.exec(s))) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return `${y}-${pad(m[2])}-${pad(m[1])}`; }
+  return '';
+};
+const xlTime = v => {
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v === 'number') { const mins = Math.round((v % 1) * 1440); return `${pad(Math.floor(mins / 60) % 24)}:${pad(mins % 60)}`; }
+  const m = /(\d{1,2})[:hH](\d{2})/.exec(String(v)); return m ? `${pad(m[1])}:${m[2]}` : '';
+};
+function findHeader(rows, needles) {
+  for (let i = 0; i < Math.min(rows.length, 40); i++) {
+    const cells = (rows[i] || []).map(x => norm(x));
+    if (needles.every(n => cells.some(c => c === n || c.includes(n)))) return i;
+  }
+  return -1;
+}
+function headerMap(row) { const m = {}; (row || []).forEach((h, i) => { const k = norm(h); if (k && !(k in m)) m[k] = i; }); return m; }
+function pick(r, hm, ...names) { for (const n of names) { const k = norm(n); if (k in hm) { const v = r[hm[k]]; if (v !== undefined && v !== null && v !== '') return v; } } return ''; }
+
+/* ===================== état et modèle ===================== */
+const S = { key: null, salt: null, iter: KDF_ITER, data: null, store: null, ver: 0, view: 'dash', dirty: false, saving: false, lastSaved: null, saveErr: null, ui: {} };
+const DEFAULT_SETTINGS = () => ({ boutique: 'Tudor Cannes', sellers: {}, goal: { ca: 110000, pcs: 26 }, goals: {}, tiers: { vic: 10000, or: 5000 }, lockMin: 10, stockAge: 180 });
+function emptyData() {
+  const catalog = {};
+  for (const [ref, model, price] of CATALOG) catalog[ref] = { ref, model, coll: collOf(ref), price };
+  return { v: 1, created: new Date().toISOString(), settings: DEFAULT_SETTINGS(), catalog, clients: {}, sales: {}, visits: {}, wishes: {}, stock: {}, tasks: {}, interactions: {}, log: [] };
+}
+function migrate(d) {
+  const base = emptyData();
+  for (const k of ['clients', 'sales', 'visits', 'wishes', 'stock', 'tasks', 'interactions', 'catalog']) if (!d[k] || typeof d[k] !== 'object') d[k] = k === 'catalog' ? base.catalog : {};
+  if (!Array.isArray(d.log)) d.log = [];
+  d.settings = Object.assign(DEFAULT_SETTINGS(), d.settings || {});
+  d.settings.tiers = Object.assign({ vic: 10000, or: 5000 }, d.settings.tiers || {});
+  d.settings.goal = Object.assign({ ca: 110000, pcs: 26 }, d.settings.goal || {});
+  if (!d.settings.goals || typeof d.settings.goals !== 'object') d.settings.goals = {};
+  if (!d.settings.sellers || typeof d.settings.sellers !== 'object') d.settings.sellers = {};
+  d.v = 1; return d;
+}
+const D = () => S.data;
+const vals = k => Object.values(D()[k]);
+function logAct(msg) { const L = D().log; L.unshift({ t: new Date().toISOString(), msg: String(msg).slice(0, 300) }); if (L.length > 400) L.length = 400; }
+
+/* ---------- index calculé (recalculé à chaque modification) ---------- */
+let IX = null, IXver = -1;
+function ix() {
+  if (IX && IXver === S.ver) return IX;
+  const d = D(); const valid = Object.values(d.sales).filter(s => s.status !== 'annulee').sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const byClient = new Map(), bySerial = new Map();
+  for (const s of Object.values(d.sales)) if (s.serial) bySerial.set(s.serial, s);
+  for (const s of valid) { if (!s.clientId) continue; if (!byClient.has(s.clientId)) byClient.set(s.clientId, []); byClient.get(s.clientId).push(s); }
+  const cstat = new Map();
+  for (const c of Object.values(d.clients)) {
+    const arr = byClient.get(c.id) || []; const ca = sum(arr, s => s.price);
+    const last = arr.length ? arr[arr.length - 1].date : (c.legacyLast || '');
+    const eff = Math.max(ca, num(c.legacyCA));
+    const t = d.settings.tiers; let tier = eff >= t.vic ? 'VIC' : eff >= t.or ? 'Or' : eff > 0 ? 'Client' : 'Prospect';
+    if (c.vicManual) tier = 'VIC';
+    cstat.set(c.id, { ca, eff, n: arr.length, last, tier, sales: arr });
+  }
+  const ints = groupBy(Object.values(d.interactions), i => i.clientId);
+  IX = { valid, byClient, bySerial, cstat, ints }; IXver = S.ver; return IX;
+}
+const cs = id => ix().cstat.get(id) || { ca: 0, eff: 0, n: 0, last: '', tier: 'Prospect', sales: [] };
+const clientName = id => { const c = D().clients[id]; return c ? (c.name || 'Sans nom') : ''; };
+const sellerName = code => { if (!code) return ''; const n = D().settings.sellers[code]; return n ? `${n}` : code; };
+const sellersAll = () => { const set = new Set(Object.keys(D().settings.sellers)); for (const s of Object.values(D().sales)) if (s.seller) set.add(s.seller); for (const v of Object.values(D().visits)) if (v.seller) set.add(v.seller); return [...set].sort(); };
+const refInfo = ref => D().catalog[ref] || { ref, model: ref, coll: collOf(ref), price: 0 };
+const tierCls = t => ({ VIC: 't-vic', Or: 't-or', Client: 't-cli' }[t] || 't-pro');
+
+/* ---------- périodes ---------- */
+function periodRange(p, from, to) {
+  const t = todayStr(); const d = new Date();
+  switch (p) {
+    case 'jour': return [t, t];
+    case 'semaine': return [isoWeekStart(d), t];
+    case 'mois': return [`${d.getFullYear()}-${pad(d.getMonth() + 1)}-01`, t];
+    case 'annee': return [`${d.getFullYear()}-01-01`, t];
+    case 'perso': return [from || '0000-01-01', to || '9999-12-31'];
+    default: return ['0000-01-01', '9999-12-31'];
+  }
+}
+const inR = (s, [a, b]) => s.date >= a && s.date <= b;
+
+/* ---------- noms ---------- */
+const COMPANY = /\b(SAS|SARL|SA|GMBH|LTD|LLC|SERVICE|SERVICES|SOCIETE|STE|SCI|INC|BV|SPA|SRL|HOLDING|GROUP)\b/i;
+function splitName(raw) {
+  const s = String(raw || '').replace(/\s+/g, ' ').trim(); if (!s) return { name: '', first: '', last: '' };
+  if (COMPANY.test(s)) return { name: s, first: '', last: s };
+  const tk = s.split(' '); const isUp = w => /\p{L}/u.test(w) && w === w.toUpperCase();
+  let i = 0; while (i < tk.length && isUp(tk[i])) i++;
+  let last, first;
+  if (i === 0) { last = tk.slice(-1).join(' '); first = tk.slice(0, -1).join(' '); }
+  else if (i === tk.length) { last = tk[0]; first = tk.slice(1).join(' '); }
+  else { last = tk.slice(0, i).join(' '); first = tk.slice(i).join(' '); }
+  first = titleCase(first); last = last.toUpperCase();
+  return { name: (first ? first + ' ' : '') + last, first, last };
+}
+const shortModel = lib => { let s = String(lib || '').replace(/^\s*(Montre\s+)?(Tudor\s+)?/i, '').replace(/Blackbay/gi, 'Black Bay'); s = s.split(/[,:]| Boîtier| Boîter| boitier| Bracelet| Calibre| étanche| - /)[0].trim(); return s.slice(0, 60) || 'Modèle'; };
+
+/* ---------- relances automatiques ---------- */
+function addAutoTask(key, clientId, type, due, title) {
+  const d = D(); if (Object.values(d.tasks).some(t => t.auto === key)) return false;
+  const id = uid(); d.tasks[id] = { id, clientId, type, due, title, done: false, auto: key, created: todayStr() }; return true;
+}
+function tasksForSale(s, onlyFuture) {
+  if (!s.clientId) return 0; const m = refInfo(s.ref).model; let n = 0; const t = todayStr();
+  const plan = [[7, 'merci', `Remerciement après l'achat (${m})`], [182, 'news', `Prise de nouvelles 6 mois (${m})`], [365, 'anniv', `1 an de sa ${m}`]];
+  for (const [days, type, title] of plan) { const due = days === 365 ? addMonths(s.date, 12) : days === 182 ? addMonths(s.date, 6) : addDays(s.date, days); if (onlyFuture && due < t) continue; if (addAutoTask(`sale:${s.id}:${type}`, s.clientId, type, due, title)) n++; }
+  return n;
+}
+function birthdaysSoon(days = 14) {
+  const t = parseD(todayStr()); const out = [];
+  for (const c of Object.values(D().clients)) {
+    const b = parseD(c.birthday); if (!b) continue;
+    let nx = new Date(t.getFullYear(), b.getMonth(), b.getDate()); if (nx < t) nx = new Date(t.getFullYear() + 1, b.getMonth(), b.getDate());
+    const dd = Math.round((nx - t) / 864e5); if (dd <= days) out.push({ c, dd, date: todayStr(nx) });
+  }
+  return out.sort((a, b) => a.dd - b.dd);
+}
+function wishMatches() {
+  const inStock = new Map(); for (const p of Object.values(D().stock)) if (p.status === 'stock') { if (!inStock.has(p.ref)) inStock.set(p.ref, []); inStock.get(p.ref).push(p); }
+  return Object.values(D().wishes).filter(w => w.status === 'attente' && inStock.has(w.ref)).map(w => ({ w, pieces: inStock.get(w.ref) }));
+}
+const openTasks = () => Object.values(D().tasks).filter(t => !t.done).sort((a, b) => a.due.localeCompare(b.due));
+const dueTasks = () => { const t = todayStr(); return openTasks().filter(x => x.due <= t); };
+
+/* ---------- import des ventes (export caisse) ---------- */
+function importSales(rows) {
+  const h = findHeader(rows, ['date', 'reference']); if (h < 0) throw new Error("En-têtes introuvables : il faut au moins les colonnes Date et Référence");
+  const hm = headerMap(rows[h]); const d = D();
+  const lines = [];
+  for (let i = h + 1; i < rows.length; i++) {
+    const r = rows[i] || []; const date = xlDate(pick(r, hm, 'Date')); const ref = String(pick(r, hm, 'Référence fournisseur', 'Ref fournisseur', 'Référence') || '').trim().toUpperCase();
+    if (!date || !ref) continue;
+    const cand = [pick(r, hm, 'Code pays'), pick(r, hm, 'Pays'), pick(r, hm, 'Ville')];
+    let country = ''; let ci = -1; for (let k = 0; k < cand.length; k++) { const c = countryOf(cand[k]); if (c) { country = c; ci = k; break; } }
+    let city = ''; const pv = String(pick(r, hm, 'Pays') || ''), vv = String(pick(r, hm, 'Ville') || '');
+    if (ci === 0 && pv && !countryOf(pv)) city = pv; else if (vv && !countryOf(vv) && vv.length > 3) city = vv;
+    const pub = num(pick(r, hm, 'Prix de vente')); const price = num(pick(r, hm, 'Prix vendu', 'Prix vendu ligne', 'Montant')) || pub;
+    lines.push({ date, time: xlTime(pick(r, hm, 'Heure')), invoice: String(pick(r, hm, 'N° facture', 'No facture', 'Facture') || ''), ref, serial: String(pick(r, hm, 'Gravure', 'Numéro de série', 'Serie') || '').trim().toUpperCase(),
+      lib: String(pick(r, hm, 'Libelle', 'Libellé', 'Désignation') || ''), pricePublic: pub || price, discount: num(pick(r, hm, 'Remise')), price, priceHT: num(pick(r, hm, 'Prix vendu HT')) || Math.round(price / 1.2 * 100) / 100,
+      cost: num(pick(r, hm, 'Prix achat HT')), seller: String(pick(r, hm, 'Vendeur') || '').trim(), posId: String(pick(r, hm, 'No Client', 'N° client', 'Code client') || '').trim(), cname: String(pick(r, hm, 'Nom Client', 'Client') || '').trim(),
+      cp: String(pick(r, hm, 'C.P.', 'CP', 'Code postal') || '').trim(), city: titleCase(city), country, email: String(pick(r, hm, 'Email', 'E-mail', 'Mail') || '').trim().toLowerCase() });
+  }
+  if (!lines.length) throw new Error('Aucune ligne de vente trouvée dans le fichier');
+  const groups = groupBy(lines, l => l.serial || `${l.invoice}|${l.ref}|${l.date}`);
+  const rep = { lines: lines.length, sales: 0, added: 0, updated: 0, reversed: 0, clients: 0, tasks: 0, refs: 0 };
+  const bySer = new Map(), byKey = new Map(); for (const s of Object.values(d.sales)) { if (s.serial) bySer.set(s.serial, s); if (s.importKey) byKey.set(s.importKey, s); }
+  for (const [key, arr] of groups) {
+    arr.sort((a, b) => (a.date + a.time + a.invoice).localeCompare(b.date + b.time + b.invoice));
+    const l = arr[arr.length - 1]; rep.reversed += arr.length - 1; rep.sales++;
+    let clientId = '';
+    if (l.posId || l.cname) {
+      clientId = l.posId ? 'P' + l.posId.replace(/[^\w-]/g, '') : 'N' + norm(l.cname).replace(/[^a-z0-9]/g, '').slice(0, 30);
+      const nm = splitName(l.cname); const ex = d.clients[clientId];
+      if (!ex) { d.clients[clientId] = { id: clientId, posId: l.posId, name: nm.name || 'Client ' + l.posId, first: nm.first, last: nm.last, email: l.email, phone: '', cp: l.cp, city: l.city, country: l.country, lang: l.country && l.country !== 'France' ? 'EN' : 'FR', birthday: '', consent: false, notes: '', tags: [], created: todayStr(), source: 'import' }; rep.clients++; }
+      else { for (const [k, v] of [['email', l.email], ['cp', l.cp], ['city', l.city], ['country', l.country]]) if (v && !ex[k]) ex[k] = v; }
+    }
+    if (!d.catalog[l.ref]) { d.catalog[l.ref] = { ref: l.ref, model: shortModel(l.lib), coll: collOf(l.ref), price: l.pricePublic }; rep.refs++; }
+    const exist = l.serial ? bySer.get(l.serial) : byKey.get(key);
+    const core = { date: l.date, time: l.time, invoice: l.invoice, ref: l.ref, serial: l.serial, pricePublic: l.pricePublic, discount: l.discount, price: l.price, priceHT: l.priceHT, cost: l.cost, seller: l.seller, clientId, importKey: key, reversals: arr.length - 1 };
+    if (exist) { Object.assign(exist, core); rep.updated++; }
+    else { const id = uid(); d.sales[id] = Object.assign({ id, status: 'ok', source: 'import', payment: '', taxfree: false, note: '' }, core); if (l.serial) bySer.set(l.serial, d.sales[id]); byKey.set(key, d.sales[id]); rep.added++; rep.tasks += tasksForSale(d.sales[id], true); }
+    if (l.serial) for (const p of Object.values(d.stock)) if (p.serial === l.serial && p.status !== 'vendu') p.status = 'vendu';
+  }
+  return rep;
+}
+/* ---------- import d'une base clients ---------- */
+function importClients(rows) {
+  let h = findHeader(rows, ['nom', 'prenom']); if (h < 0) h = findHeader(rows, ['nom']); if (h < 0) throw new Error('Colonne NOM introuvable');
+  const hm = headerMap(rows[h]); const d = D(); const rep = { added: 0, updated: 0 };
+  for (let i = h + 1; i < rows.length; i++) {
+    const r = rows[i] || []; const nom = String(pick(r, hm, 'NOM', 'Nom') || '').trim(); if (!nom) continue;
+    const pre = String(pick(r, hm, 'PRENOM', 'Prénom') || '').trim(); const pos = String(pick(r, hm, 'NUMERO', 'No Client', 'N° client', 'Code client', 'Code') || '').trim();
+    const id = pos ? 'P' + pos.replace(/\.0$/, '').replace(/[^\w-]/g, '') : 'N' + norm(nom + pre).replace(/[^a-z0-9]/g, '').slice(0, 30);
+    const first = titleCase(pre), last = COMPANY.test(nom) ? nom : nom.toUpperCase();
+    const country = countryOf(pick(r, hm, 'PAYS', 'Pays', 'Nationalité')) || ''; const ca = num(pick(r, hm, 'CA TTC', 'CA', 'Chiffre d\'affaires'));
+    const fields = { posId: pos.replace(/\.0$/, ''), first, last, name: (first ? first + ' ' : '') + last, email: String(pick(r, hm, 'EMAIL', 'E-mail', 'Mail') || '').trim().toLowerCase(), phone: String(pick(r, hm, 'PORTABLE', 'MOBILE', 'TEL', 'Téléphone', 'Telephone') || '').trim(), cp: String(pick(r, hm, 'CP', 'Code postal', 'C.P.') || '').trim(), city: titleCase(pick(r, hm, 'VILLE', 'Ville')), country, birthday: xlDate(pick(r, hm, 'NAISSANCE', 'Date de naissance', 'Anniversaire')), legacyCA: ca, legacyLast: xlDate(pick(r, hm, 'Dern.Achat', 'Dernier achat', 'Date dernier achat')) };
+    const ex = d.clients[id];
+    if (ex) { for (const [k, v] of Object.entries(fields)) if (v && (!ex[k] || k === 'legacyCA' || k === 'legacyLast')) ex[k] = v; rep.updated++; }
+    else { d.clients[id] = Object.assign({ id, lang: country && country !== 'France' ? 'EN' : 'FR', consent: false, notes: '', tags: [], created: todayStr(), source: 'import clients' }, fields); rep.added++; }
+  }
+  return rep;
+}
+
+/* ---------- modèles de messages ---------- */
+const TEMPLATES = {
+  merci: { FR: 'Bonjour {prenom}, merci encore pour votre visite chez {boutique}. J\'espère que votre {modele} vous apporte déjà beaucoup de plaisir. Je reste à votre disposition pour tout réglage ou question. Belle journée, {vendeur}', EN: 'Hello {prenom}, thank you again for your visit to {boutique}. I hope you are already enjoying your {modele}. I remain at your disposal for any adjustment or question. Kind regards, {vendeur}' },
+  news: { FR: 'Bonjour {prenom}, cela fait quelques mois que vous portez votre {modele}. Tout se passe bien ? Si vous passez à Cannes, ce sera un plaisir de vous accueillir et de vous montrer nos nouveautés. {vendeur}, {boutique}', EN: 'Hello {prenom}, you have been wearing your {modele} for a few months now. I hope all is well. If you are in Cannes, it would be a pleasure to welcome you and show you our latest pieces. {vendeur}, {boutique}' },
+  anniv: { FR: 'Bonjour {prenom}, il y a un an vous choisissiez votre {modele} chez {boutique}. Merci pour votre fidélité ! Je serais ravi de vous présenter nos nouveautés lors de votre prochain passage. {vendeur}', EN: 'Hello {prenom}, one year ago you chose your {modele} at {boutique}. Thank you for your loyalty! I would be delighted to show you our new pieces on your next visit. {vendeur}' },
+  envie: { FR: 'Bonjour {prenom}, bonne nouvelle : la {modele} que vous attendiez vient d\'arriver chez {boutique}. Je vous la réserve jusqu\'à demain soir si vous le souhaitez. {vendeur}', EN: 'Hello {prenom}, good news: the {modele} you were waiting for has just arrived at {boutique}. I can hold it for you until tomorrow evening if you wish. {vendeur}' },
+  relance: { FR: 'Bonjour {prenom}, merci pour votre visite chez {boutique}. Je reste à votre disposition si vous souhaitez revoir la {modele} ou en essayer d\'autres. {vendeur}', EN: 'Hello {prenom}, thank you for visiting {boutique}. Do let me know if you would like to see the {modele} again or try other pieces. {vendeur}' },
+  bday: { FR: 'Bonjour {prenom}, toute l\'équipe de {boutique} vous souhaite un très joyeux anniversaire ! {vendeur}', EN: 'Hello {prenom}, the whole {boutique} team wishes you a very happy birthday! {vendeur}' },
+  perso: { FR: 'Bonjour {prenom}, ', EN: 'Hello {prenom}, ' }
+};
+const TPL_LABEL = { merci: 'Remerciement', news: 'Nouvelles 6 mois', anniv: '1 an d\'achat', envie: 'Pièce arrivée', relance: 'Relance passage', bday: 'Anniversaire', perso: 'Message libre' };
+function fillTpl(type, c, model, seller) {
+  const lang = c && c.lang === 'EN' ? 'EN' : 'FR'; const t = (TEMPLATES[type] || TEMPLATES.perso)[lang];
+  return t.replace(/\{prenom\}/g, (c && (c.first || c.name)) || '').replace(/\{modele\}/g, model || 'montre').replace(/\{boutique\}/g, D().settings.boutique).replace(/\{vendeur\}/g, sellerName(seller) || '');
+}
+const waLink = (phone, text) => { let p = String(phone || '').replace(/[^\d+]/g, ''); if (/^0\d{9}$/.test(p)) p = '33' + p.slice(1); p = p.replace(/^\+/, '').replace(/^00/, ''); return p.length >= 8 ? `https://wa.me/${p}?text=${encodeURIComponent(text)}` : ''; };
+
+/* ===================== icônes et cadrans ===================== */
+const IC = {
+  dash: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  sales: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/>',
+  clients: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.8a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.6"/>',
+  visits: '<path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3H15l4 2v16M3 21h18M14 12.5v.5"/>',
+  wishes: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  stock: '<path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5zM3 7.5L12 12l9-4.5M12 12v9"/>',
+  tasks: '<path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4zM10 20.5a2 2 0 0 0 4 0"/>',
+  analyses: '<path d="M4 20V11M10 20V5M16 20v-7M2 20.5h20"/>',
+  settings: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', more: '<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', upload: '<path d="M12 20V9M7 14l5-5 5 5M5 4h14"/>', msg: '<path d="M4 5h16v11H9l-5 4z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>'
+};
+const icon = (k, sz = 18) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || ''}</svg>`;
+const DIALS = [[/rose|pink/i, '#e9a7b8'], [/flamingo|turquoise/i, '#37bfbd'], [/lagoon/i, '#3a9fb2'], [/jaune|yellow/i, '#e2b33a'], [/bordeaux|burgundy|rouge/i, '#6e1b26'], [/bleu|blue/i, '#1f4f8f'], [/vert|green/i, '#2f5e3c'], [/champagne/i, '#cdb47e'], [/blanc|white|opalin|argent|silver/i, '#e8e6e0'], [/carbon/i, '#2a2a2c'], [/bronze/i, '#6b4a2e'], [/noir|black/i, '#17171a']];
+function watchSvg(ref, sz = 34) {
+  const info = refInfo(ref); const coll = info.coll || collOf(ref); const txt = (info.model || '') + ' ' + coll;
+  const type = /chrono/i.test(coll) ? 'chrono' : /gmt/i.test(txt) ? 'gmt' : /royal|1926|clair de rose|monarch/i.test(coll) ? 'dress' : 'diver';
+  let dial = (DIALS.find(([r]) => r.test(info.model || '')) || [0, ''])[1];
+  if (!dial) dial = type === 'dress' ? (/clair de rose/i.test(coll) ? '#ece3dc' : '#e6e3dc') : coll === 'Ranger' ? '#1c1c1e' : '#17171a';
+  const bronze = /bronze/i.test(txt), gold = /acier et or|or jaune|or rose/i.test(info.model || ''), cer = /ceramic/i.test(coll);
+  const cas = bronze ? '#b0814f' : cer ? '#2b2b2e' : '#c9ccd0', edge = bronze ? '#8a6238' : cer ? '#111' : '#9a9ea4';
+  const light = ['#e8e6e0', '#e6e3dc', '#ece3dc', '#cdb47e', '#e9a7b8', '#e2b33a', '#37bfbd'].includes(dial);
+  const hand = light ? '#1b1b1d' : '#f4f1e8', idx = gold ? '#c9a24a' : hand;
+  let bez = '';
+  if (type === 'diver') bez = `<circle cx="20" cy="20" r="12.7" fill="${/bleu|blue/i.test(info.model) ? '#1a3e70' : /bordeaux/i.test(info.model) ? '#5a1620' : cer ? '#161618' : bronze ? '#3b2a1a' : '#1a1a1c'}"/><path d="M20 8.4l1.3 2h-2.6z" fill="#e9e5da"/>`;
+  else if (type === 'gmt') bez = `<path d="M7.3 20a12.7 12.7 0 0 1 25.4 0z" fill="#7a1d28"/><path d="M32.7 20a12.7 12.7 0 0 1-25.4 0z" fill="#1d3557"/>`;
+  else if (type === 'chrono') bez = `<circle cx="20" cy="20" r="12.7" fill="${dial === '#17171a' ? '#1a1a1c' : '#2a2a2e'}"/>`;
+  else bez = `<circle cx="20" cy="20" r="12.7" fill="${gold ? '#d4b26a' : cas}" stroke="${edge}" stroke-width=".6"/>`;
+  const dr = type === 'dress' ? 11.4 : 10.3;
+  const ticks = [0, 90, 180, 270].map(a => `<rect x="19.4" y="${20 - dr + 1}" width="1.2" height="2.4" rx=".4" fill="${idx}" transform="rotate(${a} 20 20)"/>`).join('');
+  const subs = type === 'chrono' ? `<circle cx="15.8" cy="20.4" r="2.7" fill="none" stroke="${hand}" stroke-width=".7" opacity=".85"/><circle cx="24.2" cy="20.4" r="2.7" fill="none" stroke="${hand}" stroke-width=".7" opacity=".85"/>` : '';
+  const strap = cer || /bracelet acier|5 maillons|acier/i.test(info.model || '') ? '#b9bcc1' : bronze ? '#5a3d24' : '#2b2b2d';
+  return `<svg class="wsvg" viewBox="0 0 40 40" width="${sz}" height="${sz}" aria-hidden="true"><rect x="13.5" y="0" width="13" height="9" rx="2" fill="${strap}"/><rect x="13.5" y="31" width="13" height="9" rx="2" fill="${strap}"/><rect x="33" y="18" width="3.6" height="4" rx="1" fill="${edge}"/><circle cx="20" cy="20" r="14.2" fill="${gold ? '#d8b66c' : cas}" stroke="${edge}" stroke-width=".8"/>${bez}<circle cx="20" cy="20" r="${dr}" fill="${dial}"/>${ticks}${subs}<path d="M20 20L20 13.6" stroke="${hand}" stroke-width="1.7" stroke-linecap="round"/><path d="M20 20L26.2 22.6" stroke="${hand}" stroke-width="1.2" stroke-linecap="round"/><circle cx="20" cy="20" r="1.1" fill="${type === 'gmt' ? '#c8102e' : hand}"/></svg>`;
+}
+const mdl = (ref, sz = 30) => `<span class="mdl">${watchSvg(ref, sz)}<span>${esc(refInfo(ref).model)}</span></span>`;
+
+/* ===================== briques d'affichage ===================== */
+const kpi = (l, v, s = '', cls = '', box = '') => `<div class="kpi ${box}"><div class="l">${esc(l)}</div><div class="v ${cls}">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+const panel = (title, body, extra = '') => `<section class="panel"><h3>${esc(title)}<span class="sp"></span>${extra}</h3>${body}</section>`;
+const emptyMsg = m => `<div class="empty">${esc(m)}</div>`;
+function bars(items, fmt = v => fmtN(v)) {
+  if (!items.length) return emptyMsg('Aucune donnée sur la période.');
+  const mx = Math.max(...items.map(i => i.v), 1);
+  return `<div class="b"><div class="bars">${items.map(i => `<div class="bar" title="${esc(i.label)}"><span class="lab">${i.icon || ''}<span>${esc(i.label)}</span></span><span class="trk"><span class="fil" style="display:block;width:${(i.v / mx * 100).toFixed(1)}%;${i.color ? 'background:' + i.color : ''}"></span></span><span class="val">${i.txt !== undefined ? i.txt : fmt(i.v)}</span></div>`).join('')}</div></div>`;
+}
+function colsChart(cur, prev, labels, fmt = v => fmtN(v), legend = ['Année en cours', 'Année précédente']) {
+  const mx = Math.max(...cur, ...(prev || [0]), 1);
+  return `<div class="b"><div class="cols">${cur.map((v, i) => `<div class="col"><div class="stk">${prev ? `<div class="bx ghost" style="height:${(prev[i] / mx * 100).toFixed(1)}%" title="${esc(legend[1])} : ${esc(fmt(prev[i]))}"></div>` : ''}<div class="bx" style="height:${(v / mx * 100).toFixed(1)}%" title="${esc(fmt(v))}">${v ? `<i>${esc(fmt(v))}</i>` : ''}</div></div><span class="xl">${esc(labels[i])}</span></div>`).join('')}</div>${prev ? `<div class="legend"><span><i style="background:var(--blue)"></i>${esc(legend[0])}</span><span><i style="background:#2b3a4b"></i>${esc(legend[1])}</span></div>` : ''}</div>`;
+}
+const pill = (t, cls) => `<span class="pill ${cls}">${esc(t)}</span>`;
+const tierPill = t => pill(t, tierCls(t));
+const STATUS = { attente: ['En attente', 's-warn'], prevenu: ['Prévenu', 's-info'], vendu: ['Vendu', 's-ok'], abandon: ['Abandonné', ''], stock: ['En stock', 's-ok'], reserve: ['Réservé', 's-warn'], confie: ['Confié', 's-info'] };
+const stPill = s => { const x = STATUS[s] || [s, '']; return pill(x[0], x[1]); };
+const sel = (name, opts, cur, attrs = '') => `<select class="inp" ${name ? `data-f="${name}"` : ''} ${attrs}>${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''}>${esc(l)}</option>`; }).join('')}</select>`;
+const seg = (name, opts, cur) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button data-act="seg" data-k="${name}" data-v="${esc(v)}" class="${v === cur ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
+const ui = (view, defs) => { S.ui[view] = Object.assign({}, defs, S.ui[view] || {}); return S.ui[view]; };
+const PERIODS = [['jour', 'Jour'], ['semaine', 'Semaine'], ['mois', 'Mois'], ['annee', 'Année'], ['tout', 'Tout'], ['perso', 'Dates']];
+const periodLabel = p => ({ jour: "aujourd'hui", semaine: 'cette semaine', mois: 'ce mois', annee: 'cette année', tout: 'toute la période', perso: 'période choisie' }[p] || '');
+function periodCtl(u) { return `${seg('period', PERIODS, u.period)}${u.period === 'perso' ? `<input class="inp" type="date" data-f="from" value="${esc(u.from || '')}"><input class="inp" type="date" data-f="to" value="${esc(u.to || '')}">` : ''}`; }
+const yearsInData = () => { const ys = new Set(ix().valid.map(s => +s.date.slice(0, 4))); ys.add(new Date().getFullYear()); return [...ys].sort((a, b) => b - a); };
+const salesOfYear = y => ix().valid.filter(s => s.date.startsWith(String(y)));
+const monthly = (arr, f) => { const m = Array(12).fill(0); for (const s of arr) m[+s.date.slice(5, 7) - 1] += f(s); return m; };
+const goalOf = ym => D().settings.goals[ym] || D().settings.goal;
+
+/* ===================== bandeau ===================== */
+function renderTicker() {
+  const t = todayStr(), V = ix().valid; const ym = t.slice(0, 7), y = t.slice(0, 4);
+  const day = V.filter(s => s.date === t), mon = V.filter(s => s.date.startsWith(ym)), yr = V.filter(s => s.date.startsWith(y));
+  const lastY = String(+y - 1); const lyToDate = V.filter(s => s.date.startsWith(lastY) && s.date.slice(5) <= t.slice(5));
+  const g = goalOf(ym); const caM = sum(mon, s => s.price), caY = sum(yr, s => s.price), caLY = sum(lyToDate, s => s.price);
+  const evo = caLY ? (caY / caLY - 1) * 100 : null; const due = dueTasks().length; const wm = wishMatches().length;
+  const items = [
+    ["Aujourd'hui", `${keur(sum(day, s => s.price))} · ${day.length} pc`],
+    ['Mois', `${keur(caM)} · ${mon.length} pc`],
+    ['Objectif mois', `${g.ca ? fmtN(caM / g.ca * 100) + NB + '%' : '–'}`],
+    ['Année', `${keur(caY)} · ${yr.length} pc`],
+    ...(evo !== null ? [['vs N-1 même date', `<span class="${evo >= 0 ? 'up' : 'dn'}">${evo >= 0 ? '+' : ''}${fmtN(evo, 1)}${NB}%</span>`]] : []),
+    ['Panier moyen', eur(yr.length ? caY / yr.length : 0)],
+    ['Relances dues', `<span class="${due ? 'dn' : ''}">${due}</span>`],
+    ['Envies dispo', `<span class="${wm ? 'up' : ''}">${wm}</span>`],
+    ['Clients', fmtN(Object.keys(D().clients).length)]
+  ];
+  $('#ticker').innerHTML = items.map(([l, v]) => `<div class="tk"><span>${esc(l)}</span><b>${v}</b></div>`).join('');
+  for (const b of $$('[data-badge=tasks]')) { b.textContent = due; b.classList.toggle('hidden', !due); }
+  for (const w of $$('[data-badge=wishes]')) { w.textContent = wm; w.classList.toggle('hidden', !wm); }
+}
+
+/* ===================== tableau de bord ===================== */
+function vDash() {
+  const V = ix().valid;
+  if (!V.length && !Object.keys(D().clients).length) return `<div class="head"><h2>Bienvenue dans le terminal ${esc(D().settings.boutique)}</h2></div>
+    <div class="grid g2">${panel('Pour commencer', `<div class="b"><p>Importez l'export des ventes de la caisse (fichier Excel comme Ventes2026.xlsx). Les contrepassations et refacturations sont détectées automatiquement grâce au numéro de série.</p><p class="hint">Les données restent chiffrées avec votre phrase secrète. Personne d'autre ne peut les lire.</p><button class="btn pri" data-act="import">Importer un fichier</button> <button class="btn" data-act="newSale">Saisir une vente</button> <button class="btn" data-act="newClient">Créer un client</button></div>`)}
+    ${panel('Raccourcis clavier', `<div class="b"><div class="kv"><dt>1 à 9</dt><dd>Changer de vue</dd><dt>/</dt><dd>Rechercher</dd><dt>N</dt><dd>Nouvelle vente</dd><dt>C</dt><dd>Nouveau client</dd><dt>P</dt><dd>Nouveau passage</dd><dt>L</dt><dd>Verrouiller</dd><dt>Échap</dt><dd>Fermer une fenêtre</dd></div></div>`)}</div>`;
+  const t = todayStr(), y = +t.slice(0, 4), ym = t.slice(0, 7);
+  const yr = salesOfYear(y), ly = salesOfYear(y - 1), mon = V.filter(s => s.date.startsWith(ym)), wk = V.filter(s => s.date >= isoWeekStart() && s.date <= t), day = V.filter(s => s.date === t);
+  const caY = sum(yr, s => s.price), caM = sum(mon, s => s.price), g = goalOf(ym);
+  const withCost = yr.filter(s => s.cost > 0); const marg = sum(withCost, s => s.priceHT - s.cost), baseHT = sum(withCost, s => s.priceHT);
+  const vis = vals('visits').filter(v => v.date.startsWith(ym)); const conv = vis.length ? vis.filter(v => v.result === 'vendu').length / vis.length : null;
+  const due = dueTasks();
+  const k = `<div class="kpis k4">${kpi("Aujourd'hui", eur(sum(day, s => s.price)), `${day.length} montre${day.length > 1 ? 's' : ''} vendue${day.length > 1 ? 's' : ''}`, '', 'hero')}${kpi('Semaine', eur(sum(wk, s => s.price)), `${wk.length} montres`)}
+    ${kpi('Mois · objectif', eur(caM), `${mon.length} montres · ${g.ca ? fmtN(caM / g.ca * 100) + NB + '%' : '–'} de ${keur(g.ca)}<div class="meter"><div style="width:${clamp(g.ca ? caM / g.ca * 100 : 0, 0, 100).toFixed(1)}%"></div></div>`)}
+    ${kpi('Année ' + y, keur(caY), `${yr.length} montres${ly.length ? ` · N-1 : ${ly.length}` : ''}`)}${kpi('Panier moyen', eur(yr.length ? caY / yr.length : 0), 'année en cours')}
+    ${kpi('Marge brute', baseHT ? pct(marg, baseHT, 1) : '–', baseHT ? keur(marg) + ' HT' : 'prix d\'achat manquants')}${kpi('Conversion', conv === null ? '–' : fmtN(conv * 100) + NB + '%', `${vis.length} passages ce mois`)}${kpi('Relances dues', String(due.length), due.length ? 'à traiter' : 'rien en retard', due.length ? 'dn' : '')}</div>`;
+  const prevArr = ly.length ? monthly(ly, () => 1) : null;
+  const chart = panel(`Montres vendues par mois · ${y}`, colsChart(monthly(yr, () => 1), prevArr, MOIS.map(m => m.replace('.', '')), v => fmtN(v), [String(y), String(y - 1)]), `<button class="btn sm ghost" data-act="go" data-v="analyses">Analyses</button>`);
+  const caChart = panel(`Chiffre d'affaires TTC par mois · ${y}`, colsChart(monthly(yr, s => s.price), ly.length ? monthly(ly, s => s.price) : null, MOIS.map(m => m.replace('.', '')), v => v >= 1000 ? fmtN(v / 1000) + 'k' : fmtN(v), [String(y), String(y - 1)]));
+  // alertes
+  const al = [];
+  if (due.length) al.push(`<div class="li click" data-act="go" data-v="tasks"><span class="pill s-bad">${due.length}</span><span class="sp"><span class="t">Relances à faire</span><div class="d">${esc(due.slice(0, 3).map(x => clientName(x.clientId) || x.title).join(', '))}</div></span></div>`);
+  for (const m of wishMatches().slice(0, 4)) al.push(`<div class="li click" data-act="client" data-id="${esc(m.w.clientId)}"><span class="pill s-ok">Dispo</span><span class="sp"><span class="t">${esc(clientName(m.w.clientId))}</span><div class="d">attend ${esc(refInfo(m.w.ref).model)} · ${m.pieces.length} en stock</div></span></div>`);
+  for (const b of birthdaysSoon(7)) al.push(`<div class="li click" data-act="client" data-id="${esc(b.c.id)}"><span class="pill s-info">${b.dd ? 'J-' + b.dd : "Aujourd'hui"}</span><span class="sp"><span class="t">Anniversaire de ${esc(b.c.name)}</span><div class="d">${esc(fmtDs(b.date))}</div></span></div>`);
+  const old = vals('stock').filter(p => p.status === 'stock' && p.arrival && daysBetween(p.arrival, t) >= D().settings.stockAge);
+  if (old.length) al.push(`<div class="li click" data-act="go" data-v="stock"><span class="pill s-warn">${old.length}</span><span class="sp"><span class="t">Pièces en stock depuis plus de ${D().settings.stockAge} jours</span><div class="d">${esc(old.slice(0, 3).map(p => refInfo(p.ref).model).join(', '))}</div></span></div>`);
+  const sleepVic = Object.values(D().clients).filter(c => { const st = cs(c.id); if (st.tier !== 'VIC') return false; const lastInt = (ix().ints.get(c.id) || []).map(i => i.date).sort().pop() || ''; const lastC = [st.last, lastInt].sort().pop(); return !lastC || daysBetween(lastC, t) > 180; });
+  if (sleepVic.length) al.push(`<div class="li click" data-act="vicSleep"><span class="pill t-vic">${sleepVic.length}</span><span class="sp"><span class="t">VIC sans contact depuis 6 mois</span><div class="d">${esc(sleepVic.slice(0, 3).map(c => c.name).join(', '))}</div></span></div>`);
+  const alerts = panel('Alertes', al.length ? `<div class="list">${al.join('')}</div>` : emptyMsg('Rien à signaler. Tout est à jour.'));
+  const refs = [...groupBy(yr, s => s.ref)].map(([r, a]) => ({ ref: r, v: a.length, ca: sum(a, s => s.price) })).sort((a, b) => b.v - a.v || b.ca - a.ca).slice(0, 8);
+  const topW = refs.length ? `<div class="topw">${refs.map((x, i) => `<div class="wcard"><span class="rk">${i + 1}</span>${watchSvg(x.ref, 58)}<div class="nm">${esc(refInfo(x.ref).model)}</div><div class="q"><b>${x.v}</b> vendues · ${keur(x.ca)}</div></div>`).join('')}</div>` : emptyMsg('Aucune vente cette année.');
+  const coll = [...groupBy(yr, s => refInfo(s.ref).coll)].map(([c, a]) => ({ label: c, v: a.length, txt: `${a.length} · ${pct(a.length, yr.length)}` })).sort((a, b) => b.v - a.v);
+  const sell = [...groupBy(mon, s => s.seller || '?')].map(([c, a]) => ({ label: sellerName(c) || '?', v: sum(a, s => s.price), txt: `${keur(sum(a, s => s.price))} · ${a.length}` })).sort((a, b) => b.v - a.v);
+  const ctry = [...groupBy(yr, s => (D().clients[s.clientId] || {}).country || 'Non renseigné')].map(([c, a]) => ({ label: c, v: a.length, txt: `${a.length} · ${pct(a.length, yr.length)}` })).sort((a, b) => b.v - a.v).slice(0, 10);
+  const last = V.slice(-12).reverse();
+  const lastT = `<div class="list">${last.map(s => `<div class="li click" data-act="sale" data-id="${esc(s.id)}">${watchSvg(s.ref, 34)}<span class="sp"><span class="t">${esc(refInfo(s.ref).model)}</span><div class="d">${esc(clientName(s.clientId) || 'Client non renseigné')} · ${esc(fmtDs(s.date))}${s.seller ? ' · ' + esc(sellerName(s.seller)) : ''}</div></span><b class="num">${eur(s.price)}</b></div>`).join('')}</div>`;
+  return `<div class="head"><h2>Tableau de bord</h2><span class="sp"></span><button class="btn opt" data-act="newVisit">${icon('visits', 16)} Passage</button><button class="btn opt" data-act="newClient">${icon('clients', 16)} Client</button><button class="btn pri opt" data-act="newSale">${icon('plus', 16)} Vente</button></div>${k}
+  <div class="grid g2 mb16">${chart}${alerts}</div>
+  <div class="mb16">${panel(`Meilleures ventes · ${y}`, topW, `<button class="btn sm ghost" data-act="go" data-v="analyses">Classement complet</button>`)}</div>
+  <div class="grid g3 mb16">${panel('Dernières ventes', lastT)}${panel(`Collections · ${y}`, bars(coll))}${panel('Vendeurs · ce mois', bars(sell))}</div>
+  <div class="grid g2">${caChart}${panel(`Pays des clients · ${y}`, bars(ctry))}</div>`;
+}
+
+/* ===================== ventes ===================== */
+function filteredSales(u) {
+  const R = periodRange(u.period, u.from, u.to); const q = norm(u.q);
+  let arr = Object.values(D().sales).filter(s => inR(s, R));
+  if (u.status === 'ok') arr = arr.filter(s => s.status !== 'annulee'); else if (u.status === 'annulee') arr = arr.filter(s => s.status === 'annulee');
+  if (u.coll) arr = arr.filter(s => refInfo(s.ref).coll === u.coll);
+  if (u.seller) arr = arr.filter(s => s.seller === u.seller);
+  if (q) arr = arr.filter(s => norm([clientName(s.clientId), s.ref, refInfo(s.ref).model, s.serial, s.invoice, s.note].join(' ')).includes(q));
+  const dir = u.dir === 'asc' ? 1 : -1; const key = u.sort;
+  arr.sort((a, b) => { const x = key === 'price' ? a.price - b.price : key === 'client' ? clientName(a.clientId).localeCompare(clientName(b.clientId)) : key === 'ref' ? refInfo(a.ref).model.localeCompare(refInfo(b.ref).model) : (a.date + a.time).localeCompare(b.date + b.time); return x * dir; });
+  return arr;
+}
+const collsAll = () => [...new Set(Object.values(D().catalog).map(c => c.coll).concat(Object.values(D().sales).map(s => refInfo(s.ref).coll)))].sort();
+const th = (u, key, label, cls = '') => `<th class="sort ${cls}" data-act="sort" data-k="${key}">${esc(label)}${u.sort === key ? (u.dir === 'asc' ? ' ▲' : ' ▼') : ''}</th>`;
+function vSales() {
+  const u = ui('sales', { period: 'annee', status: 'ok', coll: '', seller: '', q: '', sort: 'date', dir: 'desc' });
+  const arr = filteredSales(u); const ok = arr.filter(s => s.status !== 'annulee'); const shown = arr.slice(0, 600);
+  const ca = sum(ok, s => s.price), rem = sum(ok, s => s.discount);
+  return `<div class="head"><h2>Ventes</h2><span class="hint">${ok.length} vente${ok.length > 1 ? 's' : ''} ${esc(periodLabel(u.period))}</span><span class="sp"></span><button class="btn opt" data-act="exportSales">${icon('download', 16)} CSV</button><button class="btn" data-act="import">${icon('upload', 16)} Importer</button><button class="btn pri opt" data-act="newSale">${icon('plus', 16)} Vente</button></div>
+  <div class="filters">${periodCtl(u)}${sel('coll', [['', 'Toutes collections'], ...collsAll()], u.coll)}${sel('seller', [['', 'Tous vendeurs'], ...sellersAll().map(c => [c, sellerName(c)])], u.seller)}${sel('status', [['ok', 'Valides'], ['annulee', 'Contrepassées'], ['all', 'Toutes']], u.status)}<input class="inp grow" data-f="q" placeholder="Rechercher client, modèle, série, facture…" value="${esc(u.q)}"></div>
+  <div class="kpis">${kpi('Montres', fmtN(ok.length))}${kpi('CA TTC', eur(ca))}${kpi('Panier moyen', eur(ok.length ? ca / ok.length : 0))}${kpi('Remises', eur(rem), `${ok.filter(s => s.discount > 0).length} ventes remisées`)}${kpi('Clients différents', fmtN(new Set(ok.map(s => s.clientId).filter(Boolean)).size))}</div>
+  <section class="panel"><div class="tw"><table class="cards"><thead><tr>${th(u, 'ref', 'Modèle')}${th(u, 'price', 'Prix vendu', 'r')}${th(u, 'date', 'Date')}${th(u, 'client', 'Client')}<th>Référence</th><th>Série</th><th class="r">Prix public</th><th class="r">Remise</th><th>Vendeur</th><th>Statut</th></tr></thead>
+  <tbody>${shown.map(s => `<tr class="click ${s.status === 'annulee' ? 'off' : ''}" data-act="sale" data-id="${esc(s.id)}"><td class="c1">${mdl(s.ref)}</td><td class="r c2">${eur(s.price)}</td><td class="num nolab">${esc(fmtD(s.date))} <span class="hint">${esc(s.time)}</span></td><td class="ell nolab">${esc(clientName(s.clientId) || '–')}</td><td class="mono hide-m">${esc(s.ref)}</td><td class="mono">${esc(s.serial)}</td><td class="r hide-m">${eur(s.pricePublic)}</td><td class="r">${s.discount ? eur(s.discount) : ''}</td><td>${esc(sellerName(s.seller))}</td><td class="nolab">${s.status === 'annulee' ? pill('Contrepassée', 's-bad') : s.reversals ? pill('Refacturée', 's-info') : ''}</td></tr>`).join('') || `<tr><td colspan="10" class="cx">${emptyMsg('Aucune vente avec ces filtres.')}</td></tr>`}</tbody>
+  ${ok.length ? `<tfoot><tr><td>Total des ventes valides</td><td class="r">${eur(ca)}</td><td colspan="8" class="hide-m">${ok.length} montres</td></tr></tfoot>` : ''}</table></div>${arr.length > shown.length ? `<div class="empty">${arr.length - shown.length} lignes de plus : affinez les filtres.</div>` : ''}</section>`;
+}
+
+/* ===================== clients ===================== */
+function filteredClients(u) {
+  const q = norm(u.q); let arr = Object.values(D().clients);
+  if (u.tier) arr = arr.filter(c => cs(c.id).tier === u.tier);
+  if (u.country) arr = arr.filter(c => (c.country || 'Non renseigné') === u.country);
+  if (u.consent === 'oui') arr = arr.filter(c => c.consent); else if (u.consent === 'non') arr = arr.filter(c => !c.consent);
+  if (q) arr = arr.filter(c => norm([c.name, c.email, c.phone, c.city, c.posId, c.notes, (c.tags || []).join(' ')].join(' ')).includes(q));
+  const dir = u.dir === 'asc' ? 1 : -1;
+  arr.sort((a, b) => { const A = cs(a.id), B = cs(b.id); const x = u.sort === 'name' ? (a.last || a.name).localeCompare(b.last || b.name) : u.sort === 'last' ? (A.last || '').localeCompare(B.last || '') : u.sort === 'n' ? A.n - B.n : A.eff - B.eff; return x * dir; });
+  return arr;
+}
+function nextTask(cid) { return openTasks().find(t => t.clientId === cid); }
+function vClients() {
+  const u = ui('clients', { tier: '', country: '', consent: '', q: '', sort: 'ca', dir: 'desc' });
+  const arr = filteredClients(u); const all = Object.values(D().clients);
+  const cnt = t => all.filter(c => cs(c.id).tier === t).length;
+  const multi = all.filter(c => cs(c.id).n > 1).length, buyers = all.filter(c => cs(c.id).n > 0).length;
+  const countries = [...new Set(all.map(c => c.country || 'Non renseigné'))].sort();
+  const shown = arr.slice(0, 600);
+  return `<div class="head"><h2>Clients</h2><span class="hint">${arr.length} sur ${all.length}</span><span class="sp"></span><button class="btn opt" data-act="exportClients">${icon('download', 16)} CSV</button><button class="btn pri opt" data-act="newClient">${icon('plus', 16)} Client</button></div>
+  <div class="kpis">${kpi('VIC', String(cnt('VIC')), `CA ≥ ${keur(D().settings.tiers.vic)}`)}${kpi('Or', String(cnt('Or')), `CA ≥ ${keur(D().settings.tiers.or)}`)}${kpi('Clients', String(cnt('Client')))}${kpi('Prospects', String(cnt('Prospect')), 'sans achat')}${kpi('Taux de rachat', buyers ? pct(multi, buyers, 1) : '–', `${multi} clients ont acheté plusieurs montres`)}${kpi('Consentement', pct(all.filter(c => c.consent).length, all.length), 'accord pour être contactés')}</div>
+  <div class="filters">${seg('tier', [['', 'Tous'], ['VIC', 'VIC'], ['Or', 'Or'], ['Client', 'Clients'], ['Prospect', 'Prospects']], u.tier)}${sel('country', [['', 'Tous pays'], ...countries], u.country)}${sel('consent', [['', 'Consentement : tous'], ['oui', 'Consentement : oui'], ['non', 'Consentement : non']], u.consent)}<input class="inp grow" data-f="q" placeholder="Rechercher nom, email, téléphone, ville, note…" value="${esc(u.q)}"></div>
+  <section class="panel"><div class="tw"><table class="cards"><thead><tr>${th(u, 'name', 'Client')}${th(u, 'ca', 'CA cumulé', 'r')}<th>Niveau</th>${th(u, 'n', 'Montres', 'r')}${th(u, 'last', 'Dernier achat')}<th>Pays</th><th>Ville</th><th>Contact</th><th>Prochaine relance</th></tr></thead>
+  <tbody>${shown.map(c => { const st = cs(c.id); const nt = nextTask(c.id); return `<tr class="click" data-act="client" data-id="${esc(c.id)}"><td class="ell c1">${esc(c.name)}</td><td class="r c2">${st.eff ? eur(st.eff) : '–'}</td><td class="nolab">${tierPill(st.tier)}</td><td class="r">${st.n || ''}</td><td class="num">${esc(fmtD(st.last))}</td><td class="nolab">${esc(c.country)}</td><td class="ell nolab">${esc(c.city)}</td><td class="hint hide-m">${[c.phone ? 'tél.' : '', c.email ? 'email' : ''].filter(Boolean).join(' · ') || '–'}</td><td class="num ${nt && nt.due <= todayStr() ? 'dn' : ''}">${nt ? esc(fmtDs(nt.due)) : ''}</td></tr>`; }).join('') || `<tr><td colspan="9" class="cx">${emptyMsg('Aucun client avec ces filtres.')}</td></tr>`}</tbody></table></div>${arr.length > shown.length ? `<div class="empty">${arr.length - shown.length} clients de plus : affinez la recherche.</div>` : ''}</section>`;
+}
+
+/* ===================== passages ===================== */
+const MOTIFS = ['Achat', 'Découverte', 'Cadeau', 'SAV', 'Retrait', 'Autre'];
+const RESULTS = [['vendu', 'Vendu'], ['non', 'Pas vendu'], ['relance', 'À relancer']];
+const REASONS = ['Prix', 'Pas en stock', 'Réfléchit', 'Pas le bon modèle', 'Compare ailleurs', 'Autre'];
+function vVisits() {
+  const u = ui('visits', { period: 'mois' }); const f = S.ui.vform = Object.assign({ country: 'France', known: 'nouveau', motive: 'Achat', result: 'non', reason: '', seller: (S.ui.vform || {}).seller || '' }, S.ui.vform || {});
+  const R = periodRange(u.period, u.from, u.to); const arr = vals('visits').filter(v => inR(v, R)).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+  const sold = arr.filter(v => v.result === 'vendu').length;
+  const chips = (k, opts, cur) => `<div class="chips">${opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<button class="chip ${v === cur ? 'on' : ''}" data-act="vchip" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`; }).join('')}</div>`;
+  const form = `<div class="b"><div class="form">
+    <div class="fl full">Nationalité ${chips('country', QUICK_COUNTRIES.slice(0, 10), f.country)}<input class="inp" data-vf="country" list="dl-countries" placeholder="Autre pays…" value="${esc(QUICK_COUNTRIES.slice(0, 10).includes(f.country) ? '' : f.country)}"></div>
+    <div class="fl">Client ${chips('known', [['nouveau', 'Nouveau'], ['connu', 'Déjà client']], f.known)}</div>
+    <div class="fl">Motif ${chips('motive', MOTIFS, f.motive)}</div>
+    <label class="full">Modèle demandé <span class="sugg"><input class="inp" data-sugg="ref" data-target="vref" placeholder="Référence ou modèle (facultatif)" value="${esc(f.refLabel || '')}"><input type="hidden" id="vref" value="${esc(f.ref || '')}"></span></label>
+    <div class="fl">Résultat ${chips('result', RESULTS, f.result)}</div>
+    ${f.result !== 'vendu' ? `<div class="fl">Raison ${chips('reason', REASONS, f.reason)}</div>` : '<span></span>'}
+    <label>Vendeur ${sel('', [['', '–'], ...sellersAll().map(c => [c, sellerName(c)])], f.seller, 'data-vf="seller"')}</label>
+    <label>Client (facultatif) <span class="sugg"><input class="inp" data-sugg="client" data-target="vclient" placeholder="Nom du client" value="${esc(f.clientLabel || '')}"><input type="hidden" id="vclient" value="${esc(f.clientId || '')}"></span></label>
+    <label class="full">Note <input class="inp" data-vf="note" value="${esc(f.note || '')}" placeholder="Ce qu'il a aimé, budget, prochaine étape…"></label>
+  </div>${countryDl()}<div style="margin-top:10px;display:flex;gap:8px"><button class="btn pri" data-act="saveVisit">Enregistrer le passage</button><span class="hint" style="align-self:center">Raccourci : P depuis n'importe quelle vue</span></div></div>`;
+  const reasons = [...groupBy(arr.filter(v => v.result !== 'vendu' && v.reason), v => v.reason)].map(([k, a]) => ({ label: k, v: a.length })).sort((a, b) => b.v - a.v);
+  const asked = [...groupBy(arr.filter(v => v.ref), v => v.ref)].map(([k, a]) => ({ label: refInfo(k).model, v: a.length, txt: `${a.length} · ${a.filter(x => x.result === 'vendu').length} vendus` })).sort((a, b) => b.v - a.v).slice(0, 10);
+  const nat = [...groupBy(arr, v => v.country || '?')].map(([k, a]) => ({ label: k, v: a.length, txt: `${a.length} · ${pct(a.filter(x => x.result === 'vendu').length, a.length)} conv.` })).sort((a, b) => b.v - a.v).slice(0, 10);
+  const byHour = Array(11).fill(0); for (const v of arr) { const h = +String(v.time).slice(0, 2); if (h >= 10 && h <= 20) byHour[h - 10]++; }
+  return `<div class="head"><h2>Passages en boutique</h2><span class="sp"></span>${periodCtl(u)}</div>
+  <div class="kpis">${kpi('Passages', String(arr.length), periodLabel(u.period))}${kpi('Vendus', String(sold))}${kpi('Conversion', arr.length ? pct(sold, arr.length, 1) : '–')}${kpi('À relancer', String(arr.filter(v => v.result === 'relance').length))}${kpi('Nouveaux visiteurs', String(arr.filter(v => v.known === 'nouveau').length))}</div>
+  <div class="grid g2 mb16">${panel('Nouveau passage', form)}<div class="grid">${panel('Raisons de non vente', bars(reasons))}${panel('Modèles demandés', bars(asked))}</div></div>
+  <div class="grid g2 mb16">${panel('Nationalités et conversion', bars(nat))}${panel('Affluence par heure', colsChart(byHour, null, byHour.map((_, i) => (i + 10) + 'h')))}</div>
+  ${panel('Historique des passages', `<div class="tw"><table class="cards"><thead><tr><th>Pays</th><th>Date</th><th>Client</th><th>Motif</th><th>Modèle demandé</th><th>Résultat</th><th>Raison</th><th>Vendeur</th><th>Note</th><th></th></tr></thead><tbody>${arr.slice(0, 400).map(v => `<tr><td class="c1">${esc(v.country || 'Pays inconnu')}</td><td class="num c2">${esc(fmtDs(v.date))} ${esc(v.time)}</td><td class="ell">${v.clientId ? `<a href="#" data-act="client" data-id="${esc(v.clientId)}">${esc(clientName(v.clientId))}</a>` : esc(v.known === 'connu' ? 'Déjà client' : 'Nouveau')}</td><td>${esc(v.motive)}</td><td class="ell">${esc(v.ref ? refInfo(v.ref).model : '')}</td><td>${v.result === 'vendu' ? pill('Vendu', 's-ok') : v.result === 'relance' ? pill('À relancer', 's-warn') : pill('Pas vendu', '')}</td><td>${esc(v.reason)}</td><td>${esc(sellerName(v.seller))}</td><td class="ell">${esc(v.note)}</td><td class="cx"><button class="btn sm ghost" data-act="delVisit" data-id="${esc(v.id)}">Supprimer</button></td></tr>`).join('') || `<tr><td colspan="10" class="cx">${emptyMsg('Aucun passage enregistré sur la période.')}</td></tr>`}</tbody></table></div>`)}`;
+}
+
+/* ===================== envies / liste d'attente ===================== */
+function vWishes() {
+  const u = ui('wishes', { status: 'attente', q: '' }); const q = norm(u.q);
+  const stockRefs = new Set(vals('stock').filter(p => p.status === 'stock').map(p => p.ref));
+  let arr = vals('wishes'); if (u.status) arr = arr.filter(w => w.status === u.status);
+  if (q) arr = arr.filter(w => norm(clientName(w.clientId) + ' ' + refInfo(w.ref).model + ' ' + w.ref).includes(q));
+  arr.sort((a, b) => (stockRefs.has(b.ref) - stockRefs.has(a.ref)) || (b.priority === 'haute') - (a.priority === 'haute') || a.date.localeCompare(b.date));
+  const open = vals('wishes').filter(w => w.status === 'attente');
+  const demand = [...groupBy(open, w => w.ref)].map(([r, a]) => ({ label: refInfo(r).model, v: a.length, txt: `${a.length}${stockRefs.has(r) ? ' · en stock' : ''}` })).sort((a, b) => b.v - a.v).slice(0, 12);
+  return `<div class="head"><h2>Envies et liste d'attente</h2><span class="sp"></span><button class="btn pri" data-act="newWish">+ Envie</button></div>
+  <div class="kpis">${kpi('En attente', String(open.length))}${kpi('Disponibles maintenant', String(wishMatches().length), 'pièce en stock', wishMatches().length ? 'up' : '')}${kpi('Budget total en attente', keur(sum(open, w => num(w.budget) || refInfo(w.ref).price)))}${kpi('Converties en vente', String(vals('wishes').filter(w => w.status === 'vendu').length))}</div>
+  <div class="grid g21">
+  <section class="panel"><h3>Liste<span class="sp"></span></h3><div class="b filters" style="margin:0">${sel('status', [['attente', 'En attente'], ['prevenu', 'Prévenus'], ['vendu', 'Vendus'], ['abandon', 'Abandonnés'], ['', 'Toutes']], u.status)}<input class="inp grow" data-f="q" placeholder="Rechercher" value="${esc(u.q)}"></div>
+  <div class="tw"><table class="cards"><thead><tr><th>Modèle souhaité</th><th class="r">Budget</th><th>Client</th><th>Depuis</th><th>Priorité</th><th>Statut</th><th></th></tr></thead><tbody>${arr.map(w => `<tr><td class="c1">${mdl(w.ref)} ${stockRefs.has(w.ref) && w.status === 'attente' ? pill('En stock', 's-ok') : ''}</td><td class="r c2">${w.budget ? eur(num(w.budget)) : ''}</td><td class="ell nolab"><a href="#" data-act="client" data-id="${esc(w.clientId)}">${esc(clientName(w.clientId) || '–')}</a></td><td class="num">${daysBetween(w.date, todayStr())} j</td><td class="nolab">${w.priority === 'haute' ? pill('Haute', 's-bad') : pill('Normale', '')}</td><td class="nolab">${stPill(w.status)}</td><td class="nowrap cx"><button class="btn sm" data-act="wishMsg" data-id="${esc(w.id)}">Prévenir</button> <button class="btn sm ghost" data-act="editWish" data-id="${esc(w.id)}">Modifier</button></td></tr>`).join('') || `<tr><td colspan="7" class="cx">${emptyMsg('Aucune envie dans cette liste.')}</td></tr>`}</tbody></table></div></section>
+  ${panel('Demande par modèle', bars(demand))}</div>`;
+}
+
+/* ===================== stock ===================== */
+function vStock() {
+  const u = ui('stock', { status: 'stock', coll: '', q: '' }); const q = norm(u.q); const t = todayStr(); const lim = D().settings.stockAge;
+  let arr = vals('stock'); if (u.status) arr = arr.filter(p => p.status === u.status); if (u.coll) arr = arr.filter(p => refInfo(p.ref).coll === u.coll);
+  if (q) arr = arr.filter(p => norm(p.ref + ' ' + refInfo(p.ref).model + ' ' + p.serial + ' ' + p.note).includes(q));
+  arr.sort((a, b) => (a.arrival || '').localeCompare(b.arrival || ''));
+  const inS = vals('stock').filter(p => p.status === 'stock');
+  const wanted = new Map(); for (const w of vals('wishes')) if (w.status === 'attente') wanted.set(w.ref, (wanted.get(w.ref) || 0) + 1);
+  for (const v of vals('visits')) if (v.ref && v.result !== 'vendu' && v.date >= addDays(t, -90)) wanted.set(v.ref, (wanted.get(v.ref) || 0) + 1);
+  const inRefs = new Set(inS.map(p => p.ref));
+  const missing = [...wanted].filter(([r]) => !inRefs.has(r)).map(([r, n]) => ({ label: refInfo(r).model, v: n, txt: `${n} demande${n > 1 ? 's' : ''}` })).sort((a, b) => b.v - a.v).slice(0, 10);
+  const byColl = [...groupBy(inS, p => refInfo(p.ref).coll)].map(([c, a]) => ({ label: c, v: a.length, txt: `${a.length} · ${keur(sum(a, p => num(p.price) || refInfo(p.ref).price))}` })).sort((a, b) => b.v - a.v);
+  return `<div class="head"><h2>Stock</h2><span class="sp"></span><button class="btn" data-act="importStock">Importer CSV/Excel</button><button class="btn pri" data-act="newStock">+ Pièce</button></div>
+  <div class="kpis">${kpi('Pièces en stock', String(inS.length))}${kpi('Valeur (prix public)', keur(sum(inS, p => num(p.price) || refInfo(p.ref).price)))}${kpi('Âge moyen', inS.length ? fmtN(sum(inS, p => p.arrival ? daysBetween(p.arrival, t) : 0) / inS.length) + ' j' : '–')}${kpi(`Plus de ${lim} jours`, String(inS.filter(p => p.arrival && daysBetween(p.arrival, t) >= lim).length), '', inS.some(p => p.arrival && daysBetween(p.arrival, t) >= lim) ? 'dn' : '')}${kpi('Réservées', String(vals('stock').filter(p => p.status === 'reserve').length))}</div>
+  <div class="grid g21"><section class="panel"><h3>Pièces</h3><div class="b filters" style="margin:0">${sel('status', [['stock', 'En stock'], ['reserve', 'Réservées'], ['confie', 'Confiées'], ['vendu', 'Vendues'], ['', 'Toutes']], u.status)}${sel('coll', [['', 'Toutes collections'], ...collsAll()], u.coll)}<input class="inp grow" data-f="q" placeholder="Rechercher" value="${esc(u.q)}"></div>
+  <div class="tw"><table class="cards"><thead><tr><th>Modèle</th><th class="r">Prix</th><th>Référence</th><th>Série</th><th>Arrivée</th><th class="r">Âge</th><th>Statut</th><th>Note</th></tr></thead><tbody>${arr.map(p => { const age = p.arrival ? daysBetween(p.arrival, t) : null; return `<tr class="click" data-act="stockItem" data-id="${esc(p.id)}"><td class="c1">${mdl(p.ref)}</td><td class="r c2">${eur(num(p.price) || refInfo(p.ref).price)}</td><td class="mono hide-m">${esc(p.ref)}</td><td class="mono">${esc(p.serial)}</td><td class="num">${esc(fmtD(p.arrival))}</td><td class="r ${age !== null && age >= lim && p.status === 'stock' ? 'dn' : ''}">${age === null ? '' : age + ' j'}</td><td class="nolab">${stPill(p.status)}</td><td class="ell">${esc(p.note)}</td></tr>`; }).join('') || `<tr><td colspan="8" class="cx">${emptyMsg('Aucune pièce. Ajoutez vos arrivages pour suivre l\'âge du stock et prévenir les clients en attente.')}</td></tr>`}</tbody></table></div></section>
+  <div class="grid">${panel('Demandées mais absentes du stock', bars(missing))}${panel('Stock par collection', bars(byColl))}</div></div>`;
+}
+
+/* ===================== relances ===================== */
+const TASK_TYPES = { merci: 'Remerciement', news: 'Nouvelles 6 mois', anniv: '1 an d\'achat', relance: 'Relance passage', envie: 'Envie', bday: 'Anniversaire', perso: 'Personnelle' };
+function vTasks() {
+  const t = todayStr(); const open0 = Object.values(D().tasks).filter(x => !x.done); const u = ui('tasks', { tab: open0.some(x => x.due < t) ? 'retard' : open0.some(x => x.due === t) ? 'jour' : 'avenir', q: '' }); const q = norm(u.q);
+  let arr = Object.values(D().tasks);
+  const tabs = { retard: x => !x.done && x.due < t, jour: x => !x.done && x.due === t, avenir: x => !x.done && x.due > t && x.due <= addDays(t, 30), tout: x => !x.done, faites: x => x.done };
+  const counts = Object.fromEntries(Object.entries(tabs).map(([k, f]) => [k, arr.filter(f).length]));
+  arr = arr.filter(tabs[u.tab] || tabs.retard); if (q) arr = arr.filter(x => norm(clientName(x.clientId) + ' ' + x.title).includes(q));
+  arr.sort((a, b) => u.tab === 'faites' ? (b.doneAt || '').localeCompare(a.doneAt || '') : a.due.localeCompare(b.due));
+  const bd = birthdaysSoon(30);
+  return `<div class="head"><h2>Relances et agenda</h2><span class="sp"></span><button class="btn pri" data-act="newTask">+ Relance</button></div>
+  <div class="filters">${seg('tab', [['retard', `En retard (${counts.retard})`], ['jour', `Aujourd'hui (${counts.jour})`], ['avenir', `30 jours (${counts.avenir})`], ['tout', `Toutes ouvertes (${counts.tout})`], ['faites', 'Faites']], u.tab)}<input class="inp grow" data-f="q" placeholder="Rechercher" value="${esc(u.q)}"></div>
+  <div class="grid g21"><section class="panel"><div class="tw"><table class="cards"><thead><tr><th>Client</th><th>Échéance</th><th>Type</th><th>Action</th><th></th></tr></thead><tbody>${arr.slice(0, 500).map(x => `<tr><td class="ell c1">${x.clientId ? `<a href="#" data-act="client" data-id="${esc(x.clientId)}">${esc(clientName(x.clientId))}</a>` : 'Sans client'}</td><td class="num c2 ${!x.done && x.due < t ? 'dn' : ''}">${esc(fmtDs(x.due))}</td><td class="nolab">${pill(TASK_TYPES[x.type] || x.type, x.type === 'envie' ? 's-ok' : x.type === 'relance' ? 's-warn' : 's-info')}</td><td class="ell nolab">${esc(x.title)}</td><td class="nowrap cx">${x.done ? `<span class="hint">fait le ${esc(fmtDs(x.doneAt))}</span> <button class="btn sm ghost" data-act="taskUndo" data-id="${esc(x.id)}">Rouvrir</button>` : `${x.clientId ? `<button class="btn sm" data-act="taskMsg" data-id="${esc(x.id)}">Message</button> ` : ''}<button class="btn sm" data-act="taskDone" data-id="${esc(x.id)}">Fait</button> <button class="btn sm ghost" data-act="taskSnooze" data-id="${esc(x.id)}">+7 j</button> <button class="btn sm ghost" data-act="taskDel" data-id="${esc(x.id)}">Supprimer</button>`}</td></tr>`).join('') || `<tr><td colspan="5" class="cx">${emptyMsg('Rien dans cette liste.')}</td></tr>`}</tbody></table></div></section>
+  ${panel('Anniversaires · 30 jours', bd.length ? `<div class="list">${bd.map(b => `<div class="li click" data-act="client" data-id="${esc(b.c.id)}"><span class="pill s-info">${b.dd ? 'J-' + b.dd : "Aujourd'hui"}</span><span class="sp"><span class="t">${esc(b.c.name)}</span><div class="d">${esc(fmtDs(b.date))}</div></span></div>`).join('')}</div>` : emptyMsg('Aucun anniversaire renseigné dans les 30 jours.'))}</div>
+  <p class="hint">Les relances de remerciement (J+7), de nouvelles (6 mois) et d'anniversaire d'achat (1 an) sont créées automatiquement à chaque vente liée à un client.</p>`;
+}
+
+/* ===================== analyses ===================== */
+function rankTable(rows, cols) { return `<div class="tw"><table><thead><tr>${cols.map(c => `<th class="${c.r ? 'r' : ''}">${esc(c.l)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c.r ? 'r' : ''} ${c.cls || ''}">${c.f(r)}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}">${emptyMsg('Aucune donnée.')}</td></tr>`}</tbody></table></div>`; }
+function aggBy(arr, key, total) {
+  return [...groupBy(arr, key)].map(([k, a]) => { const wc = a.filter(s => s.cost > 0); return { k, n: a.length, ca: sum(a, s => s.price), pm: sum(a, s => s.price) / a.length, share: total ? a.length / total : 0, m: sum(wc, s => s.priceHT) ? sum(wc, s => s.priceHT - s.cost) / sum(wc, s => s.priceHT) : null, rem: sum(a, s => s.discount) }; }).sort((a, b) => b.n - a.n || b.ca - a.ca);
+}
+function vAnalyses() {
+  const ys = yearsInData(); const u = ui('analyses', { year: ys[0], refq: '', refColl: '' }); if (!ys.includes(+u.year)) u.year = ys[0];
+  const y = +u.year; const A = salesOfYear(y), B = salesOfYear(y - 1); const n = A.length; const ca = sum(A, s => s.price);
+  const wc = A.filter(s => s.cost > 0); const mg = sum(wc, s => s.priceHT) ? sum(wc, s => s.priceHT - s.cost) / sum(wc, s => s.priceHT) : null;
+  const clientsY = groupBy(A.filter(s => s.clientId), s => s.clientId); const rep = [...clientsY.values()].filter(a => a.length > 1).length;
+  const foreign = A.filter(s => { const c = D().clients[s.clientId]; return c && c.country && c.country !== 'France'; }).length;
+  const k = `<div class="kpis">${kpi('Montres', fmtN(n), B.length ? `N-1 : ${B.length}` : '')}${kpi('CA TTC', keur(ca), B.length ? `N-1 : ${keur(sum(B, s => s.price))}` : '')}${kpi('Panier moyen', eur(n ? ca / n : 0))}${kpi('Marge brute', mg === null ? '–' : fmtN(mg * 100, 1) + NB + '%', 'sur CA HT')}${kpi('Remises', eur(sum(A, s => s.discount)), `${A.filter(s => s.discount > 0).length} ventes`)}${kpi('Clients', fmtN(clientsY.size), `${rep} ont racheté`)}${kpi('Clients étrangers', pct(foreign, n), `${foreign} montres`)}</div>`;
+  const mA = monthly(A, () => 1), mB = monthly(B, () => 1), cA = monthly(A, s => s.price), cB = monthly(B, s => s.price);
+  const months = rankTable(MOISL.map((m, i) => ({ m, i })), [{ l: 'Mois', f: r => esc(r.m) }, { l: 'Montres', r: 1, f: r => fmtN(mA[r.i]) }, { l: 'CA TTC', r: 1, f: r => eur(cA[r.i]) }, { l: 'N-1 montres', r: 1, f: r => B.length ? fmtN(mB[r.i]) : '–' }, { l: 'N-1 CA', r: 1, f: r => B.length ? eur(cB[r.i]) : '–' }, { l: 'Évolution CA', r: 1, f: r => cB[r.i] ? `<span class="${cA[r.i] >= cB[r.i] ? 'up' : 'dn'}">${cA[r.i] >= cB[r.i] ? '+' : ''}${fmtN((cA[r.i] / cB[r.i] - 1) * 100)}${NB}%</span>` : '–' }]);
+  const colls = aggBy(A, s => refInfo(s.ref).coll, n);
+  const collT = rankTable(colls, [{ l: 'Collection', f: r => esc(r.k) }, { l: 'Montres', r: 1, f: r => fmtN(r.n) }, { l: 'Part', r: 1, f: r => fmtN(r.share * 100, 1) + NB + '%' }, { l: 'CA TTC', r: 1, f: r => eur(r.ca) }, { l: 'Prix moyen', r: 1, f: r => eur(r.pm) }, { l: 'Marge', r: 1, f: r => r.m === null ? '–' : fmtN(r.m * 100, 1) + NB + '%' }]);
+  let refs = aggBy(A, s => s.ref, n); let rk = 0, prev = null; refs.forEach((r, i) => { if (r.n !== prev) { rk = i + 1; prev = r.n; } r.rank = rk; });
+  const rq = norm(u.refq); if (u.refColl) refs = refs.filter(r => refInfo(r.k).coll === u.refColl); if (rq) refs = refs.filter(r => norm(r.k + ' ' + refInfo(r.k).model).includes(rq));
+  const refT = `<div class="b filters" style="margin:0">${sel('refColl', [['', 'Toutes collections'], ...collsAll()], u.refColl)}<input class="inp grow" data-f="refq" placeholder="Filtrer les références" value="${esc(u.refq)}"></div>` + rankTable(refs, [{ l: 'Rang', f: r => String(r.rank) }, { l: 'Référence', cls: 'mono', f: r => esc(r.k) }, { l: 'Modèle', f: r => mdl(r.k, 26) }, { l: 'Montres', r: 1, f: r => fmtN(r.n) }, { l: 'CA TTC', r: 1, f: r => eur(r.ca) }]);
+  const ctry = aggBy(A, s => (D().clients[s.clientId] || {}).country || 'Non renseigné', n);
+  const ctryT = rankTable(ctry, [{ l: 'Pays', f: r => esc(r.k) }, { l: 'Montres', r: 1, f: r => fmtN(r.n) }, { l: 'Part', r: 1, f: r => fmtN(r.share * 100, 1) + NB + '%' }, { l: 'CA TTC', r: 1, f: r => eur(r.ca) }, { l: 'Prix moyen', r: 1, f: r => eur(r.pm) }]);
+  const sell = aggBy(A, s => s.seller || '?', n);
+  const sellT = rankTable(sell, [{ l: 'Vendeur', f: r => esc(sellerName(r.k)) }, { l: 'Montres', r: 1, f: r => fmtN(r.n) }, { l: 'CA TTC', r: 1, f: r => eur(r.ca) }, { l: 'Panier', r: 1, f: r => eur(r.pm) }, { l: 'Remises', r: 1, f: r => r.rem ? eur(r.rem) : '' }]);
+  const H = Array.from({ length: 6 }, () => Array(11).fill(0)); for (const s of A) { const d = parseD(s.date); const wd = (d.getDay() + 6) % 7; const h = +String(s.time).slice(0, 2); if (wd < 6 && h >= 10 && h <= 20) H[wd][h - 10]++; }
+  const hm = Math.max(1, ...H.flat());
+  const heat = `<div class="b"><div class="heat"><div></div>${Array.from({ length: 11 }, (_, i) => `<div class="hl" style="text-align:center">${i + 10}h</div>`).join('')}${H.map((row, i) => `<div class="hl">${JOURS[i]}</div>${row.map(v => `<div style="background:rgba(90,162,240,${(v / hm * .85 + (v ? .08 : 0)).toFixed(2)});color:${v / hm > .5 ? '#fff' : 'var(--dim)'}">${v || ''}</div>`).join('')}`).join('')}</div><div class="hint" style="margin-top:6px">Nombre de ventes par jour et par heure (dimanche exclu).</div></div>`;
+  const dar = A.filter(s => DARING.has(s.ref)), mon = A.filter(s => collOf(s.ref) === 'Monarch'), cer = A.filter(s => s.ref.startsWith('M7941A1AC'));
+  const nr = A.filter(s => NEW_ROYAL.test(s.ref)), or_ = A.filter(s => collOf(s.ref) === 'Royal' && !NEW_ROYAL.test(s.ref));
+  const focus = rankTable([['Daring Watches', dar], ['Monarch', mon], ['Black Bay Ceramic 2026', cer], ['Royal nouvelle collection', nr], ['Royal anciennes références', or_]].map(([k, a]) => ({ k, a })), [{ l: 'Groupe', f: r => esc(r.k) }, { l: 'Montres', r: 1, f: r => fmtN(r.a.length) }, { l: 'CA TTC', r: 1, f: r => eur(sum(r.a, s => s.price)) }, { l: 'Prix moyen', r: 1, f: r => r.a.length ? eur(sum(r.a, s => s.price) / r.a.length) : '–' }, { l: 'Dernière vente', f: r => r.a.length ? esc(fmtD(r.a[r.a.length - 1].date)) : '–' }]);
+  const priceBands = [[0, 3000, '< 3 000 €'], [3000, 4000, '3 000 à 4 000 €'], [4000, 5000, '4 000 à 5 000 €'], [5000, 6000, '5 000 à 6 000 €'], [6000, 1e9, '≥ 6 000 €']].map(([a, b, l]) => ({ label: l, v: A.filter(s => s.price >= a && s.price < b).length }));
+  return `<div class="head"><h2>Analyses</h2><span class="sp"></span>${sel('year', ys.map(x => [x, String(x)]), y)}</div>${k}
+  <div class="grid g2 mb16">${panel(B.length ? `Montres par mois · ${y} et ${y - 1}` : `Montres par mois · ${y}`, colsChart(mA, B.length ? mB : null, MOIS.map(m => m.replace('.', '')), v => fmtN(v), [String(y), String(y - 1)]))}${panel('Mois par mois', months)}</div>
+  <div class="grid g2 mb16">${panel('Collections', collT)}${panel('Classement des références', refT)}</div>
+  <div class="grid g2 mb16">${panel('Pays', ctryT)}<div class="grid">${panel('Vendeurs', sellT)}${panel('Tranches de prix', bars(priceBands.map(p => ({ ...p, txt: `${p.v} · ${pct(p.v, n)}` }))))}</div></div>
+  <div class="grid g2">${panel('Jours et heures de vente', heat)}${panel('Focus nouveautés et pièces fortes', focus)}</div>`;
+}
+
+/* ===================== réglages et données ===================== */
+function vSettings() {
+  const st = D().settings; const u = ui('settings', { catq: '' }); const ym = todayStr().slice(0, 7); const gm = st.goals[ym] || {};
+  const cq = norm(u.catq); const cat = Object.values(D().catalog).filter(c => !cq || norm(c.ref + ' ' + c.model + ' ' + c.coll).includes(cq)).sort((a, b) => a.coll.localeCompare(b.coll) || a.ref.localeCompare(b.ref)).slice(0, 300);
+  const where = S.store ? (S.store.kind === 'db' ? 'Stockage Claude privé à votre compte (chiffré)' : 'Ce navigateur uniquement (chiffré)') : '';
+  return `<div class="head"><h2>Réglages et données</h2></div>
+  <div class="grid g2 mb16">
+  ${panel('Boutique et objectifs', `<div class="b"><div class="form">
+    <label>Nom de la boutique<input class="inp" data-set="boutique" value="${esc(st.boutique)}"></label><span></span>
+    <label>Objectif mensuel par défaut (CA TTC)<input class="inp" type="number" min="0" data-set="goal.ca" value="${esc(st.goal.ca)}"></label>
+    <label>Objectif mensuel par défaut (montres)<input class="inp" type="number" min="0" data-set="goal.pcs" value="${esc(st.goal.pcs)}"></label>
+    <label>Objectif de ${esc(MOISL[+ym.slice(5) - 1])} (CA TTC)<input class="inp" type="number" min="0" data-set="goalm.ca" placeholder="par défaut" value="${esc(gm.ca || '')}"></label>
+    <label>Objectif de ${esc(MOISL[+ym.slice(5) - 1])} (montres)<input class="inp" type="number" min="0" data-set="goalm.pcs" placeholder="par défaut" value="${esc(gm.pcs || '')}"></label>
+    <label>Seuil VIC (CA cumulé)<input class="inp" type="number" min="0" data-set="tiers.vic" value="${esc(st.tiers.vic)}"></label>
+    <label>Seuil Or (CA cumulé)<input class="inp" type="number" min="0" data-set="tiers.or" value="${esc(st.tiers.or)}"></label>
+    <label>Verrouillage automatique (minutes)<input class="inp" type="number" min="1" max="240" data-set="lockMin" value="${esc(st.lockMin)}"></label>
+    <label>Alerte stock ancien (jours)<input class="inp" type="number" min="30" data-set="stockAge" value="${esc(st.stockAge)}"></label>
+  </div><p class="hint">Les changements sont enregistrés dès que vous quittez le champ.</p></div>`)}
+  ${panel('Vendeurs', `<div class="b"><p class="hint">Donnez un nom à chaque code vendeur de la caisse.</p><div class="form">${sellersAll().map(c => `<label>Code ${esc(c)}<input class="inp" data-seller="${esc(c)}" value="${esc(st.sellers[c] || '')}" placeholder="Nom affiché"></label>`).join('') || '<span class="hint">Aucun vendeur pour le moment.</span>'}<label>Ajouter un code<input class="inp" id="newSellerCode" placeholder="ex. LO"></label><label>Nom<span style="display:flex;gap:6px"><input class="inp" id="newSellerName" placeholder="ex. Louis"><button class="btn" data-act="addSeller">Ajouter</button></span></label></div></div>`)}
+  </div>
+  <div class="grid g2 mb16">
+  ${panel('Données et sécurité', `<div class="b"><div class="kv"><dt>Stockage</dt><dd>${esc(where)}</dd><dt>Chiffrement</dt><dd>AES-GCM 256 bits, clé dérivée de votre phrase secrète (PBKDF2, ${fmtN(S.iter)} itérations)</dd><dt>Dernier enregistrement</dt><dd>${S.lastSaved ? esc(S.lastSaved.toLocaleString('fr-FR')) : '–'}</dd><dt>Contenu</dt><dd>${Object.keys(D().sales).length} ventes, ${Object.keys(D().clients).length} clients, ${Object.keys(D().visits).length} passages, ${Object.keys(D().stock).length} pièces, ${Object.keys(D().tasks).length} relances</dd></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn" data-act="import">Importer ventes ou clients</button><button class="btn" data-act="backup">Sauvegarde chiffrée</button><button class="btn" data-act="restore">Restaurer une sauvegarde</button><button class="btn" data-act="exportSales">CSV ventes</button><button class="btn" data-act="exportClients">CSV clients</button><button class="btn" data-act="changePass">Changer la phrase secrète</button><button class="btn" data-act="lock">Verrouiller</button><button class="btn hidden" id="installBtn" data-act="install">Installer comme application</button></div>
+    <div class="warn">Sans la phrase secrète, les données ne peuvent pas être récupérées. Faites une sauvegarde chiffrée chaque semaine.</div>
+    <p class="hint">RGPD : ne gardez que les informations utiles à la relation client, cochez le consentement avant toute prise de contact marketing, et utilisez « Supprimer définitivement » dans la fiche d'un client qui le demande.</p>
+    <div style="margin-top:10px"><button class="btn danger" data-act="wipe">Effacer toutes les données</button></div></div>`)}
+  ${panel("Journal d'activité", `<div class="tw" style="max-height:360px"><table><tbody>${D().log.slice(0, 150).map(l => `<tr><td class="num nowrap">${esc(new Date(l.t).toLocaleString('fr-FR'))}</td><td>${esc(l.msg)}</td></tr>`).join('') || `<tr><td>${emptyMsg('Aucune activité.')}</td></tr>`}</tbody></table></div>`)}
+  </div>
+  ${panel(`Catalogue des références (${Object.keys(D().catalog).length})`, `<div class="b filters" style="margin:0"><input class="inp grow" data-f="catq" placeholder="Rechercher une référence" value="${esc(u.catq)}"><button class="btn" data-act="newRef">+ Référence</button></div><div class="tw"><table class="cards"><thead><tr><th>Modèle</th><th class="r">Prix public</th><th>Référence</th><th>Collection</th><th></th></tr></thead><tbody>${cat.map(c => `<tr class="click" data-act="editRef" data-id="${esc(c.ref)}"><td class="c1">${mdl(c.ref, 26)}</td><td class="r c2">${eur(c.price)}</td><td class="mono nolab">${esc(c.ref)}</td><td class="nolab">${esc(c.coll)}</td><td class="nolab">${DARING.has(c.ref) ? pill('Daring', 's-info') : ''}</td></tr>`).join('')}</tbody></table></div>`)}`;
+}
+
+/* ===================== fiche client ===================== */
+function clientSheet(id) {
+  const c = D().clients[id]; if (!c) return '';
+  const st = cs(id); const ints = (ix().ints.get(id) || []); const vis = vals('visits').filter(v => v.clientId === id); const wish = vals('wishes').filter(w => w.clientId === id); const tasks = Object.values(D().tasks).filter(t => t.clientId === id).sort((a, b) => a.due.localeCompare(b.due));
+  const allSales = Object.values(D().sales).filter(s => s.clientId === id).sort((a, b) => b.date.localeCompare(a.date));
+  const ev = [...allSales.map(s => ({ d: s.date, k: 'sale', t: `${s.status === 'annulee' ? 'Vente contrepassée' : 'Achat'} : ${refInfo(s.ref).model}`, x: eur(s.price) })), ...ints.map(i => ({ d: i.date, k: 'int', t: `${i.channel} : ${i.note}`, x: '' })), ...vis.map(v => ({ d: v.date, k: 'visit', t: `Passage (${v.motive}${v.ref ? ', ' + refInfo(v.ref).model : ''})`, x: v.result === 'vendu' ? 'vendu' : '' })), ...wish.map(w => ({ d: w.date, k: 'int', t: `Envie : ${refInfo(w.ref).model}`, x: STATUS[w.status] ? STATUS[w.status][0] : '' }))].sort((a, b) => b.d.localeCompare(a.d));
+  const phone = c.phone ? esc(c.phone) : '–';
+  return `<div class="mh"><h3>${esc(c.name)} ${tierPill(st.tier)} ${c.consent ? pill('Consentement', 's-ok') : pill('Sans consentement', '')}</h3><button class="btn sm ghost" data-act="close" aria-label="Fermer">Fermer</button></div>
+  <div class="mb"><div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px"><button class="btn sm" data-act="editClient" data-id="${esc(id)}">Modifier</button><button class="btn sm" data-act="msg" data-id="${esc(id)}">Message</button><button class="btn sm" data-act="newInt" data-id="${esc(id)}">+ Échange</button><button class="btn sm" data-act="newWish" data-id="${esc(id)}">+ Envie</button><button class="btn sm" data-act="newTask" data-id="${esc(id)}">+ Relance</button><button class="btn sm" data-act="newSale" data-id="${esc(id)}">+ Vente</button><span style="flex:1"></span><button class="btn sm danger" data-act="forget" data-id="${esc(id)}">Supprimer définitivement</button></div>
+  <div class="kpis">${kpi('CA cumulé', eur(st.eff), st.ca !== st.eff ? `dont ${eur(st.ca)} dans l'app` : '')}${kpi('Montres', String(st.n))}${kpi('Dernier achat', st.last ? esc(fmtD(st.last)) : '–', st.last ? `il y a ${daysBetween(st.last, todayStr())} jours` : '')}${kpi('Panier moyen', st.n ? eur(st.ca / st.n) : '–')}</div>
+  <div class="grid g2"><div><dl class="kv"><dt>Téléphone</dt><dd class="mono">${phone}</dd><dt>Email</dt><dd>${esc(c.email || '–')}</dd><dt>Ville</dt><dd>${esc([c.cp, c.city].filter(Boolean).join(' ') || '–')}</dd><dt>Pays</dt><dd>${esc(c.country || '–')}</dd><dt>Langue</dt><dd>${esc(c.lang || 'FR')}</dd><dt>Anniversaire</dt><dd>${esc(fmtD(c.birthday) || '–')}</dd><dt>N° caisse</dt><dd class="mono">${esc(c.posId || '–')}</dd><dt>Tags</dt><dd>${(c.tags || []).map(t => pill(t, 's-info')).join(' ') || '–'}</dd><dt>Préférences</dt><dd>${esc(c.prefs || '–')}</dd><dt>Notes</dt><dd style="white-space:pre-wrap">${esc(c.notes || '–')}</dd></dl>
+  <div class="h4">Relances</div>${tasks.length ? `<div class="list">${tasks.slice(0, 12).map(t => `<div class="li"><span class="num ${!t.done && t.due < todayStr() ? 'dn' : ''}">${esc(fmtDs(t.due))}</span><span class="sp ${t.done ? 'hint' : ''}">${esc(t.title)}${t.done ? ' (fait)' : ''}</span>${t.done ? '' : `<button class="btn sm" data-act="taskDone" data-id="${esc(t.id)}">Fait</button>`}</div>`).join('')}</div>` : '<p class="hint">Aucune relance.</p>'}</div>
+  <div><div class="h4" style="margin-top:0">Historique</div>${ev.length ? `<div class="tl">${ev.slice(0, 60).map(e => `<div class="ev ${e.k}"><div class="d">${esc(fmtD(e.d))}${e.x ? ' · ' + esc(e.x) : ''}</div>${esc(e.t)}</div>`).join('')}</div>` : '<p class="hint">Pas encore d\'historique.</p>'}</div></div>
+  ${allSales.length ? `<div class="h4">Montres</div><div class="tw short"><table class="cards"><thead><tr><th>Modèle</th><th class="r">Prix</th><th>Date</th><th>Série</th><th>Vendeur</th></tr></thead><tbody>${allSales.map(s => `<tr class="click ${s.status === 'annulee' ? 'off' : ''}" data-act="sale" data-id="${esc(s.id)}"><td class="c1">${mdl(s.ref)}</td><td class="r c2">${eur(s.price)}</td><td class="num nolab">${esc(fmtD(s.date))}</td><td class="mono">${esc(s.serial)}</td><td>${esc(sellerName(s.seller))}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>`;
+}
+
+/* ===================== cycle de vie et enregistrement ===================== */
+const CAP = { db: null, user: null, dl: null, desktop: null, ready: false };
+let saveTimer = null, saveAgain = false;
+function setSync(cls, txt) { const e = $('#sync'); if (e) { e.className = cls; e.textContent = txt; } }
+function scheduleSave() { S.dirty = true; setSync('busy', 'Modifié'); clearTimeout(saveTimer); saveTimer = setTimeout(doSave, 900); }
+async function doSave() {
+  clearTimeout(saveTimer); if (!S.key || !S.data || !S.store) return;
+  if (S.saving) { saveAgain = true; return; }
+  S.saving = true; saveAgain = false; S.dirty = false; setSync('busy', 'Chiffrement…');
+  try {
+    const sealed = await seal(S.key, S.data);
+    const v = { v: 1, salt: S.salt, iter: S.iter, comp: sealed.comp, payload: sealed.payload, updatedAt: new Date().toISOString() };
+    await S.store.save(v);
+    if (S.store.kind === 'db') lsSet(LS_KEY, JSON.stringify(v));
+    S.lastSaved = new Date(); S.saveErr = null;
+    setSync('ok', (S.store.kind === 'db' ? 'Synchronisé ' : 'Enregistré ') + nowTime());
+  } catch (e) {
+    S.dirty = true; S.saveErr = e; setSync('bad', 'Échec de l\'enregistrement');
+    toast('Enregistrement impossible : ' + (e && e.message ? e.message : 'erreur inconnue') + '. Nouvel essai dans 10 s.', 'bad');
+    clearTimeout(saveTimer); saveTimer = setTimeout(doSave, 10000);
+  } finally { S.saving = false; if (saveAgain) doSave(); }
+}
+function commit(msg) { if (msg) logAct(msg); S.ver++; scheduleSave(); render(); }
+
+/* ===================== notifications et fenêtres ===================== */
+function toast(msg, kind = '') { const t = document.createElement('div'); t.className = 'toast ' + kind; t.textContent = msg; $('#toasts').appendChild(t); setTimeout(() => t.remove(), kind === 'bad' ? 7000 : 3500); }
+function openModal(html, wide = false) { if (typeof closeSheet === 'function') closeSheet(); const m = $('#modal'); m.innerHTML = `<div class="box ${wide ? 'wide' : ''}" role="dialog" aria-modal="true">${html}</div>`; m.classList.remove('hidden'); if (typeof labelTables === 'function') labelTables(m); const f = m.querySelector('[autofocus]') || m.querySelector('.mb input,.mb select,.mb textarea'); if (f) setTimeout(() => f.focus(), 30); }
+function closeModal() { const m = $('#modal'); m.classList.add('hidden'); m.innerHTML = ''; S.modalCtx = null; }
+const isModal = () => !$('#modal').classList.contains('hidden');
+function confirmBox(title, msg, ok = 'Confirmer', danger = false, typed = '') {
+  return new Promise(res => {
+    openModal(`<div class="mh"><h3>${esc(title)}</h3></div><div class="mb"><p style="margin:0 0 10px">${esc(msg)}</p>${typed ? `<label class="hint">Tapez <b>${esc(typed)}</b> pour confirmer<input class="inp" id="cfTyped" autocomplete="off" autofocus></label>` : ''}</div><div class="mf"><button class="btn" id="cfNo">Annuler</button><button class="btn ${danger ? 'danger' : 'pri'}" id="cfYes">${esc(ok)}</button></div>`);
+    S.modalCtx = { cancel: () => res(false) };
+    $('#cfNo').onclick = () => { closeModal(); res(false); };
+    $('#cfYes').onclick = () => { if (typed && ($('#cfTyped').value || '').trim() !== typed) { toast('Texte de confirmation incorrect', 'warn'); return; } closeModal(); res(true); };
+  });
+}
+const mh = (title) => `<div class="mh"><h3>${esc(title)}</h3><button class="btn sm ghost" data-act="close">Fermer</button></div>`;
+const fv = id => { const e = document.getElementById(id); return e ? (e.type === 'checkbox' ? e.checked : e.value.trim()) : ''; };
+const countryDl = () => `<datalist id="dl-countries">${[...new Set(Object.values(COUNTRIES))].sort().map(c => `<option value="${esc(c)}">`).join('')}</datalist>`;
+const sellerOpts = cur => [['', '–'], ...sellersAll().map(c => [c, sellerName(c) + (D().settings.sellers[c] ? ` (${c})` : '')])].concat(cur && !sellersAll().includes(cur) ? [[cur, cur]] : []);
+
+/* ===================== champs avec suggestions ===================== */
+function suggItems(kind, q) {
+  const n = norm(q);
+  if (kind === 'client') {
+    const list = Object.values(D().clients).filter(c => !n || norm([c.name, c.email, c.phone, c.posId].join(' ')).includes(n)).sort((a, b) => cs(b.id).eff - cs(a.id).eff).slice(0, 8).map(c => ({ v: c.id, l: c.name, s: [cs(c.id).tier, c.city].filter(Boolean).join(' · ') }));
+    if (q.trim().length >= 2) list.push({ v: '__new', l: `Créer le client « ${q.trim()} »`, s: '' });
+    return list;
+  }
+  const list = Object.values(D().catalog).filter(c => !n || norm(c.ref + ' ' + c.model + ' ' + c.coll).includes(n)).slice(0, 10).map(c => ({ v: c.ref, l: c.model, s: c.ref }));
+  if (q.trim().length >= 5 && /^M?\d/i.test(q.trim()) && !D().catalog[q.trim().toUpperCase()]) list.push({ v: '__ref', l: `Utiliser la référence ${q.trim().toUpperCase()}`, s: '' });
+  return list;
+}
+function showSugg(inp) {
+  const box = inp.parentElement; let menu = box.querySelector('.menu'); const items = suggItems(inp.dataset.sugg, inp.value);
+  if (!items.length) { if (menu) menu.remove(); return; }
+  if (!menu) { menu = document.createElement('div'); menu.className = 'menu'; box.appendChild(menu); }
+  menu.innerHTML = items.map((it, i) => `<div data-v="${esc(it.v)}" class="${i === 0 ? 'act' : ''}">${esc(it.l)}${it.s ? `<small>${esc(it.s)}</small>` : ''}</div>`).join('');
+  menu.onmousedown = e => { const d = e.target.closest('[data-v]'); if (!d) return; e.preventDefault(); pickSugg(inp, d.dataset.v); };
+}
+function pickSugg(inp, v) {
+  const hid = document.getElementById(inp.dataset.target); let label = '';
+  if (inp.dataset.sugg === 'client') {
+    if (v === '__new') { const nm = splitName(inp.value.trim()); const id = uid(); D().clients[id] = { id, posId: '', name: nm.name, first: nm.first, last: nm.last, email: '', phone: '', cp: '', city: '', country: '', lang: 'FR', birthday: '', consent: false, notes: '', tags: [], created: todayStr(), source: 'manuel' }; logAct('Client créé : ' + nm.name); S.ver++; scheduleSave(); v = id; }
+    label = clientName(v);
+  } else {
+    if (v === '__ref') { v = inp.value.trim().toUpperCase(); if (!D().catalog[v]) { D().catalog[v] = { ref: v, model: v, coll: collOf(v), price: 0 }; S.ver++; scheduleSave(); } }
+    label = refInfo(v).model; const pp = document.getElementById('f_pub'); if (pp && !num(pp.value) && refInfo(v).price) { pp.value = refInfo(v).price; recalcPrice(); }
+  }
+  if (hid) hid.value = v; inp.value = label; const m = inp.parentElement.querySelector('.menu'); if (m) m.remove();
+  if (inp.dataset.target === 'vref') Object.assign(S.ui.vform, { ref: v, refLabel: label });
+  if (inp.dataset.target === 'vclient') Object.assign(S.ui.vform, { clientId: v, clientLabel: label, known: 'connu' });
+}
+function recalcPrice() { const p = $('#f_pub'), r = $('#f_rem'), x = $('#f_price'); if (p && r && x && !x.dataset.touched) x.value = Math.max(0, num(p.value) - num(r.value)) || ''; }
+
+/* ===================== formulaires ===================== */
+function saleForm(id, clientId) {
+  const s = id ? D().sales[id] : null; const x = s || { date: todayStr(), time: nowTime(), clientId: clientId || '', ref: '', serial: '', pricePublic: '', discount: '', price: '', cost: '', seller: S.ui.lastSeller || '', payment: '', taxfree: false, note: '', invoice: '' };
+  openModal(`${mh(s ? 'Vente' : 'Nouvelle vente')}<div class="mb"><div class="form">
+  <label>Date<input class="inp" type="date" id="f_date" value="${esc(x.date)}"></label><label>Heure<input class="inp" type="time" id="f_time" value="${esc(x.time)}"></label>
+  <label class="full">Client<span class="sugg"><input class="inp" data-sugg="client" data-target="f_client" value="${esc(clientName(x.clientId))}" placeholder="Rechercher ou créer un client" autocomplete="off" ${s ? '' : 'autofocus'}><input type="hidden" id="f_client" value="${esc(x.clientId)}"></span></label>
+  <label class="full">Modèle<span class="sugg"><input class="inp" data-sugg="ref" data-target="f_ref" value="${esc(x.ref ? refInfo(x.ref).model : '')}" placeholder="Référence ou nom du modèle" autocomplete="off"><input type="hidden" id="f_ref" value="${esc(x.ref)}"></span></label>
+  <label>N° de série<input class="inp mono" id="f_serial" value="${esc(x.serial)}"></label><label>N° de facture<input class="inp mono" id="f_inv" value="${esc(x.invoice || '')}"></label>
+  <label>Prix public TTC<input class="inp" type="number" step="0.01" min="0" id="f_pub" value="${esc(x.pricePublic)}"></label><label>Remise TTC<input class="inp" type="number" step="0.01" min="0" id="f_rem" value="${esc(x.discount || '')}"></label>
+  <label>Prix vendu TTC<input class="inp" type="number" step="0.01" min="0" id="f_price" value="${esc(x.price)}" ${s ? 'data-touched="1"' : ''}></label><label>Prix d'achat HT (marge)<input class="inp" type="number" step="0.01" min="0" id="f_cost" value="${esc(x.cost || '')}"></label>
+  <label>Vendeur${sel('', sellerOpts(x.seller), x.seller, 'id="f_seller"')}</label><label>Paiement${sel('', ['', 'Carte', 'Espèces', 'Virement', 'Financement', 'Chèque', 'Mixte'], x.payment, 'id="f_pay"')}</label>
+  <label class="ck full"><input type="checkbox" id="f_tax" ${x.taxfree ? 'checked' : ''}> Vente en détaxe</label>
+  <label class="full">Note<textarea class="inp" id="f_note">${esc(x.note)}</textarea></label></div>
+  ${s && s.reversals ? `<p class="hint">Cette vente a été refacturée ou contrepassée ${s.reversals} fois dans l'export de caisse : seule la dernière ligne est comptée.</p>` : ''}</div>
+  <div class="mf">${s ? `<button class="btn danger" data-act="delSale" data-id="${esc(id)}">Supprimer</button><button class="btn" data-act="reverseSale" data-id="${esc(id)}">${s.status === 'annulee' ? 'Rétablir la vente' : 'Contrepasser'}</button>` : ''}<span style="flex:1"></span><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveSale" data-id="${esc(id || '')}">Enregistrer</button></div>`);
+}
+function saveSale(id) {
+  const ref = fv('f_ref').toUpperCase(); const date = fv('f_date'); const price = num(fv('f_price'));
+  if (!date) return toast('Indiquez la date', 'warn'); if (!ref) return toast('Choisissez un modèle', 'warn'); if (!(price > 0)) return toast('Indiquez le prix vendu', 'warn');
+  const serial = fv('f_serial').toUpperCase();
+  if (serial) { const dup = Object.values(D().sales).find(s => s.serial === serial && s.id !== id && s.status !== 'annulee'); if (dup) return toast(`Ce numéro de série est déjà vendu le ${fmtD(dup.date)} : contrepassez d'abord l'ancienne vente.`, 'bad'); }
+  const d = D(); const isNew = !id; if (isNew) id = uid();
+  const prev = d.sales[id] || { id, status: 'ok', source: 'manuel' };
+  const s = Object.assign(prev, { date, time: fv('f_time'), clientId: fv('f_client'), ref, serial, invoice: fv('f_inv'), pricePublic: num(fv('f_pub')) || price, discount: num(fv('f_rem')), price, priceHT: Math.round(price / 1.2 * 100) / 100, cost: num(fv('f_cost')), seller: fv('f_seller'), payment: fv('f_pay'), taxfree: fv('f_tax'), note: fv('f_note') });
+  d.sales[id] = s; S.ui.lastSeller = s.seller;
+  if (serial) for (const p of Object.values(d.stock)) if (p.serial === serial) p.status = 'vendu';
+  if (isNew && s.clientId) { tasksForSale(s, true); for (const w of Object.values(d.wishes)) if (w.clientId === s.clientId && w.ref === ref && w.status !== 'vendu') w.status = 'vendu'; }
+  closeModal(); commit(`${isNew ? 'Vente ajoutée' : 'Vente modifiée'} : ${refInfo(ref).model}, ${eur(price)}${s.clientId ? ', ' + clientName(s.clientId) : ''}`); toast(isNew ? 'Vente enregistrée' : 'Vente mise à jour');
+}
+function clientForm(id) {
+  const c = id ? D().clients[id] : { first: '', last: '', email: '', phone: '', cp: '', city: '', country: 'France', lang: 'FR', birthday: '', tags: [], prefs: '', notes: '', consent: false, vicManual: false, posId: '' };
+  openModal(`${mh(id ? 'Modifier le client' : 'Nouveau client')}<div class="mb"><div class="form">
+  <label>Prénom<input class="inp" id="c_first" value="${esc(c.first)}" autofocus></label><label>Nom<input class="inp" id="c_last" value="${esc(c.last)}"></label>
+  <label>Téléphone<input class="inp mono" id="c_phone" type="tel" value="${esc(c.phone)}" placeholder="+33 6…"></label><label>Email<input class="inp" id="c_email" type="email" value="${esc(c.email)}"></label>
+  <label>Code postal<input class="inp" id="c_cp" value="${esc(c.cp)}"></label><label>Ville<input class="inp" id="c_city" value="${esc(c.city)}"></label>
+  <label>Pays<input class="inp" id="c_country" list="dl-countries" value="${esc(c.country)}"></label><label>Langue des messages${sel('', [['FR', 'Français'], ['EN', 'Anglais']], c.lang, 'id="c_lang"')}</label>
+  <label>Anniversaire<input class="inp" type="date" id="c_bday" value="${esc(c.birthday)}"></label><label>N° client caisse<input class="inp mono" id="c_pos" value="${esc(c.posId)}"></label>
+  <label class="full">Tags (séparés par des virgules)<input class="inp" id="c_tags" value="${esc((c.tags || []).join(', '))}" placeholder="collectionneur, chrono, cadeau…"></label>
+  <label class="full">Préférences<input class="inp" id="c_prefs" value="${esc(c.prefs || '')}" placeholder="Poignet, styles, modèles qui lui plaisent, budget…"></label>
+  <label class="full">Notes<textarea class="inp" id="c_notes">${esc(c.notes)}</textarea></label>
+  <label class="ck full"><input type="checkbox" id="c_consent" ${c.consent ? 'checked' : ''}> Le client accepte d'être contacté (RGPD)</label>
+  <label class="ck full"><input type="checkbox" id="c_vic" ${c.vicManual ? 'checked' : ''}> Classer VIC quel que soit le CA</label></div>${countryDl()}</div>
+  <div class="mf"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveClient" data-id="${esc(id || '')}">Enregistrer</button></div>`);
+}
+function saveClient(id) {
+  const first = titleCase(fv('c_first')), lastRaw = fv('c_last'); if (!first && !lastRaw) return toast('Indiquez au moins un nom', 'warn');
+  const email = fv('c_email'); if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return toast('Adresse email invalide', 'warn');
+  const last = COMPANY.test(lastRaw) ? lastRaw : lastRaw.toUpperCase(); const d = D(); const isNew = !id; if (isNew) id = uid();
+  const prev = d.clients[id] || { id, created: todayStr(), source: 'manuel' }; const consent = fv('c_consent');
+  d.clients[id] = Object.assign(prev, { first, last, name: [first, last].filter(Boolean).join(' '), email: email.toLowerCase(), phone: fv('c_phone'), cp: fv('c_cp'), city: titleCase(fv('c_city')), country: countryOf(fv('c_country')) || titleCase(fv('c_country')), lang: fv('c_lang'), birthday: fv('c_bday'), posId: fv('c_pos'), tags: fv('c_tags').split(',').map(t => t.trim()).filter(Boolean), prefs: fv('c_prefs'), notes: fv('c_notes'), consent, consentDate: consent && !prev.consent ? todayStr() : (prev.consentDate || ''), vicManual: fv('c_vic') });
+  closeModal(); commit((isNew ? 'Client créé : ' : 'Client modifié : ') + d.clients[id].name); openClient(id);
+}
+function openClient(id) { if (!D().clients[id]) return toast('Client introuvable', 'warn'); openModal(clientSheet(id), true); S.modalCtx = { client: id }; }
+function wishForm(id, clientId) {
+  const w = id ? D().wishes[id] : { clientId: clientId || '', ref: '', budget: '', priority: 'normale', status: 'attente', note: '', date: todayStr() };
+  openModal(`${mh(id ? 'Envie' : 'Nouvelle envie')}<div class="mb"><div class="form">
+  <label class="full">Client<span class="sugg"><input class="inp" data-sugg="client" data-target="w_client" value="${esc(clientName(w.clientId))}" autocomplete="off" ${w.clientId ? '' : 'autofocus'}><input type="hidden" id="w_client" value="${esc(w.clientId)}"></span></label>
+  <label class="full">Modèle souhaité<span class="sugg"><input class="inp" data-sugg="ref" data-target="w_ref" value="${esc(w.ref ? refInfo(w.ref).model : '')}" autocomplete="off"><input type="hidden" id="w_ref" value="${esc(w.ref)}"></span></label>
+  <label>Budget TTC<input class="inp" type="number" min="0" id="w_budget" value="${esc(w.budget)}"></label><label>Depuis le<input class="inp" type="date" id="w_date" value="${esc(w.date)}"></label>
+  <label>Priorité${sel('', [['normale', 'Normale'], ['haute', 'Haute']], w.priority, 'id="w_prio"')}</label><label>Statut${sel('', [['attente', 'En attente'], ['prevenu', 'Prévenu'], ['vendu', 'Vendu'], ['abandon', 'Abandonné']], w.status, 'id="w_status"')}</label>
+  <label class="full">Note<input class="inp" id="w_note" value="${esc(w.note)}"></label></div></div>
+  <div class="mf">${id ? `<button class="btn danger" data-act="delWish" data-id="${esc(id)}">Supprimer</button>` : ''}<span style="flex:1"></span><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveWish" data-id="${esc(id || '')}">Enregistrer</button></div>`);
+}
+function saveWish(id) {
+  const clientId = fv('w_client'), ref = fv('w_ref').toUpperCase(); if (!clientId) return toast('Choisissez un client', 'warn'); if (!ref) return toast('Choisissez un modèle', 'warn');
+  const d = D(); const isNew = !id; if (isNew) id = uid();
+  d.wishes[id] = Object.assign(d.wishes[id] || { id }, { clientId, ref, budget: fv('w_budget'), date: fv('w_date') || todayStr(), priority: fv('w_prio'), status: fv('w_status'), note: fv('w_note') });
+  closeModal(); commit(`${isNew ? 'Envie ajoutée' : 'Envie modifiée'} : ${clientName(clientId)}, ${refInfo(ref).model}`);
+}
+function stockForm(id) {
+  const p = id ? D().stock[id] : { ref: '', serial: '', arrival: todayStr(), price: '', status: 'stock', note: '' };
+  openModal(`${mh(id ? 'Pièce en stock' : 'Nouvelle pièce')}<div class="mb"><div class="form">
+  <label class="full">Modèle<span class="sugg"><input class="inp" data-sugg="ref" data-target="p_ref" value="${esc(p.ref ? refInfo(p.ref).model : '')}" autocomplete="off" autofocus><input type="hidden" id="p_ref" value="${esc(p.ref)}"></span></label>
+  <label>N° de série<input class="inp mono" id="p_serial" value="${esc(p.serial)}"></label><label>Arrivée<input class="inp" type="date" id="p_arr" value="${esc(p.arrival)}"></label>
+  <label>Prix public TTC<input class="inp" type="number" min="0" id="p_price" value="${esc(p.price)}" placeholder="prix du catalogue"></label><label>Statut${sel('', [['stock', 'En stock'], ['reserve', 'Réservée'], ['confie', 'Confiée'], ['vendu', 'Vendue']], p.status, 'id="p_status"')}</label>
+  <label class="full">Note<input class="inp" id="p_note" value="${esc(p.note)}" placeholder="Réservée pour…, confiée à…"></label></div></div>
+  <div class="mf">${id ? `<button class="btn danger" data-act="delStock" data-id="${esc(id)}">Supprimer</button>` : ''}<span style="flex:1"></span><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveStock" data-id="${esc(id || '')}">Enregistrer</button></div>`);
+}
+function saveStock(id) {
+  const ref = fv('p_ref').toUpperCase(); if (!ref) return toast('Choisissez un modèle', 'warn'); const serial = fv('p_serial').toUpperCase();
+  if (serial && Object.values(D().stock).some(p => p.serial === serial && p.id !== id)) return toast('Ce numéro de série est déjà dans le stock', 'warn');
+  const d = D(); const isNew = !id; if (isNew) id = uid();
+  d.stock[id] = Object.assign(d.stock[id] || { id }, { ref, serial, arrival: fv('p_arr'), price: fv('p_price'), status: fv('p_status'), note: fv('p_note') });
+  const m = Object.values(d.wishes).filter(w => w.status === 'attente' && w.ref === ref);
+  closeModal(); commit(`${isNew ? 'Pièce ajoutée au stock' : 'Pièce modifiée'} : ${refInfo(ref).model}`);
+  if (isNew && m.length && d.stock[id].status === 'stock') toast(`${m.length} client${m.length > 1 ? 's attendent' : ' attend'} ce modèle : voir Envies`, 'warn');
+}
+function taskForm(clientId) {
+  openModal(`${mh('Nouvelle relance')}<div class="mb"><div class="form">
+  <label class="full">Client<span class="sugg"><input class="inp" data-sugg="client" data-target="t_client" value="${esc(clientName(clientId || ''))}" autocomplete="off" ${clientId ? '' : 'autofocus'}><input type="hidden" id="t_client" value="${esc(clientId || '')}"></span></label>
+  <label>Échéance<input class="inp" type="date" id="t_due" value="${esc(addDays(todayStr(), 1))}"></label><label>Type${sel('', Object.entries(TASK_TYPES), 'perso', 'id="t_type"')}</label>
+  <label class="full">Action<input class="inp" id="t_title" placeholder="Rappeler pour la Black Bay 58, envoyer photos…" ${clientId ? 'autofocus' : ''}></label></div></div>
+  <div class="mf"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveTask">Enregistrer</button></div>`);
+}
+function intForm(clientId) {
+  openModal(`${mh('Nouvel échange avec ' + clientName(clientId))}<div class="mb"><div class="form">
+  <label>Date<input class="inp" type="date" id="i_date" value="${esc(todayStr())}"></label><label>Canal${sel('', ['WhatsApp', 'Appel', 'Email', 'Visite', 'SMS', 'Courrier'], 'WhatsApp', 'id="i_ch"')}</label>
+  <label class="full">Résumé<textarea class="inp" id="i_note" autofocus placeholder="Ce qui a été dit, prochaine étape…"></textarea></label></div></div>
+  <div class="mf"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveInt" data-id="${esc(clientId)}">Enregistrer</button></div>`);
+}
+function msgComposer(clientId, type, model, taskId, wishId) {
+  const c = D().clients[clientId]; if (!c) return;
+  const lastSale = cs(clientId).sales.slice(-1)[0]; model = model || (lastSale ? refInfo(lastSale.ref).model : '');
+  const seller = S.ui.lastSeller || (lastSale ? lastSale.seller : '');
+  const text = fillTpl(type, c, model, seller); const wa = waLink(c.phone, text);
+  S.modalCtx = { client: clientId, msg: { clientId, type, model, taskId, wishId, seller } };
+  openModal(`${mh('Message à ' + c.name)}<div class="mb"><div class="form">
+  <label>Modèle de message${sel('', Object.entries(TPL_LABEL), type, 'id="m_type"')}</label><label>Langue${sel('', [['FR', 'Français'], ['EN', 'Anglais']], c.lang || 'FR', 'id="m_lang"')}</label>
+  <label class="full">Texte<textarea class="inp" id="m_text" style="min-height:140px">${esc(text)}</textarea></label></div>
+  ${c.consent ? '' : '<div class="warn">Ce client n\'a pas donné son consentement. Un message de suivi lié à son achat reste possible, pas de message commercial.</div>'}
+  <p class="hint">Téléphone : <span class="mono">${esc(c.phone || 'non renseigné')}</span> · Email : ${esc(c.email || 'non renseigné')}</p>
+  <div id="m_wa">${wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Ouvrir dans WhatsApp</a>` : ''}</div></div>
+  <div class="mf"><button class="btn" data-act="close">Fermer</button><button class="btn" data-act="copyMsg">Copier le texte</button><button class="btn pri" data-act="msgSent">Marquer comme envoyé</button></div>`);
+}
+function refForm(ref) {
+  const c = ref ? D().catalog[ref] : { ref: '', model: '', coll: '', price: '' };
+  const colls = [...new Set(COLL_RULES.map(r => r[1]).concat(collsAll()))].sort();
+  openModal(`${mh(ref ? 'Référence ' + ref : 'Nouvelle référence')}<div class="mb"><div class="form">
+  <label>Référence<input class="inp mono" id="r_ref" value="${esc(c.ref)}" ${ref ? 'disabled' : 'autofocus'} placeholder="M7939A1A0NU-0001"></label><label>Prix public TTC<input class="inp" type="number" min="0" id="r_price" value="${esc(c.price)}"></label>
+  <label class="full">Modèle<input class="inp" id="r_model" value="${esc(c.model)}" ${ref ? 'autofocus' : ''}></label>
+  <label class="full">Collection<input class="inp" id="r_coll" list="dl-colls" value="${esc(c.coll)}" placeholder="déduite de la référence si vide"></label><datalist id="dl-colls">${colls.map(x => `<option value="${esc(x)}">`).join('')}</datalist></div></div>
+  <div class="mf"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="saveRef" data-id="${esc(ref || '')}">Enregistrer</button></div>`);
+}
+function importDialog(kind = 'ventes') {
+  openModal(`${mh('Importer un fichier')}<div class="mb"><div class="filters">${['ventes', 'clients', 'stock'].map(k => `<button class="chip ${k === kind ? 'on' : ''}" data-act="impKind" data-v="${k}">${{ ventes: 'Ventes (export caisse)', clients: 'Base clients', stock: 'Stock' }[k]}</button>`).join('')}</div>
+  <p class="hint">${{ ventes: 'Export Excel ou CSV des ventes avec les colonnes Date, Heure, N° facture, Référence fournisseur, Gravure, Prix vendu, Vendeur, No Client, Nom Client… Les doublons et contrepassations sont repérés par numéro de série. Réimporter le même fichier met à jour sans créer de doublons.', clients: 'Fichier clients avec au moins NOM (et si possible NUMERO, PRENOM, EMAIL, TEL, CP, VILLE, PAYS, CA TTC).', stock: 'Fichier avec les colonnes Référence et Gravure (ou Série), et si possible Date d\'arrivée et Prix.' }[kind]}</p>
+  <label class="drop" id="drop"><input type="file" id="impFile" accept=".xlsx,.csv,.txt" style="display:none">Glissez le fichier ici ou <u>choisissez un fichier</u></label><div id="impRes" style="margin-top:12px"></div></div>
+  <div class="mf"><button class="btn" data-act="close">Fermer</button></div>`);
+  S.modalCtx = { importKind: kind };
+  const drop = $('#drop'), fi = $('#impFile');
+  fi.onchange = () => fi.files[0] && runImport(fi.files[0]);
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add('on'); }; drop.ondragleave = () => drop.classList.remove('on');
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove('on'); const f = e.dataTransfer.files[0]; if (f) runImport(f); };
+}
+function importStock(rows) {
+  const h = findHeader(rows, ['reference']); if (h < 0) throw new Error('Colonne Référence introuvable'); const hm = headerMap(rows[h]); const d = D(); const rep = { added: 0, skipped: 0 };
+  for (let i = h + 1; i < rows.length; i++) {
+    const r = rows[i] || []; const ref = String(pick(r, hm, 'Référence fournisseur', 'Référence', 'Ref') || '').trim().toUpperCase(); if (!ref) continue;
+    const serial = String(pick(r, hm, 'Gravure', 'Série', 'Numéro de série', 'Serie') || '').trim().toUpperCase();
+    if (serial && Object.values(d.stock).some(p => p.serial === serial)) { rep.skipped++; continue; }
+    const sold = serial && Object.values(d.sales).some(s => s.serial === serial && s.status !== 'annulee');
+    const id = uid(); d.stock[id] = { id, ref, serial, arrival: xlDate(pick(r, hm, 'Date arrivée', 'Arrivée', 'Date réception', 'Date')) || todayStr(), price: num(pick(r, hm, 'Prix', 'Prix public', 'Prix de vente')) || '', status: sold ? 'vendu' : 'stock', note: '' };
+    if (!d.catalog[ref]) d.catalog[ref] = { ref, model: shortModel(pick(r, hm, 'Libelle', 'Libellé', 'Modèle')) || ref, coll: collOf(ref), price: num(pick(r, hm, 'Prix', 'Prix public', 'Prix de vente')) };
+    rep.added++;
+  }
+  return rep;
+}
+async function runImport(file) {
+  const kind = (S.modalCtx && S.modalCtx.importKind) || 'ventes'; const out = $('#impRes'); out.innerHTML = '<p class="hint">Lecture du fichier…</p>';
+  try {
+    if (file.size > 30 * 1024 * 1024) throw new Error('Fichier trop volumineux (30 Mo maximum)');
+    const rows = await readTable(file); let msg;
+    if (kind === 'ventes') { const r = importSales(rows); msg = `${r.lines} lignes lues · ${r.sales} ventes retenues (${r.added} nouvelles, ${r.updated} mises à jour) · ${r.reversed} lignes de contrepassation ou refacturation écartées · ${r.clients} nouveaux clients · ${r.refs} nouvelles références · ${r.tasks} relances créées`; }
+    else if (kind === 'clients') { const r = importClients(rows); msg = `${r.added} clients ajoutés · ${r.updated} mis à jour`; }
+    else { const r = importStock(rows); msg = `${r.added} pièces ajoutées · ${r.skipped} déjà présentes`; }
+    commit(`Import ${kind} (${file.name}) : ${msg}`);
+    out.innerHTML = `<div class="toast" style="box-shadow:none">${esc(msg)}</div>`; toast('Import terminé');
+  } catch (e) { out.innerHTML = `<div class="toast bad" style="box-shadow:none">${esc(e && e.message ? e.message : 'Fichier illisible')}</div>`; }
+}
+
+/* ===================== exports ===================== */
+async function download(filename, data) {
+  if (CAP.dl) { try { await CAP.dl.save({ filename, data }); toast('Fichier prêt : ' + filename); return; } catch (e) { if (e && e.code === 'declined') return; if (e && !['unavailable', 'not_granted', 'capability_disabled', 'capability_removed'].includes(e.code)) { toast('Téléchargement impossible : ' + (e.message || e.code), 'bad'); return; } } }
+  try { const url = URL.createObjectURL(new Blob([data], { type: filename.endsWith('.csv') ? 'text/csv;charset=utf-8' : 'application/json' })); const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000); toast('Fichier prêt : ' + filename); }
+  catch (e) { toast('Téléchargement impossible dans cet affichage', 'bad'); }
+}
+const csvCell = v => { let s = v === null || v === undefined ? '' : String(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const toCsv = rows => '﻿' + rows.map(r => r.map(csvCell).join(';')).join('\r\n');
+const csvNum = n => (n === '' || n === null || n === undefined) ? '' : String(Math.round(num(n) * 100) / 100).replace('.', ',');
+function exportSales() {
+  const u = ui('sales', { period: 'annee', status: 'ok', coll: '', seller: '', q: '', sort: 'date', dir: 'desc' }); const arr = filteredSales(u);
+  const rows = [['Date', 'Heure', 'Facture', 'Client', 'N° client', 'Pays', 'Référence', 'Modèle', 'Collection', 'Série', 'Prix public', 'Remise', 'Prix vendu TTC', 'Prix vendu HT', 'Prix achat HT', 'Vendeur', 'Paiement', 'Détaxe', 'Statut', 'Note']];
+  for (const s of arr) { const c = D().clients[s.clientId] || {}; rows.push([fmtD(s.date), s.time, s.invoice, c.name || '', c.posId || '', c.country || '', s.ref, refInfo(s.ref).model, refInfo(s.ref).coll, s.serial, csvNum(s.pricePublic), csvNum(s.discount), csvNum(s.price), csvNum(s.priceHT), csvNum(s.cost), sellerName(s.seller), s.payment, s.taxfree ? 'oui' : '', s.status === 'annulee' ? 'contrepassée' : 'valide', s.note]); }
+  logAct(`Export CSV de ${arr.length} ventes`); S.ver++; scheduleSave();
+  download(`ventes_${todayStr()}.csv`, toCsv(rows));
+}
+function exportClients() {
+  const arr = filteredClients(ui('clients', { tier: '', country: '', consent: '', q: '', sort: 'ca', dir: 'desc' }));
+  const rows = [['Prénom', 'Nom', 'Niveau', 'CA cumulé', 'Montres', 'Dernier achat', 'Téléphone', 'Email', 'CP', 'Ville', 'Pays', 'Langue', 'Anniversaire', 'Consentement', 'Tags', 'N° caisse']];
+  for (const c of arr) { const st = cs(c.id); rows.push([c.first, c.last, st.tier, csvNum(st.eff), st.n, fmtD(st.last), c.phone, c.email, c.cp, c.city, c.country, c.lang, fmtD(c.birthday), c.consent ? 'oui' : 'non', (c.tags || []).join(', '), c.posId]); }
+  logAct(`Export CSV de ${arr.length} clients`); S.ver++; scheduleSave();
+  download(`clients_${todayStr()}.csv`, toCsv(rows));
+}
+async function backup() {
+  if (S.dirty || S.saving) await doSave();
+  const sealed = await seal(S.key, S.data);
+  const file = JSON.stringify({ app: 'tudor-terminal', v: 1, created: new Date().toISOString(), salt: S.salt, iter: S.iter, comp: sealed.comp, payload: sealed.payload });
+  logAct('Sauvegarde chiffrée exportée'); S.ver++; scheduleSave();
+  download(`sauvegarde_terminal_${todayStr()}.json`, file);
+}
+function restoreDialog() {
+  openModal(`${mh('Restaurer une sauvegarde')}<div class="mb"><p>Choisissez un fichier de sauvegarde (.json) et saisissez la phrase secrète avec laquelle il a été créé. Les données actuelles seront remplacées.</p><div class="form"><label class="full">Fichier<input class="inp" type="file" id="rs_file" accept=".json"></label><label class="full">Phrase secrète de la sauvegarde<input class="inp" type="password" id="rs_pass" autocomplete="off"></label></div><div class="err" id="rs_err"></div></div>
+  <div class="mf"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="doRestore">Restaurer</button></div>`);
+}
+async function doRestore() {
+  const f = $('#rs_file').files[0], pass = $('#rs_pass').value, err = $('#rs_err'); if (!f || !pass) { err.textContent = 'Choisissez un fichier et saisissez la phrase secrète.'; return; }
+  try {
+    const j = JSON.parse(await f.text()); if (j.app !== 'tudor-terminal' || !j.payload || !j.salt) throw new Error('Ce fichier n\'est pas une sauvegarde du terminal.');
+    let data; try { data = await open_(await deriveKey(pass, j.salt, j.iter || KDF_ITER), j.payload, j.comp); } catch (e) { throw new Error('Phrase secrète incorrecte pour cette sauvegarde.'); }
+    if (!await confirmBox('Remplacer les données ?', `La sauvegarde contient ${Object.keys(data.sales || {}).length} ventes et ${Object.keys(data.clients || {}).length} clients. Les données actuelles seront remplacées.`, 'Remplacer', true)) return;
+    S.data = migrate(data); logAct('Sauvegarde restaurée : ' + f.name); commit(); toast('Sauvegarde restaurée');
+  } catch (e) { if (err) err.textContent = e.message; else toast(e.message, 'bad'); }
+}
+function passDialog() {
+  openModal(`${mh('Changer la phrase secrète')}<div class="mb"><div class="form"><label class="full">Phrase actuelle<input class="inp" type="password" id="pw_old" autocomplete="current-password" autofocus></label><label class="full">Nouvelle phrase (12 caractères minimum)<input class="inp" type="password" id="pw_new" autocomplete="new-password"></label><label class="full">Confirmer<input class="inp" type="password" id="pw_new2" autocomplete="new-password"></label></div><div class="err" id="pw_err"></div></div>
+  <div class="mf"><button class="btn" data-act="close">Annuler</button><button class="btn pri" data-act="doPass">Changer</button></div>`);
+}
+async function doPass() {
+  const err = $('#pw_err'); const o = $('#pw_old').value, n = $('#pw_new').value, n2 = $('#pw_new2').value;
+  const chk = passCheck(n); if (chk) { err.textContent = chk; return; } if (n !== n2) { err.textContent = 'Les deux phrases ne correspondent pas.'; return; }
+  try { const k = await deriveKey(o, S.salt, S.iter); const probe = await seal(k, { t: 1 }); await open_(S.key, probe.payload, probe.comp); } catch (e) { err.textContent = 'Phrase actuelle incorrecte.'; return; }
+  err.textContent = 'Chiffrement en cours…'; const salt = b64(rand(16)); S.key = await deriveKey(n, salt, KDF_ITER); S.salt = salt; S.iter = KDF_ITER;
+  closeModal(); logAct('Phrase secrète changée'); S.ver++; await doSave(); toast('Phrase secrète changée. Pensez à refaire une sauvegarde.');
+}
+function passCheck(p) { if (!p || p.length < 12) return 'La phrase secrète doit faire au moins 12 caractères.'; if (/^(.)\1+$/.test(p) || /^(123456|azerty|password|motdepasse)/i.test(p)) return 'Phrase trop simple.'; return ''; }
+
+/* ===================== rendu principal ===================== */
+const VIEWS = { dash: vDash, sales: vSales, clients: vClients, visits: vVisits, wishes: vWishes, stock: vStock, tasks: vTasks, analyses: vAnalyses, settings: vSettings };
+const NAV = [['dash', 'Tableau de bord', '1'], ['sales', 'Ventes', '2'], ['clients', 'Clients', '3'], ['visits', 'Passages', '4'], ['wishes', 'Envies', '5', 'wishes'], ['stock', 'Stock', '6'], ['tasks', 'Relances', '7', 'tasks'], ['analyses', 'Analyses', '8'], ['settings', 'Réglages', '9']];
+const BNAV = [['dash', 'Accueil'], ['sales', 'Ventes'], ['clients', 'Clients'], ['tasks', 'Relances', 'tasks'], ['more', 'Plus']];
+function labelTables(root) { for (const t of root.querySelectorAll('table.cards')) { const hs = [...t.querySelectorAll('thead th')].map(h => h.textContent.replace(/[▲▼]/g, '').trim()); for (const tr of t.querySelectorAll('tbody tr')) [...tr.children].forEach((td, i) => { if (hs[i]) td.dataset.l = hs[i]; }); } }
+function openSheet(kind) {
+  const box = $('#sheetBox'); const due = S.data ? dueTasks().length : 0, wm = S.data ? wishMatches().length : 0;
+  const b = (act, v, ic, l, cls = '', badge = 0) => `<button data-act="${act}" ${v ? `data-v="${v}"` : ''} class="${cls}">${icon(ic, 24)}${esc(l)}${badge ? `<span class="badge">${badge}</span>` : ''}</button>`;
+  box.innerHTML = `<div class="grab"></div>` + (kind === 'add'
+    ? `<div class="h4" style="margin-top:0">Ajouter</div><div class="sgrid">${b('newSale', '', 'sales', 'Vente', 'pri')}${b('newClient', '', 'clients', 'Client')}${b('newVisit', '', 'visits', 'Passage')}${b('newWish', '', 'wishes', 'Envie')}${b('newStock', '', 'stock', 'Pièce en stock')}${b('newTask', '', 'tasks', 'Relance')}</div>`
+    : `<div class="h4" style="margin-top:0">Toutes les vues</div><div class="sgrid">${b('go', 'visits', 'visits', 'Passages')}${b('go', 'wishes', 'wishes', 'Envies', '', wm)}${b('go', 'stock', 'stock', 'Stock')}${b('go', 'analyses', 'analyses', 'Analyses')}${b('go', 'settings', 'settings', 'Réglages')}${b('import', '', 'upload', 'Importer')}${b('lock', '', 'lock', 'Verrouiller')}</div>`);
+  $('#sheet').classList.add('open');
+}
+const closeSheet = () => $('#sheet').classList.remove('open');
+function render() {
+  if (!S.data) return;
+  const ae = document.activeElement; const keep = ae && ae.dataset && ae.dataset.f ? { f: ae.dataset.f, s: ae.selectionStart, e: ae.selectionEnd } : null;
+  $$('#nav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === S.view));
+  $$('#bnav button[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === S.view || (b.dataset.v === 'more' && !BNAV.some(x => x[0] === S.view))));
+  renderTicker(); const bn = D().settings.boutique; $('#bname').innerHTML = `${esc(bn)}<small>Terminal boutique</small>`; $('#mname').textContent = bn;
+  $('#ttl').textContent = (NAV.find(n => n[0] === S.view) || [0, ''])[1]; $('#tsub').textContent = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  $('#where').textContent = S.store && S.store.kind === 'db' ? 'Données chiffrées · espace privé Claude' : 'Données chiffrées · ce navigateur';
+  try { $('#main').innerHTML = VIEWS[S.view](); }
+  catch (e) { console.error(e); $('#main').innerHTML = `<div class="panel"><div class="b"><b>Cette vue n'a pas pu s'afficher.</b><p class="hint">${esc(e && e.message)}</p><button class="btn" data-act="go" data-v="dash">Retour au tableau de bord</button></div></div>`; }
+  labelTables($('#main'));
+  if (keep) { const el = $(`#main [data-f="${keep.f}"]`); if (el) { el.focus(); try { el.setSelectionRange(keep.s, keep.e); } catch (e) { /* champ date */ } } }
+  if (S.view === 'settings') installBtn();
+  try { if (location.hash.slice(1) !== S.view) history.replaceState(null, '', '#' + S.view); } catch (e) { /* cadre */ }
+  if (S.modalCtx && S.modalCtx.client && isModal() && !S.modalCtx.msg) { const box = $('#modal .box'); if (box && D().clients[S.modalCtx.client]) { const st = box.scrollTop; box.innerHTML = clientSheet(S.modalCtx.client); labelTables(box); box.scrollTop = st; } }
+}
+function go(v) { if (!VIEWS[v]) return; S.view = v; closeModal(); closeSheet(); render(); $('#main').scrollTop = 0; try { window.scrollTo(0, 0); } catch (e) { /* rien */ } }
+async function installBtn() { const b = $('#installBtn'); if (!b || !CAP.desktop || !CAP.desktop.install) return; try { const st = await CAP.desktop.install.state(); if (st === 'available' || st === 'installed') { b.classList.remove('hidden'); b.textContent = st === 'installed' ? 'Ouvrir l\'application' : 'Installer comme application'; b.dataset.state = st; } } catch (e) { /* indisponible */ } }
+
+/* ===================== actions ===================== */
+const ACTIONS = {
+  close: () => { const c = S.modalCtx; closeModal(); if (c && c.cancel) c.cancel(); },
+  fab: () => openSheet('add'), sheetBg: (el, e) => { if (e && e.target.id === 'sheet') closeSheet(); }, more: () => openSheet('more'),
+  go: el => go(el.dataset.v),
+  seg: el => { const u = S.ui[S.view] || (S.ui[S.view] = {}); u[el.dataset.k] = el.dataset.v; render(); },
+  sort: el => { const u = S.ui[S.view]; const k = el.dataset.k; if (u.sort === k) u.dir = u.dir === 'asc' ? 'desc' : 'asc'; else { u.sort = k; u.dir = k === 'name' || k === 'client' || k === 'ref' ? 'asc' : 'desc'; } render(); },
+  import: () => importDialog('ventes'), importStock: () => importDialog('stock'), impKind: el => importDialog(el.dataset.v),
+  newSale: el => saleForm(null, el.dataset.id), sale: el => saleForm(el.dataset.id), saveSale: el => saveSale(el.dataset.id),
+  reverseSale: el => { const s = D().sales[el.dataset.id]; if (!s) return; s.status = s.status === 'annulee' ? 'ok' : 'annulee'; closeModal(); commit(`Vente ${s.status === 'annulee' ? 'contrepassée' : 'rétablie'} : ${refInfo(s.ref).model}, ${eur(s.price)}`); toast(s.status === 'annulee' ? 'Vente contrepassée : elle ne compte plus dans les chiffres' : 'Vente rétablie'); },
+  delSale: async el => { const s = D().sales[el.dataset.id]; if (!s) return; if (!await confirmBox('Supprimer cette vente ?', `${refInfo(s.ref).model}, ${eur(s.price)} le ${fmtD(s.date)}. Préférez « Contrepasser » pour garder l'historique.`, 'Supprimer', true)) return; delete D().sales[s.id]; commit(`Vente supprimée : ${refInfo(s.ref).model}, ${eur(s.price)}`); },
+  newClient: () => clientForm(null), client: el => openClient(el.dataset.id), editClient: el => clientForm(el.dataset.id), saveClient: el => saveClient(el.dataset.id),
+  forget: async el => { const id = el.dataset.id; const c = D().clients[id]; if (!c) return; if (!await confirmBox('Supprimer définitivement ce client ?', `Droit à l'effacement (RGPD) : la fiche de ${c.name}, ses échanges, envies, relances et passages seront supprimés. Ses ventes restent dans les chiffres mais deviennent anonymes.`, 'Supprimer définitivement', true, 'SUPPRIMER')) return;
+    const d = D(); for (const s of Object.values(d.sales)) if (s.clientId === id) s.clientId = ''; for (const k of ['wishes', 'tasks', 'interactions']) for (const x of Object.values(d[k])) if (x.clientId === id) delete d[k][x.id]; for (const v of Object.values(d.visits)) if (v.clientId === id) v.clientId = ''; delete d.clients[id]; closeModal(); commit('Client supprimé définitivement (RGPD)'); toast('Client supprimé'); },
+  newVisit: () => { go('visits'); setTimeout(() => { const f = $('[data-sugg=ref]'); if (f) f.focus(); }, 30); },
+  vchip: el => { S.ui.vform[el.dataset.k] = el.dataset.v; if (el.dataset.k === 'country') { const i = $('[data-vf=country]'); if (i) i.value = ''; } render(); },
+  saveVisit: () => { const f = S.ui.vform; const ref = ($('#vref') || {}).value || ''; const cid = ($('#vclient') || {}).value || ''; const id = uid(); const country = countryOf(f.country) || titleCase(f.country || '');
+    D().visits[id] = { id, date: todayStr(), time: nowTime(), country, known: f.known, motive: f.motive, ref, result: f.result, reason: f.result === 'vendu' ? '' : f.reason, seller: f.seller, clientId: cid, note: f.note || '' };
+    if (f.result === 'relance' && cid) addAutoTask('visit:' + id, cid, 'relance', addDays(todayStr(), 2), `Relancer après passage${ref ? ' (' + refInfo(ref).model + ')' : ''}`);
+    S.ui.vform = { country: 'France', known: 'nouveau', motive: 'Achat', result: 'non', reason: '', seller: f.seller };
+    commit(`Passage enregistré : ${country || '?'}, ${f.result === 'vendu' ? 'vendu' : f.result === 'relance' ? 'à relancer' : 'pas vendu'}`); toast('Passage enregistré'); },
+  delVisit: async el => { if (!await confirmBox('Supprimer ce passage ?', 'Il ne comptera plus dans le taux de conversion.', 'Supprimer', true)) return; delete D().visits[el.dataset.id]; commit('Passage supprimé'); },
+  newWish: el => wishForm(null, el.dataset.id), editWish: el => wishForm(el.dataset.id), saveWish: el => saveWish(el.dataset.id),
+  delWish: async el => { if (!await confirmBox('Supprimer cette envie ?', 'Elle disparaîtra de la liste d\'attente.', 'Supprimer', true)) return; delete D().wishes[el.dataset.id]; commit('Envie supprimée'); },
+  wishMsg: el => { const w = D().wishes[el.dataset.id]; if (w) msgComposer(w.clientId, 'envie', refInfo(w.ref).model, null, w.id); },
+  newStock: () => stockForm(null), stockItem: el => stockForm(el.dataset.id), saveStock: el => saveStock(el.dataset.id),
+  delStock: async el => { if (!await confirmBox('Supprimer cette pièce du stock ?', 'Utilisez plutôt le statut « Vendue » si elle a été vendue.', 'Supprimer', true)) return; delete D().stock[el.dataset.id]; commit('Pièce supprimée du stock'); },
+  newTask: el => taskForm(el.dataset.id),
+  saveTask: () => { const title = fv('t_title'); if (!title) return toast('Décrivez l\'action', 'warn'); const id = uid(); D().tasks[id] = { id, clientId: fv('t_client'), type: fv('t_type'), due: fv('t_due') || todayStr(), title, done: false, created: todayStr() }; closeModal(); commit('Relance ajoutée : ' + title); },
+  taskDone: el => { const t = D().tasks[el.dataset.id]; if (!t) return; t.done = true; t.doneAt = todayStr(); commit('Relance faite : ' + t.title); },
+  taskUndo: el => { const t = D().tasks[el.dataset.id]; if (!t) return; t.done = false; t.doneAt = ''; commit('Relance rouverte : ' + t.title); },
+  taskSnooze: el => { const t = D().tasks[el.dataset.id]; if (!t) return; t.due = addDays(t.due < todayStr() ? todayStr() : t.due, 7); commit('Relance reportée : ' + t.title); },
+  taskDel: async el => { const t = D().tasks[el.dataset.id]; if (!t) return; if (!await confirmBox('Supprimer cette relance ?', t.title, 'Supprimer', true)) return; delete D().tasks[t.id]; commit('Relance supprimée : ' + t.title); },
+  taskMsg: el => { const t = D().tasks[el.dataset.id]; if (!t) return; const sale = cs(t.clientId).sales.slice(-1)[0]; msgComposer(t.clientId, TEMPLATES[t.type] ? t.type : 'perso', sale ? refInfo(sale.ref).model : '', t.id); },
+  msg: el => msgComposer(el.dataset.id, 'perso'),
+  newInt: el => intForm(el.dataset.id),
+  saveInt: el => { const note = fv('i_note'); if (!note) return toast('Résumez l\'échange', 'warn'); const id = uid(); const cid = el.dataset.id; D().interactions[id] = { id, clientId: cid, date: fv('i_date') || todayStr(), channel: fv('i_ch'), note }; commit('Échange noté avec ' + clientName(cid)); openClient(cid); },
+  copyMsg: async () => { const t = $('#m_text'); try { await navigator.clipboard.writeText(t.value); toast('Texte copié'); } catch (e) { t.select(); toast('Sélectionnez le texte et copiez-le avec Cmd+C', 'warn'); } },
+  msgSent: () => { const m = S.modalCtx && S.modalCtx.msg; if (!m) return closeModal(); const d = D(); const id = uid(); d.interactions[id] = { id, clientId: m.clientId, date: todayStr(), channel: 'WhatsApp', note: `${TPL_LABEL[($('#m_type') || {}).value] || 'Message'} envoyé : ${($('#m_text').value || '').slice(0, 160)}` };
+    if (m.taskId && d.tasks[m.taskId]) { d.tasks[m.taskId].done = true; d.tasks[m.taskId].doneAt = todayStr(); }
+    if (m.wishId && d.wishes[m.wishId] && d.wishes[m.wishId].status === 'attente') d.wishes[m.wishId].status = 'prevenu';
+    closeModal(); commit('Message envoyé à ' + clientName(m.clientId)); toast('Échange enregistré dans la fiche'); },
+  exportSales, exportClients, backup: () => backup().catch(e => toast('Sauvegarde impossible : ' + e.message, 'bad')), restore: restoreDialog, doRestore, changePass: passDialog, doPass,
+  lock: () => lock(),
+  wipe: async () => { if (!await confirmBox('Effacer toutes les données ?', 'Ventes, clients, passages, stock, relances : tout sera supprimé de ce coffre. Faites une sauvegarde avant si besoin.', 'Tout effacer', true, 'EFFACER')) return; const st = D().settings; S.data = emptyData(); S.data.settings = st; logAct('Toutes les données ont été effacées'); commit(); toast('Données effacées'); },
+  addSeller: () => { const c = ($('#newSellerCode').value || '').trim().toUpperCase(), n = ($('#newSellerName').value || '').trim(); if (!c) return toast('Indiquez un code', 'warn'); D().settings.sellers[c] = n || c; commit('Vendeur ajouté : ' + c); },
+  newRef: () => refForm(null), editRef: el => refForm(el.dataset.id),
+  saveRef: el => { const ref = (el.dataset.id || fv('r_ref')).toUpperCase().trim(); if (!/^[A-Z0-9][A-Z0-9-]{3,}$/.test(ref)) return toast('Référence invalide', 'warn'); const d = D(); d.catalog[ref] = { ref, model: fv('r_model') || ref, coll: fv('r_coll') || collOf(ref), price: num(fv('r_price')) }; closeModal(); commit('Référence enregistrée : ' + ref); },
+  vicSleep: () => { S.ui.clients = Object.assign(S.ui.clients || {}, { tier: 'VIC', sort: 'last', dir: 'asc', q: '' }); go('clients'); },
+  install: async el => { try { if (el.dataset.state === 'installed' && CAP.desktop.install.open) await CAP.desktop.install.open(); else await CAP.desktop.install.request(); } catch (e) { toast('Installation impossible ici', 'warn'); } }
+};
+
+/* ===================== écran de verrouillage ===================== */
+let fails = 0, lockUntil = 0;
+function showLock(mode, info = '') {
+  $('#app').classList.add('hidden'); $('#lock').classList.remove('hidden'); closeModal(); closeSheet();
+  const where = S.store ? (S.store.kind === 'db' ? 'Vos données sont chiffrées puis enregistrées dans votre espace privé Claude.' : 'Vos données sont chiffrées puis enregistrées dans ce navigateur.') : '';
+  const body = mode === 'loading' ? `<h1>Connexion…</h1><p>Recherche de votre coffre chiffré.</p>`
+    : mode === 'create' ? `<h1>Créer votre coffre</h1><p>Choisissez une phrase secrète. Elle chiffre toutes les données de la boutique sur cet appareil avant tout enregistrement.</p>
+      <form id="lockForm" autocomplete="off"><div class="form"><label class="full">Phrase secrète (12 caractères minimum)<input class="inp" type="password" id="lk1" autocomplete="new-password" autofocus></label><label class="full">Confirmer<input class="inp" type="password" id="lk2" autocomplete="new-password"></label></div>
+      <div class="warn">Notez-la en lieu sûr. Elle ne peut pas être récupérée : sans elle, les données sont perdues.</div><button class="btn pri" style="width:100%" type="submit">Créer le coffre</button></form><p class="hint" style="margin-top:12px">${esc(where)}</p>`
+    : `<h1>Terminal verrouillé</h1><p>Saisissez votre phrase secrète.</p><form id="lockForm" autocomplete="off"><input class="inp" type="password" id="lk1" autocomplete="current-password" autofocus><button class="btn pri" style="width:100%;margin-top:10px" type="submit">Déverrouiller</button></form><p class="hint" style="margin-top:12px">${esc(where)}</p>`;
+  $('#lock').innerHTML = `<div class="lockbox"><div class="wordmark">Tudor Cannes<small>Terminal boutique</small></div><div class="rule"></div>${body}<div class="err" id="lkErr">${esc(info)}</div></div>`;
+  $('#bnav').classList.add('hidden'); $('#fab').classList.add('hidden');
+  const f = $('#lockForm'); if (f) { f.onsubmit = e => { e.preventDefault(); mode === 'create' ? createVault() : unlock(); }; setTimeout(() => { const i = $('#lk1'); if (i) i.focus(); }, 30); }
+}
+async function createVault() {
+  const p1 = $('#lk1').value, p2 = $('#lk2').value, err = $('#lkErr'); const chk = passCheck(p1); if (chk) { err.textContent = chk; return; } if (p1 !== p2) { err.textContent = 'Les deux phrases ne correspondent pas.'; return; }
+  err.textContent = 'Création du coffre…'; S.salt = b64(rand(16)); S.iter = KDF_ITER; S.key = await deriveKey(p1, S.salt, S.iter); S.data = emptyData(); logAct('Coffre créé');
+  await doSave(); if (S.saveErr) { err.textContent = 'Le coffre n\'a pas pu être enregistré : ' + S.saveErr.message; S.key = null; S.data = null; return; }
+  enterApp();
+}
+async function unlock() {
+  const err = $('#lkErr'); const pass = $('#lk1').value; if (!pass) return;
+  if (!S.vault) { err.textContent = 'Coffre introuvable pour le moment. Rechargez la page.'; return; }
+  if (Date.now() < lockUntil) { err.textContent = `Trop d'essais. Patientez ${Math.ceil((lockUntil - Date.now()) / 1000)} s.`; return; }
+  err.textContent = 'Déchiffrement…';
+  try {
+    const v = S.vault; const key = await deriveKey(pass, v.salt, v.iter || KDF_ITER); const data = await open_(key, v.payload, v.comp);
+    S.key = key; S.salt = v.salt; S.iter = v.iter || KDF_ITER; S.data = migrate(data); fails = 0; S.vault = null; logAct('Déverrouillage'); S.ver++; enterApp(); scheduleSave();
+  } catch (e) { fails++; if (fails >= 3) lockUntil = Date.now() + Math.min(300, 2 ** (fails - 2) * 5) * 1000; err.textContent = 'Phrase secrète incorrecte.' + (fails >= 3 ? ` Prochain essai dans ${Math.round((lockUntil - Date.now()) / 1000)} s.` : ''); $('#lk1').select(); }
+}
+function enterApp() { $('#lock').classList.add('hidden'); $('#lock').innerHTML = ''; $('#app').classList.remove('hidden'); $('#bnav').classList.remove('hidden'); $('#fab').classList.remove('hidden'); S.lastAct = Date.now(); const h = location.hash.slice(1); if (VIEWS[h]) S.view = h; render(); setSync('ok', S.store.kind === 'db' ? 'Synchronisé' : 'Enregistré localement'); }
+async function lock(reason) {
+  if (!S.key) return;
+  if (S.dirty || S.saving) { try { await doSave(); } catch (e) { /* signalé */ } }
+  try { S.vault = await S.store.load(); } catch (e) { S.vault = null; }
+  if (!S.vault) { const raw = lsGet(LS_KEY); try { S.vault = raw ? JSON.parse(raw) : null; } catch (e) { S.vault = null; } }
+  S.key = null; S.data = null; IX = null; S.ui = {}; $('#main').innerHTML = ''; $('#ticker').innerHTML = '';
+  showLock('unlock', reason || '');
+}
+
+/* ===================== démarrage ===================== */
+async function boot() {
+  showLock('loading');
+  let db = null, user = null;
+  try { if (window.claude && typeof window.claude.use === 'function') { const to = new Promise(r => setTimeout(() => r(null), 10000)); [db, user, CAP.dl, CAP.desktop] = await Promise.all([Promise.race([claude.use('db'), to]), Promise.race([claude.use('user'), to]), Promise.race([claude.use('downloads'), to]), Promise.race([claude.use('desktop'), to])]); } } catch (e) { db = null; }
+  let id = null; try { if (db && user && user.id) id = await user.id(); } catch (e) { id = null; }
+  S.store = db && id ? makeDbStore(db, id) : LocalStore;
+  let v = null, note = '';
+  try { v = await S.store.load(); }
+  catch (e) { const raw = lsGet(LS_KEY); if (raw) { try { v = JSON.parse(raw); S.store = LocalStore; note = 'Stockage en ligne injoignable : copie locale ouverte. Les modifications restent sur cet appareil.'; } catch (x) { v = null; } } else note = 'Stockage injoignable pour le moment. Rechargez la page plus tard.'; }
+  if (!v && S.store.kind === 'db') { const raw = lsGet(LS_KEY); if (raw) { try { v = JSON.parse(raw); note = 'Coffre retrouvé sur cet appareil : il sera synchronisé dans votre espace privé.'; } catch (x) { v = null; } } }
+  S.vault = v;
+  showLock(v ? 'unlock' : 'create', note);
+}
+function bindGlobal() {
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]'); if (!el) { if (e.target.id === 'modal') ACTIONS.close(); return; }
+    if (el.tagName === 'A') e.preventDefault(); const f = ACTIONS[el.dataset.act]; if (f) { e.stopPropagation(); Promise.resolve(f(el, e)).catch(err => { console.error(err); toast('Erreur : ' + (err && err.message), 'bad'); }); }
+  });
+  let ft = null;
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset.sugg) { const h = document.getElementById(t.dataset.target); if (h) h.value = ''; showSugg(t); return; }
+    if (t.id === 'f_pub' || t.id === 'f_rem') recalcPrice(); if (t.id === 'f_price') t.dataset.touched = '1';
+    if (t.dataset.vf) { S.ui.vform[t.dataset.vf] = t.value; return; }
+    if (t.dataset.f && t.tagName === 'INPUT' && t.type !== 'date') { const u = S.ui[S.view] || (S.ui[S.view] = {}); u[t.dataset.f] = t.value; clearTimeout(ft); ft = setTimeout(render, 180); }
+    if (t.id === 'm_type' || t.id === 'm_lang') updateMsg();
+  });
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.f && (t.tagName === 'SELECT' || t.type === 'date')) { const u = S.ui[S.view] || (S.ui[S.view] = {}); u[t.dataset.f] = t.value; render(); }
+    if (t.dataset.vf) S.ui.vform[t.dataset.vf] = t.value;
+    if (t.dataset.set) setSetting(t.dataset.set, t.value);
+    if (t.dataset.seller !== undefined) { const v = t.value.trim(); if (v) D().settings.sellers[t.dataset.seller] = v; else delete D().settings.sellers[t.dataset.seller]; commit('Nom du vendeur ' + t.dataset.seller + ' modifié'); }
+    if (t.id === 'm_type' || t.id === 'm_lang') updateMsg();
+  });
+  document.addEventListener('focusout', e => { const t = e.target; if (t.dataset && t.dataset.sugg) setTimeout(() => { const m = t.parentElement && t.parentElement.querySelector('.menu'); if (m) m.remove(); }, 150); });
+  document.addEventListener('keydown', e => {
+    S.lastAct = Date.now(); const t = e.target; const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
+    if (t.dataset && t.dataset.sugg && (e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp')) { const m = t.parentElement.querySelector('.menu'); if (!m) return; const items = [...m.children]; let i = items.findIndex(x => x.classList.contains('act')); if (e.key === 'Enter') { e.preventDefault(); if (items[i]) pickSugg(t, items[i].dataset.v); return; } e.preventDefault(); items.forEach(x => x.classList.remove('act')); i = clamp(i + (e.key === 'ArrowDown' ? 1 : -1), 0, items.length - 1); items[i].classList.add('act'); items[i].scrollIntoView({ block: 'nearest' }); return; }
+    if (e.key === 'Escape' && $('#sheet').classList.contains('open')) { closeSheet(); return; }
+    if (e.key === 'Escape' && isModal()) { ACTIONS.close(); return; }
+    if (!S.data || typing || isModal() || e.metaKey || e.ctrlKey || e.altKey) return;
+    const n = NAV.find(x => x[2] === e.key); if (n) { e.preventDefault(); go(n[0]); return; }
+    const k = e.key.toLowerCase();
+    if (k === '/') { e.preventDefault(); const s = $('#main [data-f=q]'); if (s) s.focus(); else { go('clients'); setTimeout(() => { const q = $('#main [data-f=q]'); if (q) q.focus(); }, 20); } }
+    else if (k === 'n') { e.preventDefault(); saleForm(null); } else if (k === 'c') { e.preventDefault(); clientForm(null); } else if (k === 'p') { e.preventDefault(); ACTIONS.newVisit(); } else if (k === 'l') { e.preventDefault(); lock(); }
+  });
+  for (const ev of ['pointerdown', 'wheel', 'touchstart']) document.addEventListener(ev, () => { S.lastAct = Date.now(); }, { passive: true });
+  setInterval(() => { if (S.key && S.data && Date.now() - (S.lastAct || 0) > D().settings.lockMin * 60000) lock('Verrouillé automatiquement après inactivité.'); }, 15000);
+  const tick = () => { const c = $('#clock'); if (c) { const d = new Date(); c.textContent = `${fmtD(todayStr(d))} ${nowTime(d)}`; } }; tick();
+  setInterval(() => { const c = $('#clock'); if (c) { const d = new Date(); c.textContent = `${fmtD(todayStr(d))} ${nowTime(d)}`; } }, 1000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && S.dirty && !S.saving) doSave(); });
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (S.data && VIEWS[h] && h !== S.view) go(h); });
+  $('#nav').innerHTML = NAV.map(([v, l, k, b]) => `<button data-act="go" data-v="${v}">${icon(v, 19)}${esc(l)}${b ? `<span class="badge hidden" data-badge="${b}">0</span>` : ''}<kbd>${k}</kbd></button>${v === 'tasks' ? '<div class="navsep"></div>' : ''}`).join('');
+  $('#bnav').innerHTML = BNAV.map(([v, l, b]) => `<button data-act="${v === 'more' ? 'more' : 'go'}" data-v="${v}">${icon(v, 22)}${esc(l)}${b ? `<span class="badge hidden" data-badge="${b}">0</span>` : ''}</button>`).join('');
+  $('#fab').innerHTML = icon('plus', 26); $('#lockTop').innerHTML = icon('lock', 18);
+}
+function setSetting(path, v) {
+  const st = D().settings; const n = num(v); const ym = todayStr().slice(0, 7);
+  if (path === 'boutique') st.boutique = String(v).trim() || 'Tudor Cannes';
+  else if (path === 'lockMin') st.lockMin = clamp(Math.round(n) || 10, 1, 240);
+  else if (path === 'stockAge') st.stockAge = clamp(Math.round(n) || 180, 30, 2000);
+  else if (path.startsWith('goalm.')) { const k = path.slice(6); const g = st.goals[ym] || {}; if (v === '' || !n) delete g[k]; else g[k] = n; if (Object.keys(g).length) st.goals[ym] = Object.assign({}, st.goal, g, { [k]: n || st.goal[k] }); else delete st.goals[ym]; }
+  else { const [a, b] = path.split('.'); if (st[a] && b) st[a][b] = Math.max(0, n); }
+  commit('Réglage modifié : ' + path); toast('Réglage enregistré');
+}
+function updateMsg() { const m = S.modalCtx && S.modalCtx.msg; if (!m) return; const c = Object.assign({}, D().clients[m.clientId], { lang: $('#m_lang').value }); const txt = fillTpl($('#m_type').value, c, m.model, m.seller); $('#m_text').value = txt; const wa = waLink(c.phone, txt); $('#m_wa').innerHTML = wa ? `<a class="btn" href="${esc(wa)}" target="_blank" rel="noopener noreferrer">Ouvrir dans WhatsApp</a>` : ''; }
+
+bindGlobal();
+boot().catch(e => { console.error(e); showLock('unlock', 'Erreur au démarrage : ' + (e && e.message)); });
+
+})();
+</script>
+</body>
+</html>
