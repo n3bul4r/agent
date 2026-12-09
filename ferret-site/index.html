@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferret Joaillier</title>
+<meta name="claude:search" content="Homepage design proposal for a French Riviera fine jewellery and Swiss watch retailer with boutiques in Nice, Cannes and Monaco. Deep green marble storefront look with gold detailing, a live watch showing Riviera time, the brands represented, workshops, boutiques and an appointment form. Luxury jeweller website, bilingual French and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed: a Riviera maison that speaks softly; few hues, fine gold lines, a lot of air
+   IDEA   the Ferret storefront itself: "vert Guatemala" marble facades, a central arched vitrine, brass detailing
+   PICTURE a generated Verde Guatemala marble field with a velvet arch holding a gold dress watch that keeps live Riviera time
+   COLOUR marble green #0f2e27 dominant, ivory #f7f4ee support, champagne gold #c9a86a accent; night = ivory sections turn to deep green-black
+   TYPE   Bodoni Moda (the jeweller's engraved Didone) + Jost light (quiet geometric text)
+   LAYOUT laptop: facade triptych (title | arch | Riviera time + boutiques); phone: title, arch, boutiques */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ee,#0c1613);--paper:light-dark(#fffdf9,#112019);--ink:light-dark(#15221d,#ece6d9);--mute:light-dark(#56645d,#a5aea8);
+--line:light-dark(#dcd4c4,#25352e);--gold:light-dark(#84632a,#d3b57c);
+--g0:#0a211b;--g1:#0f2e27;--g2:#17423a;--on:#efe8d8;--onm:#b9c4bc;--gl:#d6b97f;
+--serif:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;--sans:Jost,"Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.015em;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4vw,50px)}
+h3{font-size:clamp(24px,2.4vw,30px)}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.kick{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--gold);margin-bottom:14px}
+.green{background-color:var(--g1);color:var(--on)}
+.green .kick,.marble .kick{color:var(--gl)}
+.marble{color:var(--on);background-color:var(--g1);background-image:linear-gradient(180deg,rgba(6,22,18,.45),rgba(6,22,18,.2) 45%,rgba(6,22,18,.6)),var(--mb,none);background-size:cover;background-position:center}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 26px;border:1px solid currentColor;font:400 15px/1 var(--sans);letter-spacing:.04em;text-decoration:none;cursor:pointer;background:none;color:inherit;transition:background .3s,color .3s,border-color .3s}
+.btn.solid{background:var(--gl);border-color:var(--gl);color:var(--g0)}
+.btn.solid:hover{background:#e6cf9f;border-color:#e6cf9f}
+.btn:not(.solid):hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.arrow{width:22px;height:8px;flex:none}
+:focus-visible{outline:2px solid var(--gl);outline-offset:3px}
+.link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);padding-bottom:4px;font-weight:400;font-size:15px;letter-spacing:.03em}
+.link:hover{border-color:currentColor}
+
+/* header */
+header{position:sticky;top:0;z-index:20;color:var(--on);background:rgba(10,33,27,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(214,185,127,.22)}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;max-width:1340px;margin:auto;padding:12px max(4vw,16px)}
+.hd nav{display:flex;flex-wrap:wrap;gap:4px 26px;font-size:15px;letter-spacing:.03em}
+.hd nav a{text-decoration:none;opacity:.86;padding:8px 0}
+.hd nav a:hover{opacity:1;color:var(--gl)}
+.logo{text-align:center;text-decoration:none;line-height:1}
+.logo b{display:block;font:400 30px/1 var(--serif);letter-spacing:.32em;margin-right:-.32em}
+.logo i{display:block;font:italic 400 13px/1 var(--serif);color:var(--gl);margin-top:6px;letter-spacing:.04em}
+.hr{display:flex;justify-content:flex-end;align-items:center;gap:18px}
+.lang{display:flex;border:1px solid rgba(239,232,216,.3)}
+.lang button{background:none;border:0;color:var(--on);font:400 13px var(--sans);min-width:44px;min-height:38px;cursor:pointer;opacity:.6}
+.lang button[aria-pressed=true]{opacity:1;background:rgba(214,185,127,.18);color:var(--gl)}
+.hr .btn{min-height:40px;padding:0 18px;font-size:14px}
+.burger{display:none;background:none;border:0;color:var(--on);width:44px;height:44px;cursor:pointer}
+.mnav{display:none}
+
+/* hero */
+.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:clamp(40px,5vw,72px)}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) clamp(280px,30vw,410px) minmax(0,1fr);grid-template-areas:"t a s";gap:clamp(24px,4vw,64px);align-items:end}
+.ht{grid-area:t;padding-bottom:12px}
+.ht h1{font-size:clamp(36px,3.7vw,54px);margin-bottom:22px}
+.ht p{color:var(--onm);max-width:34ch;margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.arch{grid-area:a;position:relative;aspect-ratio:41/58;border-radius:999px 999px 2px 2px;background:radial-gradient(120% 80% at 50% 38%,#24584a 0%,#123a30 45%,#07190f 100%);box-shadow:inset 0 0 0 1px rgba(214,185,127,.55),inset 0 0 0 9px rgba(10,33,27,.55),inset 0 0 0 10px rgba(214,185,127,.35),0 40px 80px -30px rgba(0,0,0,.7);overflow:hidden}
+.arch svg{position:absolute;inset:8% 6% 4%;width:88%;height:88%}
+.arch::after{content:"";position:absolute;left:10%;right:10%;bottom:0;height:7%;background:linear-gradient(#c9a86a,#7d602c);border-radius:2px 2px 0 0;opacity:.9}
+.hs{grid-area:s;padding-bottom:12px}
+.clock{border-top:1px solid rgba(214,185,127,.4);padding-top:16px;margin-bottom:30px}
+.clock small{font:italic 400 16px var(--serif);color:var(--gl)}
+.clock div{font:400 clamp(40px,4vw,54px)/1.1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hs ul{list-style:none;margin:0;padding:0;border-top:1px solid rgba(239,232,216,.18)}
+.hs li a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid rgba(239,232,216,.18);text-decoration:none}
+.hs li a:hover{color:var(--gl)}
+.hs li span{font-family:var(--serif);font-size:21px}
+.hs li em{font-style:normal;font-size:14px;color:var(--onm)}
+
+/* brand ribbon */
+.ribbon{background:var(--g0);color:var(--on);border-block:1px solid rgba(214,185,127,.25);padding:18px max(5vw,16px)}
+.ribbon div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px;font:400 clamp(17px,1.6vw,21px)/1.3 var(--serif)}
+.ribbon span{display:inline-flex;align-items:center}
+.ribbon span+span::before{content:"";display:inline-block;width:6px;height:6px;background:var(--gl);transform:rotate(45deg);margin-right:30px;opacity:.8}
+
+/* maison */
+.mg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.lead{font:400 clamp(24px,2.6vw,34px)/1.35 var(--serif);letter-spacing:-.01em;margin-top:6px}
+.lead em{color:var(--gold)}
+.mtx p+p{margin-top:18px}
+.mtx{color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.facts div{padding:26px 24px 0 0}
+.facts div+div{padding-left:24px;border-left:1px solid var(--line)}
+.facts b{display:block;font:400 clamp(34px,3.6vw,48px)/1 var(--serif);color:var(--gold);margin-bottom:10px}
+.facts span{font-size:15px;color:var(--mute)}
+
+/* univers */
+.ug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:44px}
+.uc{display:flex;flex-direction:column;background:var(--g1);color:var(--on);text-decoration:none;overflow:hidden;border:1px solid rgba(214,185,127,.2)}
+.uc .pic{position:relative;aspect-ratio:16/10;background:radial-gradient(70% 90% at 50% 45%,#215244,#0b241d);overflow:hidden}
+.uc .pic svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.uc:hover .pic svg{transform:scale(1.04)}
+.uc .tx{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;gap:14px;flex:1}
+.uc p{color:var(--onm);max-width:46ch}
+.uc .names{font:italic 400 17px/1.5 var(--serif);color:var(--gl)}
+.uc .link{margin-top:auto;align-self:flex-start}
+
+/* maisons index */
+.ih{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.tabs{display:flex;border:1px solid var(--line)}
+.tabs button{background:none;border:0;color:var(--mute);font:400 15px var(--sans);padding:0 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.idx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,3vw,48px);margin-top:40px;border-top:1px solid var(--line)}
+.idx a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.idx a b{font:400 clamp(20px,1.8vw,24px)/1.2 var(--serif)}
+.idx a small{font-size:13px;color:var(--mute);white-space:nowrap}
+.idx a:hover b{color:var(--gold)}
+.idx a[hidden]{display:none}
+
+/* certified pre-owned */
+.cpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.cpo p{color:var(--onm);margin:18px 0 28px;max-width:48ch}
+.cpo ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.cpo li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px solid rgba(239,232,216,.18)}
+.cpo li:last-child{border-bottom:1px solid rgba(239,232,216,.18)}
+.cpo li b{font:400 30px/1 var(--serif);color:var(--gl)}
+.cpo li strong{display:block;font-weight:400;font-size:17px;color:var(--on)}
+.cpo li span{font-size:15px;color:var(--onm)}
+
+/* ateliers */
+.ag{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.gears{aspect-ratio:1;background:var(--g1);position:relative;border:1px solid rgba(132,99,42,.3)}
+.gears svg{position:absolute;inset:0;width:100%;height:100%}
+.ag>div:last-child>p{color:var(--mute);margin:18px 0 8px;max-width:52ch}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.svc h3{font-size:24px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.svc ul{list-style:none;margin:0;padding:0;font-size:16px;color:var(--mute)}
+.svc li{padding:6px 0 6px 20px;position:relative}
+.svc li::before{content:"";position:absolute;left:2px;top:15px;width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+
+/* boutiques */
+.bq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:44px}
+.shop{background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column}
+.fac{position:relative;aspect-ratio:5/4;background-color:var(--g1);background-image:linear-gradient(rgba(8,28,23,.15),rgba(8,28,23,.35)),var(--mb,none);background-size:cover;display:flex;justify-content:center;align-items:flex-end;padding-top:12%;overflow:hidden}
+.fac::before{content:attr(data-n);position:absolute;top:7%;left:0;right:0;text-align:center;font:400 clamp(13px,1.1vw,15px)/1 var(--serif);letter-spacing:.34em;color:#e6d3a6}
+.fac .win{width:44%;height:78%;border-radius:999px 999px 0 0;background:radial-gradient(90% 70% at 50% 40%,#f6e7c4 0%,#c8a96a 18%,#2a5a4c 42%,#0b241d 100%);box-shadow:0 0 0 1px #c9a86a,0 0 0 7px rgba(10,33,27,.6),0 0 0 8px rgba(201,168,106,.6)}
+.fac .win.s{width:32%;height:70%}
+.shop .tx{padding:24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.shop h3{font-size:26px}
+.shop address{font-style:normal;color:var(--mute);font-size:16px}
+.shop .tx .link{margin-top:14px;align-self:flex-start}
+.bq2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(16px,2vw,28px)}
+.bq2 .shop{flex-direction:row}
+.bq2 .fac{aspect-ratio:auto;width:38%;min-height:190px}
+
+/* services */
+.sv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line)}
+.sv div{padding:30px 22px;display:flex;flex-direction:column;gap:12px}
+.sv div+div{border-left:1px solid var(--line)}
+.sv svg{width:34px;height:34px;color:var(--gold)}
+.sv b{font:400 19px/1.25 var(--serif)}
+.sv span{font-size:15px;color:var(--mute)}
+
+/* appointment */
+.rg{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:start}
+.rg>div>p{color:var(--onm);margin:18px 0 32px;max-width:42ch}
+.contact{display:grid;gap:0;border-top:1px solid rgba(239,232,216,.18)}
+.contact div{padding:16px 0;border-bottom:1px solid rgba(239,232,216,.18)}
+.contact small{display:block;font:italic 400 16px var(--serif);color:var(--gl)}
+.contact a,.contact span{font-size:19px;text-decoration:none}
+form{background:var(--bg);color:var(--ink);padding:clamp(24px,3.5vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 22px;border:1px solid rgba(214,185,127,.4)}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px;letter-spacing:.02em}
+input,select,textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:0;padding:12px 14px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);font-size:15px;color:var(--ink);background:var(--paper)}
+.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+form .btn{background:var(--g1);color:var(--on);border-color:var(--g1);justify-self:start}
+form .btn:hover{background:var(--g2)}
+.note{font-size:13px;color:var(--mute);align-self:center}
+.done{grid-column:1/-1;border:1px solid var(--gold);padding:22px;display:none}
+.done.on{display:block}
+.done b{font:400 24px var(--serif);display:block;margin-bottom:6px}
+.err{color:#b3261e;font-size:13px;margin-top:4px;min-height:0}
+
+/* footer */
+footer{background:var(--g0);color:var(--on)}
+.fg{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.fg h4{font:italic 400 18px var(--serif);color:var(--gl);margin:0 0 14px}
+.fg ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.fg ul a{text-decoration:none;opacity:.82}
+.fg ul a:hover{opacity:1;color:var(--gl)}
+.fg .logo{text-align:left;display:inline-block;margin-bottom:22px}
+.fg .logo b{margin-right:0}
+.fg .logo i{margin-top:8px}
+.fg p{color:var(--onm);font-size:15px;max-width:40ch}
+.nl{display:flex;margin-top:22px;border:1px solid rgba(239,232,216,.3)}
+.nl input{background:transparent;border:0;color:var(--on);flex:1}
+.nl input::placeholder{color:var(--onm)}
+.nl button{background:var(--gl);color:var(--g0);border:0;font:400 14px var(--sans);padding:0 18px;cursor:pointer;min-height:48px}
+.nlok{font-size:14px;color:var(--gl);margin-top:10px;min-height:1.4em}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px;border-top:1px solid rgba(239,232,216,.16);margin-top:56px;padding-top:24px;font-size:13px;color:var(--onm)}
+.legal a{text-decoration:none}
+
+@media(max-width:1080px){
+.hd nav{display:none}.burger{display:inline-grid;place-items:center}.hd{grid-template-columns:auto minmax(0,1fr) auto}.logo{grid-column:2}
+.hd .burger{grid-column:1;grid-row:1}.hr .btn{display:none}
+.mnav{display:none;flex-direction:column;padding:8px max(4vw,16px) 22px;border-top:1px solid rgba(214,185,127,.2)}
+.mnav.open{display:flex}.mnav a{padding:12px 0;text-decoration:none;font:400 22px var(--serif);border-bottom:1px solid rgba(239,232,216,.12)}
+.sv{grid-template-columns:repeat(3,minmax(0,1fr))}.sv div:nth-child(4){border-left:0}.sv div:nth-child(n+4){border-top:1px solid var(--line)}
+.idx{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+.hg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t t" "a s";align-items:end}
+.ht p{max-width:52ch}
+.mg,.cpo,.ag,.rg{grid-template-columns:minmax(0,1fr)}
+.gears{max-width:520px;aspect-ratio:4/3}
+.fg{grid-template-columns:repeat(3,minmax(0,1fr))}.fg>div:first-child{grid-column:1/-1}
+}
+@media(max-width:720px){
+.ug,.bq,.bq2{grid-template-columns:minmax(0,1fr)}
+.bq .fac{aspect-ratio:16/9}
+}
+@media(max-width:600px){
+body{font-size:16px}
+.logo b{font-size:24px}.logo i{font-size:12px}.hr{gap:8px}
+.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "a" "s"}
+.ribbon div{gap:6px 22px}.ribbon span+span::before{display:none}
+.arch{width:min(78vw,340px);justify-self:center}
+.facts{grid-template-columns:minmax(0,1fr)}.facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.facts div{padding:20px 0}
+.idx{grid-template-columns:minmax(0,1fr)}
+.svc{grid-template-columns:minmax(0,1fr)}
+.sv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sv div{padding:22px 14px}.sv div:nth-child(n){border-left:0;border-top:1px solid var(--line)}.sv div:nth-child(even){border-left:1px solid var(--line)}.sv div:first-child,.sv div:nth-child(2){border-top:0}.sv div:last-child{grid-column:1/-1;border-left:0}
+.bq2 .shop{flex-direction:column}.bq2 .fac{width:100%;min-height:0;aspect-ratio:16/9}
+form{grid-template-columns:minmax(0,1fr)}
+.fg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.uc .pic svg{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <nav aria-label="Principale">
+      <a href="#univers" data-i="n1">Montres</a>
+      <a href="#univers" data-i="n2">Joaillerie</a>
+      <a href="#maisons" data-i="n3">Maisons</a>
+      <a href="#ateliers" data-i="n4">Ateliers</a>
+      <a href="#boutiques" data-i="n5">Boutiques</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><svg width="26" height="14" viewBox="0 0 26 14"><path d="M0 1h26M0 7h26M0 13h26" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    <a class="logo" href="#top" aria-label="Ferret Joaillier, accueil"><b>FERRET</b><i>Joaillier depuis plus de 50 ans</i></a>
+    <div class="hr">
+      <div class="lang" role="group" aria-label="Langue"><button id="l-fr" aria-pressed="true">FR</button><button id="l-en" aria-pressed="false">EN</button></div>
+      <a class="btn" href="#rdv" data-i="rdv">Rendez-vous</a>
+    </div>
+  </div>
+  <nav class="mnav" id="mnav" aria-label="Menu mobile">
+    <a href="#univers" data-i="n1">Montres</a><a href="#univers" data-i="n2">Joaillerie</a><a href="#maisons" data-i="n3">Maisons</a><a href="#ateliers" data-i="n4">Ateliers</a><a href="#boutiques" data-i="n5">Boutiques</a><a href="#rdv" data-i="rdv">Rendez-vous</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="band marble hero" aria-label="Ferret Joaillier">
+  <div class="wrap hg">
+    <div class="ht">
+      <div class="kick" data-i="h0">Nice, Cannes, Monaco</div>
+      <h1 data-i="h1">La haute joaillerie et les grands horlogers suisses, sur la Côte d’Azur.</h1>
+      <p data-i="h2">Depuis plus d’un demi-siècle, la Maison Ferret offre aux plus grandes maisons la vitrine qu’elles méritent, et à chacun de ses clients un moment hors du temps.</p>
+      <div class="ctas">
+        <a class="btn solid" href="#univers"><span data-i="c1">Découvrir les collections</span><svg class="arrow" viewBox="0 0 22 8"><path d="M0 4h21M17 .5 21 4l-4 3.5" fill="none" stroke="currentColor"/></svg></a>
+        <a class="btn" href="#rdv" data-i="c2">Prendre rendez-vous</a>
+      </div>
+    </div>
+
+    <div class="arch" aria-hidden="true">
+      <svg viewBox="0 0 400 560" id="watch">
+        <defs>
+          <linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6bd"/><stop offset=".45" stop-color="#c9a464"/><stop offset="1" stop-color="#6e5224"/></linearGradient>
+          <linearGradient id="au2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e0b0"/><stop offset=".5" stop-color="#b48d4c"/><stop offset="1" stop-color="#5e451c"/></linearGradient>
+          <radialGradient id="dial" cx=".42" cy=".36" r=".75"><stop offset="0" stop-color="#fbf8f1"/><stop offset=".7" stop-color="#eee6d4"/><stop offset="1" stop-color="#d9cdb2"/></radialGradient>
+          <linearGradient id="strap" x1="0" x2="1"><stop offset="0" stop-color="#0c1a15"/><stop offset=".5" stop-color="#1d3129"/><stop offset="1" stop-color="#09140f"/></linearGradient>
+          <radialGradient id="sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="214" cy="300" rx="170" ry="170" fill="url(#sh)"/>
+        <path d="M150 -10h100l-6 150h-88z" fill="url(#strap)"/>
+        <path d="M156 560h88l-4-152h-80z" fill="url(#strap)"/>
+        <g id="scales" stroke="#2c443a" stroke-width="1" opacity=".7"></g>
+        <path d="M140 150c6-28 20-38 30-38h60c10 0 24 10 30 38z" fill="url(#au2)"/>
+        <path d="M140 410c6 28 20 38 30 38h60c10 0 24-10 30-38z" fill="url(#au2)"/>
+        <rect x="318" y="268" width="22" height="24" rx="3" fill="url(#au)"/>
+        <rect x="336" y="272" width="6" height="16" rx="2" fill="#7a5c28"/>
+        <circle cx="200" cy="280" r="132" fill="url(#au)"/>
+        <circle cx="200" cy="280" r="132" fill="none" stroke="#fff3d2" stroke-opacity=".5" stroke-width="1.5"/>
+        <circle cx="200" cy="280" r="118" fill="url(#au2)"/>
+        <circle cx="200" cy="280" r="110" fill="url(#dial)"/>
+        <g id="guil" fill="none" stroke="#b8a77f" stroke-opacity=".22" stroke-width=".8"></g>
+        <g id="ticks"></g>
+        <text x="200" y="232" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-size="13" letter-spacing="4.5" fill="#2a3a33">FERRET</text>
+        <text x="200" y="246" text-anchor="middle" font-family="Bodoni Moda, Didot, serif" font-style="italic" font-size="8.5" fill="#6d6250">Côte d’Azur</text>
+        <circle cx="200" cy="330" r="22" fill="none" stroke="#a99673" stroke-opacity=".6" stroke-width=".8"/>
+        <g id="sub"></g>
+        <g id="sec2"><path d="M200 333v-20" stroke="#2a3a33" stroke-width="1.2"/></g>
+        <g id="hh"><path d="M200 280 194 270 200 218 206 270z" fill="url(#au)" stroke="#6e5224" stroke-width=".6"/><path d="M200 280v-60" stroke="#fff4d6" stroke-width=".6" opacity=".7"/></g>
+        <g id="mh"><path d="M200 280 195 268 200 186 205 268z" fill="url(#au)" stroke="#6e5224" stroke-width=".6"/><path d="M200 280v-92" stroke="#fff4d6" stroke-width=".6" opacity=".7"/></g>
+        <circle cx="200" cy="280" r="5.5" fill="url(#au)" stroke="#6e5224" stroke-width=".6"/>
+        <path d="M80 220a130 130 0 0 1 90-62" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="hs">
+      <div class="clock" aria-live="off"><small data-i="t0">Heure de la Riviera</small><div id="dt">--:--</div></div>
+      <ul>
+        <li><a href="#boutiques"><span>Nice</span><em data-i="b1">Avenue de Verdun</em></a></li>
+        <li><a href="#boutiques"><span>Cannes</span><em data-i="b2">La Croisette</em></a></li>
+        <li><a href="#boutiques"><span>Monaco</span><em data-i="b3">Avenue de la Costa</em></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon" aria-label="Maisons représentées"><div><span>Rolex</span><span>Tudor</span><span>Panerai</span><span>Buccellati</span><span>Chaumet</span><span>Messika</span><span>FRED</span><span>Tasaki</span><span>Repossi</span></div></div>
+
+<section class="band" id="maison">
+  <div class="wrap">
+    <div class="mg">
+      <div>
+        <div class="kick" data-i="m0">La Maison Ferret</div>
+        <p class="lead" data-i="m1">Des devantures habillées de marbre <em>vert Guatemala</em>, un accueil feutré, et derrière chaque vitrine, des maîtres joailliers et horlogers au service des pièces qui comptent.</p>
+      </div>
+      <div class="mtx">
+        <p data-i="m2">Ambassadrice sur la Côte d’Azur des maisons les plus prestigieuses, la Maison Ferret perpétue depuis plus de cinquante ans la culture de l’excellence, dans le plus pur respect de la tradition.</p>
+        <p data-i="m3">Un cercle de clients venus du monde entier a fait sa renommée. Nous vous recevons à Nice, à Cannes et à Monaco, comme en ligne, avec la même exigence.</p>
+        <p style="margin-top:26px"><a class="link" href="#ateliers"><span data-i="m4">Notre histoire et nos ateliers</span><svg class="arrow" viewBox="0 0 22 8"><path d="M0 4h21M17 .5 21 4l-4 3.5" fill="none" stroke="currentColor"/></svg></a></p>
+      </div>
+    </div>
+    <div class="facts">
+      <div><b data-i="f0">50 ans</b><span data-i="f1">et davantage au service de la haute joaillerie et de l’horlogerie</span></div>
+      <div><b>5</b><span data-i="f2">boutiques à Nice, Cannes et Monaco, dont Tudor et Buccellati</span></div>
+      <div><b>20</b><span data-i="f3">maisons de joaillerie et d’horlogerie représentées</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band green" id="univers" style="background:var(--g0)">
+  <div class="wrap">
+    <div class="kick" data-i="u0">Deux univers</div>
+    <h2 data-i="u1">Le temps et la lumière</h2>
+    <div class="ug">
+      <a class="uc" href="#maisons" data-f="w">
+        <div class="pic"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mv" /></svg></div>
+        <div class="tx">
+          <h3 data-i="u2">Horlogerie</h3>
+          <p data-i="u3">Les grands maîtres horlogers suisses, des icônes de plongée aux montres habillées, conseillés par des horlogers agréés par les marques.</p>
+          <div class="names">Rolex, Tudor, Panerai, Bell &amp; Ross, Baume &amp; Mercier, Boucheron</div>
+          <span class="link"><span data-i="u4">Voir les montres</span><svg class="arrow" viewBox="0 0 22 8"><path d="M0 4h21M17 .5 21 4l-4 3.5" fill="none" stroke="currentColor"/></svg></span>
+        </div>
+      </a>
+      <a class="uc" href="#maisons" data-f="j">
+        <div class="pic"><svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="ring"></svg></div>
+        <div class="tx">
+          <h3 data-i="u5">Joaillerie</h3>
+          <p data-i="u6">Haute joaillerie internationale et créateurs contemporains, du solitaire de fiançailles au talisman du quotidien.</p>
+          <div class="names">Buccellati, Chaumet, Messika, FRED, Tasaki, Repossi, Mellerio, dinh van</div>
+          <span class="link"><span data-i="u7">Voir les bijoux</span><svg class="arrow" viewBox="0 0 22 8"><path d="M0 4h21M17 .5 21 4l-4 3.5" fill="none" stroke="currentColor"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="maisons">
+  <div class="wrap">
+    <div class="ih">
+      <div><div class="kick" data-i="i0">Nos maisons</div><h2 data-i="i1">Les noms qui nous ont choisis</h2></div>
+      <div class="tabs" role="group" aria-label="Filtrer">
+        <button aria-pressed="true" data-t="all" data-i="i2">Toutes</button>
+        <button aria-pressed="false" data-t="w" data-i="n1">Montres</button>
+        <button aria-pressed="false" data-t="j" data-i="n2">Joaillerie</button>
+      </div>
+    </div>
+    <div class="idx" id="idx"></div>
+  </div>
+</section>
+
+<section class="band marble" id="cpo">
+  <div class="wrap cpo">
+    <div>
+      <div class="kick" data-i="p0">Certified Pre-Owned</div>
+      <h2 data-i="p1">Une seconde vie, la même exigence</h2>
+      <p data-i="p2">Chez Ferret, des montres Rolex d’occasion sélectionnées, contrôlées par nos horlogers et certifiées par la marque, accompagnées d’une garantie internationale de deux ans.</p>
+      <a class="btn solid" href="#rdv"><span data-i="p3">Être conseillé</span><svg class="arrow" viewBox="0 0 22 8"><path d="M0 4h21M17 .5 21 4l-4 3.5" fill="none" stroke="currentColor"/></svg></a>
+    </div>
+    <ul>
+      <li><b>i</b><div><strong data-i="p4">Sélection</strong><span data-i="p5">Chaque pièce est choisie pour son état, son histoire et sa désirabilité.</span></div></li>
+      <li><b>ii</b><div><strong data-i="p6">Contrôle</strong><span data-i="p7">Révision et vérification d’authenticité selon les standards de la marque.</span></div></li>
+      <li><b>iii</b><div><strong data-i="p8">Garantie</strong><span data-i="p9">Deux ans de garantie internationale et un certificat qui suit la montre.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="ateliers">
+  <div class="wrap ag">
+    <div class="gears"><svg id="gears" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg></div>
+    <div>
+      <div class="kick" data-i="a0">Nos ateliers</div>
+      <h2 data-i="a1">Les mains qui préservent vos pièces du passage du temps</h2>
+      <p data-i="a2">Nos maîtres horlogers, agréés par les plus grandes marques, et nos maîtres joailliers travaillent sur place, avec des équipements de pointe.</p>
+      <div class="svc">
+        <div><h3 data-i="a3">Horlogerie</h3><ul>
+          <li data-i="a4">Révision complète et entretien</li><li data-i="a5">Contrôle d’étanchéité</li><li data-i="a6">Polissage du boîtier et du bracelet</li><li data-i="a7">Restauration de pièces anciennes</li></ul></div>
+        <div><h3 data-i="a8">Joaillerie</h3><ul>
+          <li data-i="a9">Création sur mesure, pierres choisies par nos gemmologues</li><li data-i="a10">Seconde vie des bijoux de famille</li><li data-i="a11">Mise à taille, rhodiage, polissage</li><li data-i="a12">Contrôle des griffes et des sertis</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="boutiques" style="background:var(--paper)">
+  <div class="wrap">
+    <div class="kick" data-i="s0">Nos boutiques</div>
+    <h2 data-i="s1">Cinq adresses entre Nice et Monaco</h2>
+    <div class="bq" id="bq"></div>
+    <div class="bq2" id="bq2"></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Services">
+  <div class="wrap sv">
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 20v-4a11 11 0 0 1 22 0v4"/><rect x="4" y="19" width="5" height="9"/><rect x="25" y="19" width="5" height="9"/><path d="M28 28c0 3-4 4-9 4"/></svg><b data-i="v1">Service client</b><span data-i="v2">Par téléphone, e-mail ou WhatsApp</span></div>
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1"><rect x="3" y="8" width="28" height="19" rx="1"/><path d="M3 13h28M7 22h8"/></svg><b data-i="v3">Paiement en plusieurs fois</b><span data-i="v4">Des facilités adaptées à chaque acquisition</span></div>
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1"><path d="M17 3 5 8v8c0 8 5 13 12 15 7-2 12-7 12-15V8z"/><path d="m12 17 4 4 7-8"/></svg><b data-i="v5">Livraison sécurisée offerte</b><span data-i="v6">Soignée, assurée et sans frais</span></div>
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1"><rect x="5" y="13" width="24" height="17"/><path d="M3 9h28v4H3zM17 9v21M17 9c-3-6-9-6-9-2s9 2 9 2c3-6 9-6 9-2s-9 2-9 2"/></svg><b data-i="v7">Emballage cadeau</b><span data-i="v8">L’écrin Ferret pour chaque pièce</span></div>
+    <div><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1"><path d="M28 17A11 11 0 1 1 24.8 9.2"/><path d="M28 5v6h-6"/></svg><b data-i="v9">Satisfait ou remboursé</b><span data-i="v10">Pour vos achats en ligne</span></div>
+  </div>
+</section>
+
+<section class="band marble" id="rdv">
+  <div class="wrap rg">
+    <div>
+      <div class="kick" data-i="r0">Rendez-vous privé</div>
+      <h2 data-i="r1">Un moment hors du temps, à votre convenance</h2>
+      <p data-i="r2">En boutique ou en salon privé, nos conseillers vous présentent les pièces de votre choix, y compris les créations disponibles sur demande.</p>
+      <div class="contact">
+        <div><small data-i="r3">Service client</small><a href="tel:+33493870018">04 93 87 00 18</a></div>
+        <div><small data-i="r4">Également</small><span data-i="r5">WhatsApp et Messenger</span></div>
+      </div>
+    </div>
+    <form id="form" novalidate>
+      <div><label for="f-name" data-i="fo1">Nom et prénom</label><input id="f-name" name="name" autocomplete="name" required></div>
+      <div><label for="f-mail" data-i="fo2">E-mail ou téléphone</label><input id="f-mail" name="contact" autocomplete="email" required></div>
+      <div class="full"><label data-i="fo3">Votre intérêt</label>
+        <div class="chips">
+          <label><input type="radio" name="topic" id="tp-w" value="Horlogerie" checked><span data-i="n1">Montres</span></label>
+          <label><input type="radio" name="topic" id="tp-j" value="Joaillerie"><span data-i="n2">Joaillerie</span></label>
+          <label><input type="radio" name="topic" id="tp-c" value="Certified Pre-Owned"><span>Certified Pre-Owned</span></label>
+          <label><input type="radio" name="topic" id="tp-a" value="Atelier"><span data-i="fo4">Atelier et entretien</span></label>
+        </div></div>
+      <div><label for="f-shop" data-i="fo5">Boutique</label><select id="f-shop" name="shop"><option>Ferret Nice</option><option selected>Ferret Cannes</option><option>Ferret Monaco</option><option>Boutique Tudor Cannes</option><option>Boutique Buccellati Cannes</option></select></div>
+      <div><label for="f-date" data-i="fo6">Date souhaitée</label><input id="f-date" name="date" type="date"></div>
+      <div class="full"><label for="f-msg" data-i="fo7">Message (facultatif)</label><textarea id="f-msg" name="msg" data-ip="fo8" placeholder="Une référence, une occasion, une pièce à restaurer…"></textarea></div>
+      <div class="err full" id="ferr" role="alert"></div>
+      <button class="btn" type="submit"><span data-i="fo9">Demander un rendez-vous</span><svg class="arrow" viewBox="0 0 22 8"><path d="M0 4h21M17 .5 21 4l-4 3.5" fill="none" stroke="currentColor"/></svg></button>
+      <div class="note" data-i="fo10">Un conseiller vous recontacte pour confirmer le créneau.</div>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a class="logo" href="#top"><b>FERRET</b><i>Joaillier</i></a>
+        <p data-i="ft1">Rejoignez le Cercle Ferret : avant-premières, nouvelles collections et invitations en boutique.</p>
+        <form class="nl" id="nl" novalidate style="padding:0;display:flex;background:none;border:1px solid rgba(239,232,216,.3)"><input id="nl-mail" type="email" autocomplete="email" data-ip="ft2" placeholder="Votre adresse e-mail" aria-label="E-mail"><button type="submit" data-i="ft3">S’inscrire</button></form>
+        <div class="nlok" id="nlok" role="status"></div>
+      </div>
+      <div><h4 data-i="ft4">La Maison</h4><ul><li><a href="#maison" data-i="ft5">Notre histoire</a></li><li><a href="#ateliers" data-i="a0">Nos ateliers</a></li><li><a href="#maison" data-i="ft6">Actualités</a></li><li><a href="#rdv" data-i="ft7">Le Cercle Ferret</a></li></ul></div>
+      <div><h4 data-i="n1">Montres</h4><ul><li><a href="#maisons">Rolex</a></li><li><a href="#maisons">Tudor</a></li><li><a href="#maisons">Panerai</a></li><li><a href="#cpo">Certified Pre-Owned</a></li></ul></div>
+      <div><h4 data-i="s0">Nos boutiques</h4><ul><li><a href="#boutiques">Nice</a></li><li><a href="#boutiques">Cannes</a></li><li><a href="#boutiques">Monaco</a></li><li><a href="tel:+33493870018">04 93 87 00 18</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© Ferret Joaillier · <span data-i="lg1">Mentions légales</span> · <span data-i="lg2">Confidentialité</span></span>
+      <span data-i="lg3">Maquette de la page d’accueil à valider : photographies, horaires et logotype définitifs à intégrer.</span>
+    </div>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e6bd"/><stop offset=".5" stop-color="#c39d5b"/><stop offset="1" stop-color="#5e451c"/></linearGradient>
+    <symbol id="mv" viewBox="0 0 640 400"><g id="mvg"></g></symbol>
+  </defs>
+</svg>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const arrow='<svg class="arrow" viewBox="0 0 22 8"><path d="M0 4h21M17 .5 21 4l-4 3.5" fill="none" stroke="currentColor"/></svg>';
+
+/* ---------- Brands ---------- */
+const brands=[
+['Rolex','w'],['Tudor','w'],['Panerai','w'],['Bell & Ross','w'],['Baume & Mercier','w'],['Boucheron','w'],
+['Buccellati','j'],['Chaumet','j'],['Messika','j'],['FRED','j'],['Tasaki','j'],['Repossi','j'],['Mellerio','j'],['dinh van','j'],
+['Rouvenat','j'],['Viltier','j'],['Elie Top','j'],['Kismet by Milka','j'],['Tityaravy','j'],['Sophie d’Agon','j']];
+const lab={fr:{w:'Montres',j:'Joaillerie'},en:{w:'Watches',j:'Jewellery'}};
+let lang='fr',filter='all';
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderIdx(){
+  $('#idx').innerHTML=brands.map(([n,t])=>`<a href="#maisons" data-t="${t}"${filter!=='all'&&filter!==t?' hidden':''}><b>${esc(n)}</b><small>${lab[lang][t]}</small></a>`).join('');
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderIdx();
+}));
+document.querySelectorAll('.uc').forEach(a=>a.addEventListener('click',()=>{
+  filter=a.dataset.f;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===filter));renderIdx();
+}));
+
+/* ---------- Boutiques ---------- */
+const shops=[
+{n:'Nice',t:'Ferret Nice',a:'2, avenue de Verdun<br>06000 Nice',q:'Ferret 2 avenue de Verdun Nice'},
+{n:'Cannes',t:'Ferret Cannes',a:'55, boulevard de la Croisette<br>06400 Cannes',q:'Ferret 55 boulevard de la Croisette Cannes'},
+{n:'Monaco',t:'Ferret Monaco',a:'27, avenue de la Costa<br>98000 Monaco',q:'Ferret 27 avenue de la Costa Monaco'}];
+const shops2=[
+{n:'Tudor',t:'Boutique Tudor',a:'63, rue d’Antibes<br>06400 Cannes',q:'Tudor 63 rue d Antibes Cannes'},
+{n:'Buccellati',t:'Boutique Buccellati',a:'9, boulevard de la Croisette<br>06400 Cannes',q:'Buccellati 9 boulevard de la Croisette Cannes'}];
+const shopHTML=(s,small)=>`<article class="shop"><div class="fac" data-n="${s.n.toUpperCase()}" aria-hidden="true"><div class="win${small?' s':''}"></div></div><div class="tx"><h3>${s.t}</h3><address>${s.a}</address><a class="link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.q)}"><span data-i="s2">${T('s2')}</span>${arrow}</a></div></article>`;
+function renderShops(){$('#bq').innerHTML=shops.map(s=>shopHTML(s)).join('');$('#bq2').innerHTML=shops2.map(s=>shopHTML(s,1)).join('');}
+
+/* ---------- i18n (French lives in the HTML) ---------- */
+const EN={n1:'Watches',n2:'Jewellery',n3:'Maisons',n4:'Workshops',n5:'Boutiques',rdv:'Appointment',
+h0:'Nice, Cannes, Monaco',h1:'Fine jewellery and the great Swiss watchmakers, on the French Riviera.',
+h2:'For more than half a century, Maison Ferret has given the greatest houses the showcase they deserve, and each of its clients a moment out of time.',
+c1:'Discover the collections',c2:'Book an appointment',t0:'Riviera time',b1:'Avenue de Verdun',b2:'La Croisette',b3:'Avenue de la Costa',
+m0:'Maison Ferret',m1:'Storefronts dressed in <em>Guatemala green</em> marble, a hushed welcome, and behind every window, master jewellers and watchmakers caring for the pieces that matter.',
+m2:'French Riviera ambassador to the most prestigious houses, Maison Ferret has upheld a culture of excellence for more than fifty years, in the purest respect of tradition.',
+m3:'A circle of clients from all over the world built our reputation. We welcome you in Nice, Cannes and Monaco, and online, with the same exacting care.',
+m4:'Our story and our workshops',f0:'50 years',f1:'and more, devoted to fine jewellery and watchmaking',f2:'boutiques in Nice, Cannes and Monaco, including Tudor and Buccellati',f3:'jewellery and watchmaking houses represented',
+u0:'Two worlds',u1:'Time and light',u2:'Watchmaking',u3:'The great Swiss master watchmakers, from diving icons to dress watches, advised by brand-approved watchmakers.',u4:'View the watches',
+u5:'Jewellery',u6:'International high jewellery and contemporary designers, from the engagement solitaire to the everyday talisman.',u7:'View the jewellery',
+i0:'Our maisons',i1:'The names that chose us',i2:'All',
+p0:'Certified Pre-Owned',p1:'A second life, the same standards',p2:'At Ferret, selected pre-owned Rolex watches, inspected by our watchmakers and certified by the brand, with a two-year international guarantee.',p3:'Speak to an advisor',
+p4:'Selection',p5:'Each piece is chosen for its condition, its story and its desirability.',p6:'Inspection',p7:'Servicing and authenticity checks to the brand’s standards.',p8:'Guarantee',p9:'A two-year international guarantee and a certificate that stays with the watch.',
+a0:'Our workshops',a1:'The hands that protect your pieces from the passage of time',a2:'Our master watchmakers, approved by the greatest brands, and our master jewellers work on site with state-of-the-art equipment.',
+a3:'Watchmaking',a4:'Complete servicing and maintenance',a5:'Water-resistance testing',a6:'Case and bracelet polishing',a7:'Restoration of antique pieces',
+a8:'Jewellery',a9:'Bespoke creation, stones selected by our gemmologists',a10:'A second life for family jewellery',a11:'Ring sizing, rhodium plating, polishing',a12:'Prong and setting inspection',
+s0:'Our boutiques',s1:'Five addresses between Nice and Monaco',s2:'Directions',
+v1:'Client service',v2:'By phone, e-mail or WhatsApp',v3:'Instalment payment',v4:'Flexible terms for every acquisition',v5:'Free secure delivery',v6:'Careful, insured and free of charge',v7:'Gift wrapping',v8:'The Ferret case for every piece',v9:'Satisfied or refunded',v10:'For your online purchases',
+r0:'Private appointment',r1:'A moment out of time, at your convenience',r2:'In boutique or in a private salon, our advisors present the pieces of your choice, including creations available on request.',r3:'Client service',r4:'Also by',r5:'WhatsApp and Messenger',
+fo1:'Full name',fo2:'E-mail or phone',fo3:'Your interest',fo4:'Workshop and servicing',fo5:'Boutique',fo6:'Preferred date',fo7:'Message (optional)',fo8:'A reference, an occasion, a piece to restore…',fo9:'Request an appointment',fo10:'An advisor will contact you to confirm the time.',
+ft1:'Join the Cercle Ferret: previews, new collections and boutique invitations.',ft2:'Your e-mail address',ft3:'Subscribe',ft4:'The Maison',ft5:'Our story',ft6:'News',ft7:'The Cercle Ferret',
+lg1:'Legal notice',lg2:'Privacy',lg3:'Homepage design proposal for approval: final photography, opening hours and logo to be added.'};
+const FR={s2:'Itinéraire'};
+const T=k=>lang==='en'?(EN[k]??FR[k]):(FR[k]??(document.querySelector(`[data-i="${k}"]`)?.dataset.fr||''));
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-i]').forEach(el=>{
+    if(el.dataset.fr===undefined)el.dataset.fr=el.innerHTML;
+    const k=el.dataset.i;el.innerHTML=l==='en'&&EN[k]?EN[k]:(FR[k]??el.dataset.fr);
+  });
+  document.querySelectorAll('[data-ip]').forEach(el=>{
+    if(el.dataset.frp===undefined)el.dataset.frp=el.placeholder;
+    el.placeholder=l==='en'?EN[el.dataset.ip]:el.dataset.frp;
+  });
+  $('#l-fr').setAttribute('aria-pressed',l==='fr');$('#l-en').setAttribute('aria-pressed',l==='en');
+  renderIdx();clock(true);
+  try{localStorage.setItem('ferret-lang',l)}catch(e){}
+}
+$('#l-fr').addEventListener('click',()=>setLang('fr'));
+$('#l-en').addEventListener('click',()=>setLang('en'));
+
+/* ---------- Mobile menu ---------- */
+$('#burger').addEventListener('click',e=>{const o=$('#mnav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>{$('#mnav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}));
+
+/* ---------- Watch dial ---------- */
+const el=(tag,attrs)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);return n};
+const C=[200,280];
+for(let r=8;r<100;r+=4)$('#guil').appendChild(el('circle',{cx:C[0],cy:C[1],r}));
+for(let i=0;i<60;i++){
+  const a=i*6,five=i%5===0;
+  if(five){
+    const w=i===0?3:2.4;
+    const g=el('g',{transform:`rotate(${a} ${C[0]} ${C[1]})`});
+    if(i===0){g.appendChild(el('rect',{x:C[0]-6,y:C[1]-104,width:w,height:20,fill:'url(#au)'}));g.appendChild(el('rect',{x:C[0]+3,y:C[1]-104,width:w,height:20,fill:'url(#au)'}));}
+    else g.appendChild(el('rect',{x:C[0]-w/2,y:C[1]-104,width:w,height:16,fill:'url(#au)',stroke:'#7a5c28','stroke-width':.3}));
+    $('#ticks').appendChild(g);
+  }else $('#ticks').appendChild(el('line',{x1:C[0],y1:C[1]-106,x2:C[0],y2:C[1]-101,stroke:'#5b5444','stroke-width':.6,transform:`rotate(${a} ${C[0]} ${C[1]})`}));
+}
+for(let i=0;i<12;i++)$('#sub').appendChild(el('line',{x1:200,y1:310,x2:200,y2:i%3?313:315,stroke:'#5b5444','stroke-width':.6,transform:`rotate(${i*30} 200 330)`}));
+for(let y=0;y<150;y+=9){$('#scales').appendChild(el('path',{d:`M152 ${y}h96`}));$('#scales').appendChild(el('path',{d:`M160 ${560-y}h80`}))}
+
+const fmt={};
+function parts(){const d=new Date();
+  const p=new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(d);
+  const g=t=>+p.find(x=>x.type===t).value;return{h:g('hour'),m:g('minute'),s:g('second')+d.getMilliseconds()/1000};}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lastMin=-1;
+function clock(force){
+  const {h,m,s}=parts();
+  const ss=reduce?Math.floor(s):s;
+  $('#hh').setAttribute('transform',`rotate(${(h%12)*30+m*.5+ss/120} 200 280)`);
+  $('#mh').setAttribute('transform',`rotate(${m*6+ss*.1} 200 280)`);
+  $('#sec2').setAttribute('transform',`rotate(${ss*6} 200 330)`);
+  if(m!==lastMin||force){lastMin=m;$('#dt').textContent=String(h).padStart(2,'0')+(lang==='en'?':':' h ')+String(m).padStart(2,'0');}
+}
+if(reduce)setInterval(clock,1000);else{const loop=()=>{clock();requestAnimationFrame(loop)};requestAnimationFrame(loop);}
+
+/* ---------- Movement illustration (watch panel) ---------- */
+function gearPath(cx,cy,r,n,d){let s='';for(let i=0;i<n*4;i++){const a=i/(n*4)*Math.PI*2,rr=(i%4<2)?r:r-d;s+=(i?'L':'M')+(cx+rr*Math.cos(a)).toFixed(1)+' '+(cy+rr*Math.sin(a)).toFixed(1);}return s+'Z';}
+function spokes(cx,cy,r,k){let s='';for(let i=0;i<k;i++){const a=i/k*Math.PI*2;s+=`M${cx} ${cy}L${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)}`}return s}
+const mv=$('#mvg');
+mv.innerHTML=`<circle cx="320" cy="210" r="250" fill="none" stroke="#d6b97f" stroke-opacity=".12"/>
+<circle cx="320" cy="210" r="168" fill="#0c2a22" stroke="url(#g1)" stroke-width="10"/>
+<circle cx="320" cy="210" r="150" fill="none" stroke="#d6b97f" stroke-opacity=".25"/>
+${[[262,170,64,40,6],[370,250,46,30,5],[360,130,30,18,4]].map(([x,y,r,n,d])=>`<path d="${gearPath(x,y,r,n,d)}" fill="none" stroke="url(#g1)" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r*.72}" fill="none" stroke="#d6b97f" stroke-opacity=".5"/><path d="${spokes(x,y,r*.72,5)}" stroke="#d6b97f" stroke-opacity=".6"/><circle cx="${x}" cy="${y}" r="5" fill="#b23a48" stroke="url(#g1)" stroke-width="2"/>`).join('')}
+<circle cx="268" cy="282" r="40" fill="none" stroke="url(#g1)" stroke-width="3"/><path d="${spokes(268,282,40,3)}" stroke="url(#g1)" stroke-width="2"/>
+<path d="M268 282m-20 0a20 20 0 1 0 40 0a20 20 0 1 0-40 0" fill="none" stroke="#d6b97f" stroke-opacity=".4" stroke-dasharray="2 3"/>
+<circle cx="268" cy="282" r="4" fill="#b23a48"/>
+<path d="M190 300c40-30 90-40 160-20" fill="none" stroke="url(#g1)" stroke-width="7" stroke-linecap="round"/>
+<circle cx="350" cy="280" r="5" fill="#b23a48"/>`;
+
+/* ---------- Ring illustration (jewellery panel) ---------- */
+$('#ring').innerHTML=`<defs><linearGradient id="dm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#d8e8e6"/><stop offset="1" stop-color="#8fb0ad"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f6e7c4" stop-opacity=".35"/><stop offset="1" stop-color="#f6e7c4" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="320" cy="355" rx="170" ry="22" fill="#000" opacity=".35"/>
+<circle cx="320" cy="150" r="150" fill="url(#glow)"/>
+<ellipse cx="320" cy="255" rx="118" ry="96" fill="none" stroke="#5e451c" stroke-width="22"/>
+<ellipse cx="320" cy="250" rx="118" ry="96" fill="none" stroke="url(#g1)" stroke-width="18"/>
+<path d="M210 220a118 96 0 0 1 60-58" stroke="#fff4d6" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M296 160l-10-34M344 160l10-34M308 162l-4-38M332 162l4-38" stroke="url(#g1)" stroke-width="5" stroke-linecap="round"/>
+<g transform="translate(320 104)">
+<path d="M-62 0 -40-26H40L62 0 0 74Z" fill="url(#dm)" stroke="#e8f2f0" stroke-width="1"/>
+<path d="M-62 0H62M-40-26-22 0 0-26 22 0 40-26M-22 0 0 74 22 0M-62 0-22 0M-40-26-62 0M0-26V0" fill="none" stroke="#7da09c" stroke-width="1" stroke-opacity=".8"/>
+<path d="M-40-26H40L22 0H-22Z" fill="#fff" opacity=".55"/>
+<path d="M-22 0 0 74-40 26Z" fill="#a7c4c0" opacity=".5"/>
+<path d="M30-8l6-6M-34-14l3 3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+</g>
+${[[200,70,2],[460,90,1.6],[430,40,1.2],[180,140,1.2],[500,170,1]].map(([x,y,r])=>`<path d="M${x} ${y-r*6}L${x+r} ${y-r}L${x+r*6} ${y}L${x+r} ${y+r}L${x} ${y+r*6}L${x-r} ${y+r}L${x-r*6} ${y}L${x-r} ${y-r}Z" fill="#f6e7c4" opacity=".75"/>`).join('')}`;
+
+/* ---------- Atelier illustration ---------- */
+const gs=[[220,250,150,60,10],[420,170,86,36,8],[440,390,104,42,9],[150,470,64,26,7],[310,470,40,16,5]];
+$('#gears').innerHTML=`<rect width="600" height="600" fill="#0f2e27"/>
+${gs.map(([x,y,r,n,d],i)=>`<g opacity="${i?0.9:1}"><path d="${gearPath(x,y,r,n,d)}" fill="${i%2?'#123a30':'#0c271f'}" stroke="url(#g1)" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="${r*.74}" fill="none" stroke="#d6b97f" stroke-opacity=".45"/><path d="${spokes(x,y,r*.74,6)}" stroke="#d6b97f" stroke-opacity=".5" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="${r*.16}" fill="#0a211b" stroke="url(#g1)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${Math.max(3,r*.05)}" fill="#b23a48"/></g>`).join('')}
+<g transform="translate(410 270)"><circle r="74" fill="#d6b97f" fill-opacity=".08" stroke="url(#g1)" stroke-width="12"/><circle r="74" fill="none" stroke="#fff4d6" stroke-opacity=".35" stroke-width="1"/><path d="M50 52 132 150" stroke="url(#g1)" stroke-width="22" stroke-linecap="round"/><path d="M-50-36a62 62 0 0 1 40-26" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+
+/* ---------- Appointment form ---------- */
+const today=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+$('#f-date').min=iso(today);
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.currentTarget.elements,name=f.name.value.trim(),c=f.contact.value.trim();
+  const en=lang==='en';
+  if(!name||!c){$('#ferr').textContent=en?'Please add your name and a way to reach you.':'Merci d’indiquer votre nom et un moyen de vous joindre.';(name?f.contact:f.name).focus();return;}
+  $('#ferr').textContent='';
+  const topic=f.topic.value,shop=f.shop.value,date=f.date.value?new Date(f.date.value+'T12:00').toLocaleDateString(en?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'}):'';
+  const d=$('#done');d.classList.add('on');
+  d.innerHTML=`<b>${en?'Thank you':'Merci'}, ${esc(name)}</b>${en?'Your request':'Votre demande'} (${esc(topic)}, ${esc(shop)}${date?', '+esc(date):''}) ${en?'is ready. In this design proposal nothing is sent; on the live site it will reach the boutique team.':'est prête. Dans cette maquette, rien n’est envoyé ; sur le site, elle parviendra à l’équipe de la boutique.'}`;
+});
+$('#nl').addEventListener('submit',e=>{e.preventDefault();const v=$('#nl-mail').value.trim();const en=lang==='en';
+  $('#nlok').textContent=/.+@.+\..+/.test(v)?(en?'Welcome to the Cercle Ferret. (Design proposal: nothing is sent.)':'Bienvenue au Cercle Ferret. (Maquette : rien n’est envoyé.)'):(en?'Please enter a valid e-mail.':'Merci de saisir une adresse e-mail valide.');});
+
+/* ---------- Verde Guatemala marble, generated once ---------- */
+function marbleCanvas(W,H){
+  const cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const ctx=cv.getContext('2d'),img=ctx.createImageData(W,H),D=img.data;
+  let seed=20251209;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const P=new Uint8Array(512);for(let i=0;i<256;i++)P[i]=i;for(let i=255;i>0;i--){const j=Math.floor(rnd()*(i+1));[P[i],P[j]]=[P[j],P[i]]}for(let i=0;i<256;i++)P[i+256]=P[i];
+  const V=new Float32Array(256);for(let i=0;i<256;i++)V[i]=rnd();
+  const n2=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),X=xi&255,Y=yi&255;
+    const a=V[P[P[X]+Y]],b=V[P[P[X+1]+Y]],c=V[P[P[X]+Y+1]],d=V[P[P[X+1]+Y+1]];return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+  const fbm=(x,y,o)=>{let s=0,a=.5,f=1;for(let k=0;k<o;k++){s+=a*n2(x*f,y*f);f*=2.07;a*=.5}return s};
+  const ridge=(x,y,o)=>{let s=0,a=.5,f=1,w=0;for(let k=0;k<o;k++){s+=a*(1-Math.abs(2*n2(x*f,y*f)-1));w+=a;f*=2.11;a*=.55}return s/w};
+  const deep=[5,24,19],mid=[16,54,43],cloud=[46,96,79],jade=[150,190,170],ivory=[226,238,230];
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const wx=x/W*6+1.6*fbm(x/W*3,y/H*3,4),wy=y/H*4+1.6*fbm(x/W*3+7,y/H*3+3,4);
+    const mo=fbm(wx*.7+11,wy*.7,4);
+    const r1=ridge(wx*.9+wy*.35,wy*.9-wx*.2,5);           // main veining
+    const r2=ridge(wx*2.6+20,wy*2.6+9,4);                // fine crackle
+    const v1=Math.pow(r1,9),v2=Math.pow(r2,22)*(.4+.6*mo);
+    const cl=Math.max(0,Math.min(1,(mo-.42)*2.2));
+    const g=(rnd()-.5)*5,i=(y*W+x)*4;
+    for(let k=0;k<3;k++){
+      let c=deep[k]+(mid[k]-deep[k])*Math.min(1,mo*1.3);
+      c+=(cloud[k]-c)*cl*.45;
+      c+=(jade[k]-c)*v1*.55;
+      c+=(ivory[k]-c)*v2*.6;
+      D[i+k]=c+g}
+    D[i+3]=255;
+  }
+  ctx.putImageData(img,0,0);return cv;
+}
+function marble(){const cv=marbleCanvas(760,500);document.documentElement.style.setProperty('--mb',`url(${cv.toDataURL('image/jpeg',.88)})`);}
+
+/* ---------- boot ---------- */
+renderShops();renderIdx();
+let saved='fr';try{saved=localStorage.getItem('ferret-lang')||'fr'}catch(e){}
+if(saved==='en')setLang('en');
+clock(true);
+setTimeout(marble,60);
+}
+</script>
+</body>
+</html>
